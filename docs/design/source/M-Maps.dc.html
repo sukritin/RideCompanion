@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Material riding maps</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width:844px;height:390px;position:relative;overflow:hidden;background:#111411;font-family:Roboto,system-ui,sans-serif;color:#E1E4DC">
+<div style="position:absolute;left:10px;top:10px;width:316px;bottom:10px;display:flex;flex-direction:column;gap:8px">
+<dc-import name="MStatus" hint-size="316px,44px"></dc-import>
+<dc-import name="MNav" hint-size="316px,60px"></dc-import>
+<dc-import name="MMedia" hint-size="316px,132px"></dc-import>
+<dc-import name="MContacts" hint-size="316px,104px"></dc-import>
+</div>
+<div style="position:absolute;left:336px;top:8px;right:8px;bottom:8px;border-radius:28px;overflow:hidden;background:#1A1F1A">
+<svg width="500" height="374" viewBox="0 0 520 390" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="520" height="390" fill="#1A1F1A"/>
+<path d="M-20 300 L170 250 L340 270 L540 180" stroke="#2C332C" stroke-width="16" fill="none"/>
+<path d="M120 -20 L150 140 L170 250 L200 420" stroke="#2C332C" stroke-width="14" fill="none"/>
+<path d="M400 -20 L370 120 L340 270 L360 420" stroke="#2C332C" stroke-width="12" fill="none"/>
+<path d="M-20 90 L150 140 L370 120 L540 60" stroke="#2C332C" stroke-width="10" fill="none"/>
+<path d="M200 420 L170 250 L340 270 L370 120 L400 -20" stroke="#4C8DF6" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M186 300 l16 -36 l16 36 l-16 -9 z" fill="#FFFFFF" stroke="#4C8DF6" stroke-width="3"/>
+</svg>
+<span style="position:absolute;right:12px;top:12px;height:32px;padding:0 12px;border-radius:16px;background:rgba(17,20,17,0.85);font-size:13px;font-weight:500;color:#C2C8BD;display:flex;align-items:center">Google Maps (live app)</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":844,"height":390}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

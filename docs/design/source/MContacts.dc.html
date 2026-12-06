@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Module favourites</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width:316px;height:104px;box-sizing:border-box;border-radius:28px;background:#1D211C;padding:12px;display:flex;flex-direction:column;gap:8px;font-family:Roboto,system-ui,sans-serif;color:#E1E4DC">
+<span style="height:16px;font-size:13px;font-weight:500;color:#C2C8BD;padding-left:6px">Call a favourite</span>
+<div style="display:flex;gap:8px">
+<button aria-label="Call Mom" style="flex:1;height:56px;border-radius:28px;border:none;background:#282B26;color:#E1E4DC;display:flex;align-items:center;gap:6px;padding:0 6px 0 4px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer"><span style="width:36px;height:36px;border-radius:18px;background:#1F4D52;color:#BCEBF0;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">M</span>Mom</button>
+<button aria-label="Call Rahul" style="flex:1;height:56px;border-radius:28px;border:none;background:#282B26;color:#E1E4DC;display:flex;align-items:center;gap:6px;padding:0 6px 0 4px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer"><span style="width:36px;height:36px;border-radius:18px;background:#1F4D52;color:#BCEBF0;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">R</span>Rahul</button>
+<button aria-label="Call ride lead" style="flex:1;height:56px;border-radius:28px;border:none;background:#282B26;color:#E1E4DC;display:flex;align-items:center;gap:6px;padding:0 6px 0 4px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer"><span style="width:36px;height:36px;border-radius:18px;background:#1F4D52;color:#BCEBF0;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">L</span>Lead</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":316,"height":104}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

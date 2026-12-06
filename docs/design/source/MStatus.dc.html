@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Module status bar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width:316px;height:44px;display:flex;align-items:center;gap:8px;font-family:Roboto,system-ui,sans-serif;color:#E1E4DC;background:#111411">
+<span style="font-size:34px;font-weight:900;letter-spacing:-0.5px;line-height:44px">42</span>
+<span style="font-size:13px;font-weight:500;color:#C2C8BD;align-self:flex-end;padding-bottom:8px">km/h</span>
+<span style="flex-grow:1"></span>
+<span style="height:32px;padding:0 12px 0 8px;border-radius:16px;background:#1D211C;border:1px solid #42493F;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="#8DD88C" aria-hidden="true"><path d="M12 1a9 9 0 0 0-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7a9 9 0 0 0-9-9z"/></svg>Cardo</span>
+<span style="height:32px;padding:0 12px 0 8px;border-radius:16px;background:#1D211C;border:1px solid #42493F;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="#E1E4DC" aria-hidden="true"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>82%</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":316,"height":44}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

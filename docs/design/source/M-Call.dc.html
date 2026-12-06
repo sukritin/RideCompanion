@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Material incoming call</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:844px;height:390px;position:relative;overflow:hidden;background:#111411;font-family:Roboto,system-ui,sans-serif;color:#E1E4DC">
+<div style="position:absolute;left:10px;top:10px;width:316px;bottom:10px;display:flex;flex-direction:column;gap:8px">
+<dc-import name="MStatus" hint-size="316px,44px"></dc-import>
+<div style="height:88px;border-radius:28px;background:#282B26;display:flex;align-items:center;gap:14px;padding:0 16px;box-sizing:border-box">
+<span style="width:56px;height:56px;border-radius:28px;background:#1F4D52;color:#BCEBF0;font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">R</span>
+<span style="display:flex;flex-direction:column;gap:2px">
+<span style="font-size:28px;font-weight:700;line-height:1.15">Rahul</span>
+<span style="font-size:14px;font-weight:500;color:#C2C8BD">Incoming call · Cardo</span>
+</span>
+</div>
+<button aria-label="Answer call" style="flex:1;border-radius:28px;border:none;background:#8DD88C;color:#00390E;font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:12px"><svg width="36" height="36" viewBox="0 0 24 24" fill="#00390E" aria-hidden="true"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>Answer</button>
+<button aria-label="Decline call" style="height:72px;border-radius:36px;border:none;background:#93000A;color:#FFDAD6;font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px"><svg width="30" height="30" viewBox="0 0 24 24" fill="#FFDAD6" aria-hidden="true"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08c-.18-.17-.29-.42-.29-.7 0-.28.11-.53.29-.71C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28-.79-.74-1.69-1.36-2.67-1.85-.33-.16-.56-.5-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg>Decline</button>
+</div>
+<div style="position:absolute;left:336px;top:8px;right:8px;bottom:8px;border-radius:28px;overflow:hidden;background:#1A1F1A">
+<svg width="500" height="374" viewBox="0 0 520 390" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="520" height="390" fill="#1A1F1A"/>
+<path d="M-20 300 L170 250 L340 270 L540 180" stroke="#2C332C" stroke-width="16" fill="none"/>
+<path d="M120 -20 L150 140 L170 250 L200 420" stroke="#2C332C" stroke-width="14" fill="none"/>
+<path d="M400 -20 L370 120 L340 270 L360 420" stroke="#2C332C" stroke-width="12" fill="none"/>
+<path d="M200 420 L170 250 L340 270 L370 120 L400 -20" stroke="#4C8DF6" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M186 300 l16 -36 l16 36 l-16 -9 z" fill="#FFFFFF" stroke="#4C8DF6" stroke-width="3"/>
+</svg>
+<span style="position:absolute;right:12px;top:12px;height:32px;padding:0 12px;border-radius:16px;background:rgba(17,20,17,0.85);font-size:13px;font-weight:500;color:#C2C8BD;display:flex;align-items:center">Navigation keeps running</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":844,"height":390}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

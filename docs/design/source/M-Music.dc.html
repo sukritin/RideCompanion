@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Material music</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,a{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:844px;height:390px;position:relative;overflow:hidden;background:#111411;font-family:Roboto,system-ui,sans-serif;color:#E1E4DC">
+<div style="position:absolute;left:12px;top:10px;width:448px;bottom:10px;display:flex;flex-direction:column;gap:8px">
+<dc-import name="MStatus" hint-size="316px,44px"></dc-import>
+<div style="flex:1;border-radius:28px;background:#1D211C;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:16px">
+<span style="width:72px;height:72px;border-radius:20px;background:#10521D;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="36" height="36" viewBox="0 0 24 24" fill="#A8F5A6" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></span>
+<span style="display:flex;flex-direction:column;gap:2px;min-width:0">
+<span style="font-size:28px;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Track title</span>
+<span style="font-size:16px;font-weight:500;color:#C2C8BD">Artist · Album</span>
+</span>
+</div>
+<div style="height:20px;position:relative;display:flex;align-items:center">
+<div style="position:absolute;left:0;right:0;height:16px;border-radius:8px;background:#323630"></div>
+<div style="position:absolute;left:0;width:42%;height:16px;border-radius:8px;background:#8DD88C"></div>
+<div style="position:absolute;left:calc(42% + 2px);width:4px;height:28px;border-radius:2px;background:#8DD88C"></div>
+</div>
+<div style="display:flex;gap:10px;align-items:center">
+<button aria-label="Previous track" style="width:96px;height:72px;border-radius:36px;border:none;background:#323630;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="#E1E4DC" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button>
+<button aria-label="Pause" style="flex:1;height:72px;border-radius:24px;border:none;background:#8DD88C;display:flex;align-items:center;justify-content:center"><svg width="40" height="40" viewBox="0 0 24 24" fill="#00390E" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg></button>
+<button aria-label="Next track" style="width:96px;height:72px;border-radius:36px;border:none;background:#323630;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="#E1E4DC" aria-hidden="true"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+</div>
+</div>
+<div role="group" aria-label="Music source" style="height:48px;display:flex;border:1px solid #8C9388;border-radius:24px;overflow:hidden">
+<button aria-pressed="true" style="flex:1;border:none;background:#3A4B38;color:#D5E8D0;font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="#D5E8D0" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>YT Music</button>
+<button aria-pressed="false" style="flex:1;border:none;border-left:1px solid #8C9388;background:transparent;color:#E1E4DC;font-size:15px;font-weight:500">Spotify</button>
+<button aria-pressed="false" style="flex:1;border:none;border-left:1px solid #8C9388;background:transparent;color:#E1E4DC;font-size:15px;font-weight:500">On phone</button>
+</div>
+</div>
+<a href="M-Maps.dc.html" aria-label="Back to full map" style="position:absolute;left:472px;top:8px;right:8px;bottom:8px;border-radius:28px;overflow:hidden;background:#1A1F1A;display:block">
+<svg width="364" height="374" viewBox="0 0 520 390" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="520" height="390" fill="#1A1F1A"/>
+<path d="M-20 300 L170 250 L340 270 L540 180" stroke="#2C332C" stroke-width="16" fill="none"/>
+<path d="M120 -20 L150 140 L170 250 L200 420" stroke="#2C332C" stroke-width="14" fill="none"/>
+<path d="M200 420 L170 250 L340 270 L370 120 L400 -20" stroke="#4C8DF6" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M186 300 l16 -36 l16 36 l-16 -9 z" fill="#FFFFFF" stroke="#4C8DF6" stroke-width="3"/>
+</svg>
+<span style="position:absolute;left:12px;bottom:12px;height:32px;padding:0 12px;border-radius:16px;background:rgba(17,20,17,0.85);font-size:13px;font-weight:500;color:#C2C8BD;display:flex;align-items:center">Tap for full Google Maps</span>
+</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":844,"height":390}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

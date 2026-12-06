@@ -1,5 +1,7 @@
 # Ride Companion — notes for Claude Code
 
+**Start here:** `docs/build-plan.md` (problem, decisions, architecture, roadmap, gestures, later phases) and `docs/design/` (screen images + HTML specs). `docs/phase-1.md` is the current scope.
+
 Android launcher that turns a spare phone into a motorcycle dashboard. Owner rides in India with a Cardo intercom.
 
 ## Product decisions (already settled)
@@ -39,5 +41,6 @@ The first commit was written without compiling (no network in that session). Exp
 
 ## Design references
 
+- In repo: `docs/design/*.png` (final Material 3 C1 screens), `docs/design/source/*.dc.html` (exact specs), tokens in `docs/design/README.md`
 - UI canvas (all directions, Material 3 C1 page): https://claude.ai/code/artifact/f518f449-4ed1-41a2-baf6-7e595fbddc37
 - Build plan doc: https://claude.ai/artifact/66Sc3XXxVpnBNihWpMShTq

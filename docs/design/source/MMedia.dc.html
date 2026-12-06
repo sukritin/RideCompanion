@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Module media card</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width:316px;height:132px;box-sizing:border-box;border-radius:28px;background:#1D211C;padding:12px;display:flex;flex-direction:column;gap:8px;font-family:Roboto,system-ui,sans-serif;color:#E1E4DC">
+<a href="M-Music.dc.html" style="height:48px;display:flex;align-items:center;gap:12px;text-decoration:none;color:#E1E4DC">
+<span style="width:48px;height:48px;border-radius:14px;background:#10521D;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="26" height="26" viewBox="0 0 24 24" fill="#A8F5A6" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></span>
+<span style="display:flex;flex-direction:column;min-width:0">
+<span style="font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Track title</span>
+<span style="font-size:13px;font-weight:500;color:#C2C8BD">Artist · YT Music</span>
+</span>
+</a>
+<div style="display:flex;gap:8px">
+<button aria-label="Previous track" style="width:64px;height:52px;border-radius:26px;border:none;background:#323630;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="28" height="28" viewBox="0 0 24 24" fill="#E1E4DC" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button>
+<button aria-label="Pause" style="flex:1;height:52px;border-radius:26px;border:none;background:#8DD88C;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="32" height="32" viewBox="0 0 24 24" fill="#00390E" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg></button>
+<button aria-label="Next track" style="width:64px;height:52px;border-radius:26px;border:none;background:#323630;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="28" height="28" viewBox="0 0 24 24" fill="#E1E4DC" aria-hidden="true"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":316,"height":132}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
