@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <dimen name="panel_width">336dp</dimen>
-    <dimen name="panel_width_wide">460dp</dimen>
+    <!-- Every panel screen uses one width; the panel only shows while in use. -->
+    <dimen name="panel_width">400dp</dimen>
+    <!-- Collapsed handle: what the finger can hit, much bigger than the visible tab. -->
+    <dimen name="handle_touch_width">56dp</dimen>
+    <dimen name="handle_touch_height">200dp</dimen>
     <dimen name="gap">8dp</dimen>
-    <dimen name="card_radius">28dp</dimen>
     <!-- Glove targets: never below 56dp, main actions 72-96dp. -->
     <dimen name="target_min">56dp</dimen>
     <dimen name="target_main">72dp</dimen>

@@ -3,7 +3,8 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface">
+    android:background="@color/surface"
+    android:fitsSystemWindows="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -80,6 +81,46 @@
             android:textColor="@color/on_surface"
             android:textColorHint="@color/on_surface_variant"
             android:textSize="18sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/setup_safety"
+            android:textColor="@color/on_surface_variant"
+            android:textSize="16sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/target_min"
+            android:layout_marginTop="@dimen/gap"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/safetyOff"
+                style="@style/Ride.Toggle"
+                android:text="@string/safety_off" />
+
+            <TextView
+                android:id="@+id/safetyGentle"
+                style="@style/Ride.Toggle"
+                android:layout_marginStart="@dimen/gap"
+                android:text="@string/safety_gentle" />
+
+            <TextView
+                android:id="@+id/safetyStrict"
+                style="@style/Ride.Toggle"
+                android:layout_marginStart="@dimen/gap"
+                android:text="@string/safety_strict" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/setup_hint"
+            android:textColor="@color/on_surface_variant"
+            android:textSize="14sp" />
 
         <Button
             android:id="@+id/startRide"

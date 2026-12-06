@@ -1,0 +1,46 @@
+# Never removed by ride-setup.sh, even if a recommended list names them.
+# Prefix match: a line ending in "*" protects every package starting with it.
+
+app.ridecompanion
+com.google.android.gms                  # Play Services
+com.google.android.gsf                  # Services Framework
+com.android.vending                     # Play Store (updates Maps and Play Services)
+com.google.android.apps.maps            # Google Maps: the whole point
+com.google.android.webview              # WebView
+com.android.chrome                      # WebView depends on Chrome's libraries on recent Android
+com.google.android.trichromelibrary*
+com.google.android.tts                  # Text-to-speech: spoken confirmations through the Cardo
+com.google.android.googlequicksearchbox # Google app: Assistant voice ("navigate to...", "call...")
+com.google.android.apps.googleassistant
+com.google.android.apps.youtube.music   # Music player
+com.spotify.music
+com.google.android.dialer               # Phone calls
+com.google.android.contacts             # Favourites and caller names
+com.android.phone
+com.android.server.telecom
+com.google.android.apps.messaging       # SMS (OTPs, carrier messages)
+com.google.android.inputmethod.latin    # Keyboard
+com.android.systemui
+com.android.settings
+com.android.bluetooth                   # Cardo
+com.google.android.packageinstaller
+com.google.android.permissioncontroller
+com.google.android.safetycore           # Google system components delivered through the Play Store,
+com.google.android.contactkeys          #   so they show up as "user-installed": not the rider's apps
+com.google.android.verifier
+com.android.permissioncontroller
+com.google.android.projection.gearhead  # Android Auto: Phase 5 receiver unit uses it
+com.payjoy.access                       # Device-financing lock: removing it can lock or void a financed phone
+com.motorola.launcher3*                 # Stock launcher stays as a fallback home screen
+com.android.launcher3
+com.google.android.apps.nexuslauncher
+com.sec.android.app.launcher
+com.miui.home
+net.oneplus.launcher
+com.android.providers.*
+com.google.android.setupwizard
+com.motorola.setup*
+com.motorola.android.providers.settings*
+com.motorola.systemserver
+com.motorola.thermalservice             # Thermal management: the phone sits in the sun
+com.motorola.batterycare

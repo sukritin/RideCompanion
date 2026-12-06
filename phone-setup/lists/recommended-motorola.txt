@@ -1,0 +1,17 @@
+# Suggested removals added on phones whose manufacturer (getprop ro.product.manufacturer) is "motorola".
+# Offered as choices only; the rider picks. File name pattern: recommended-<manufacturer, lowercase>.txt
+
+com.motorola.demo                       # Retail store demo
+com.motorola.gamemode                   # Game mode
+com.motorola.help                       # Moto help
+com.motorola.help.extlog                # Moto help logs
+com.motorola.genie                      # Device help
+com.motorola.timeweatherwidget          # Weather widget
+com.motorola.livewallpaper3             # Live wallpapers
+com.motorola.mobiledesktop              # Ready For (desktop mode)
+com.motorola.mobiledesktop.core         # Ready For (core service)
+com.motorola.motcameradesktop           # Ready For webcam
+com.motorola.brapps                     # Regional app bundle
+com.motorola.android.fmradio            # FM radio
+com.motorola.audiorecorder              # Voice recorder
+com.motorola.bug2go                     # Bug report uploader

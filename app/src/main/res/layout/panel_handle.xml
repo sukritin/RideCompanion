@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Collapsed panel: a slim tab on the left edge. The touch area (whole frame) is far bigger than the tab. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="@dimen/handle_touch_width"
+    android:layout_height="@dimen/handle_touch_height"
+    android:clickable="true"
+    android:contentDescription="@string/open_panel"
+    android:focusable="true">
+
+    <FrameLayout
+        android:layout_width="24dp"
+        android:layout_height="112dp"
+        android:layout_gravity="start|center_vertical"
+        android:background="@drawable/bg_handle">
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_chevron_right"
+            android:tint="@color/primary" />
+    </FrameLayout>
+</FrameLayout>

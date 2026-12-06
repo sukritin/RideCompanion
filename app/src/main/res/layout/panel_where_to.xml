@@ -5,38 +5,41 @@
     android:layout_height="match_parent"
     android:background="@color/surface"
     android:orientation="vertical"
-    android:padding="10dp">
+    android:paddingStart="12dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="6dp"
+    android:paddingBottom="10dp">
 
     <LinearLayout
+        android:id="@+id/searchButton"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:background="@drawable/bg_search"
+        android:layout_height="@dimen/target_min"
+        android:background="@drawable/bg_card_high"
+        android:clickable="true"
+        android:focusable="true"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="4dp"
         android:paddingEnd="4dp">
 
         <ImageButton
             android:id="@+id/closeButton"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="@android:color/transparent"
+            android:layout_width="@dimen/target_min"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_circle_ripple"
             android:contentDescription="@string/close"
             android:src="@drawable/ic_close"
             android:tint="@color/on_surface" />
 
-        <Button
-            android:id="@+id/searchButton"
-            style="@style/Ride.Button"
+        <TextView
+            android:id="@+id/searchText"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="@android:color/transparent"
-            android:gravity="start|center_vertical"
+            android:ellipsize="end"
+            android:maxLines="1"
             android:text="@string/search_in_maps"
             android:textColor="@color/on_surface_variant"
-            android:textSize="17sp"
-            android:textStyle="normal" />
+            android:textSize="17sp" />
 
         <ImageButton
             android:id="@+id/micButton"
@@ -59,7 +62,8 @@
 
         <TextView
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="24dp"
+            android:fontFamily="sans-serif-medium"
             android:paddingStart="16dp"
             android:paddingTop="4dp"
             android:text="@string/saved_and_recent"
@@ -78,7 +82,8 @@
 
         <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="match_parent"
+            android:scrollbars="none">
 
             <LinearLayout
                 android:id="@+id/placesList"

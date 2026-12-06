@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status module (design MStatus): speed, helmet audio, battery. Hold it to reopen setup. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="44dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <TextView
+        android:id="@+id/speedText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-black"
+        android:includeFontPadding="false"
+        android:text="@string/no_value"
+        android:textColor="@color/on_surface"
+        android:textSize="34sp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="8dp"
+        android:fontFamily="sans-serif-medium"
+        android:paddingBottom="8dp"
+        android:text="@string/kmh"
+        android:textColor="@color/on_surface_variant"
+        android:textSize="13sp" />
+
+    <Space
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:layout_weight="1" />
+
+    <TextView
+        android:id="@+id/audioChip"
+        style="@style/Ride.Chip"
+        android:layout_width="wrap_content"
+        android:drawableStart="@drawable/ic_headset"
+        android:text="@string/headset_off" />
+
+    <TextView
+        android:id="@+id/batteryChip"
+        style="@style/Ride.Chip"
+        android:layout_width="wrap_content"
+        android:layout_marginStart="8dp"
+        android:drawableStart="@drawable/ic_battery"
+        android:drawableTint="@color/on_surface"
+        android:text="@string/no_value" />
+</LinearLayout>

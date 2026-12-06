@@ -12,6 +12,8 @@ Final direction chosen from the exploration canvas: https://claude.ai/code/artif
 | `05-ready-to-ride.png` | Ready to ride: avoid options, Start in Google Maps |
 | `module-*.png` | The four reusable modules on their own |
 
+**Since 6 Dec 2026 the app is map first:** these screens slide out over a full-screen Google Maps from a handle on the left edge, at one width (400 dp), instead of being docked beside the map. The images still show the docked layout.
+
 Frames are 844 × 390 (landscape phone); images are rendered at 2x. The map is a placeholder for the real Google Maps app.
 
 `source/*.dc.html` are the HTML mockups behind the images — use them as the spec for sizes, radii, spacing and colours.

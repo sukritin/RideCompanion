@@ -50,14 +50,22 @@ class RideStatus(private val context: Context) {
         override fun onAudioDevicesRemoved(removed: Array<out AudioDeviceInfo>) = refreshHeadset()
     }
 
+    private var started = false
+
+    /** Safe to call again: picks up the location permission once it is granted. */
     @SuppressLint("MissingPermission")
     fun start() {
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) ==
             PackageManager.PERMISSION_GRANTED
         ) {
             // GPS every 1 s for the speed readout; Google Maps is already using GPS, so the extra cost is small.
-            locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000L, 0f, locationListener, Looper.getMainLooper())
+            // Asking again with the same listener replaces the earlier request. A phone without GPS throws.
+            runCatching {
+                locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000L, 0f, locationListener, Looper.getMainLooper())
+            }
         }
+        if (started) return
+        started = true
         context.registerReceiver(batteryReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
         audioManager.registerAudioDeviceCallback(audioCallback, null)
         refreshHeadset()
@@ -65,6 +73,8 @@ class RideStatus(private val context: Context) {
 
     fun stop() {
         locationManager.removeUpdates(locationListener)
+        if (!started) return
+        started = false
         context.unregisterReceiver(batteryReceiver)
         audioManager.unregisterAudioDeviceCallback(audioCallback)
     }

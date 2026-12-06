@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One cell of the source switch; the parent clips it to the pill outline. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#33FFFFFF">
+    <item>
+        <selector>
+            <item android:state_selected="true" android:drawable="@color/secondary_container" />
+            <item android:drawable="@android:color/transparent" />
+        </selector>
+    </item>
+</ripple>

@@ -6,12 +6,16 @@ import android.content.Intent
 import android.net.Uri
 import app.ridecompanion.core.Destination
 import app.ridecompanion.core.NavigationProvider
+import app.ridecompanion.core.NavigationStatus
+import kotlinx.coroutines.flow.StateFlow
 
 /**
  * Drives the real Google Maps app. Ride Companion never draws its own map:
  * route, distance, ETA and traffic always come from Google Maps.
  */
 class GoogleMapsNavigation(private val context: Context) : NavigationProvider {
+
+    override val status: StateFlow<NavigationStatus?> = RideNotificationListener.navigation
 
     override fun startNavigation(destination: Destination): Boolean {
         val avoid = buildString {

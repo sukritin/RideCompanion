@@ -12,3 +12,6 @@
 *.aab
 *.keystore
 *.jks
+
+# Per-phone state written by phone-setup/ride-setup.sh (removed apps, original settings)
+phone-setup/state/

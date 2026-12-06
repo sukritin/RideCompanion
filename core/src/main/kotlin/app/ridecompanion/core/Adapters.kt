@@ -15,7 +15,16 @@ data class Destination(
     val avoidHighways: Boolean = false,
 )
 
+/**
+ * What the navigation app is doing right now, as it reports it (Google Maps' ongoing navigation notification).
+ * Plain text as the app wrote it, e.g. "170 m", "2nd Main Rd", "16 hr 55 min · 928 km · 3:17 am ETA".
+ */
+data class NavigationStatus(val nextStep: String, val road: String, val summary: String)
+
 interface NavigationProvider {
+    /** Non-null while turn-by-turn navigation is running. */
+    val status: StateFlow<NavigationStatus?>
+
     /** Starts turn-by-turn navigation in two-wheeler mode. Returns false if no navigation app is available. */
     fun startNavigation(destination: Destination): Boolean
 
@@ -31,15 +40,36 @@ data class NowPlaying(
     val artist: String,
     val source: String,
     val isPlaying: Boolean,
-    /** Playback position as a fraction 0..1, or null when the player does not report it. */
-    val progress: Float?,
-)
+    val album: String = "",
+    /** Track length, or 0 when the player does not report it. */
+    val durationMs: Long = 0,
+    /** Position reported by the player at [positionAtMs] (a monotonic clock reading). */
+    val positionMs: Long = 0,
+    val positionAtMs: Long = 0,
+    val speed: Float = 1f,
+) {
+    /** Playback position as a fraction 0..1 at clock time [nowMs], or null when the player does not report it. */
+    fun progressAt(nowMs: Long): Float? {
+        if (durationMs <= 0) return null
+        val elapsed = if (isPlaying) ((nowMs - positionAtMs) * speed).toLong() else 0L
+        return ((positionMs + elapsed).toFloat() / durationMs).coerceIn(0f, 1f)
+    }
+}
+
+/** A music app that can be controlled right now. [id] is opaque to the core. */
+data class MediaSource(val id: String, val name: String, val selected: Boolean)
 
 interface MediaControl {
     val nowPlaying: StateFlow<NowPlaying?>
+
+    /** Players with a live session, at most three, for the source switch. */
+    val sources: StateFlow<List<MediaSource>>
     fun playPause()
     fun next()
     fun previous()
+
+    /** Pauses the current player and resumes the chosen one. */
+    fun selectSource(id: String)
 }
 
 data class Caller(val name: String, val number: String?)

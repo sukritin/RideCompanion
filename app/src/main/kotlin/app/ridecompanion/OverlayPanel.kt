@@ -1,199 +1,477 @@
 package app.ridecompanion
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.graphics.PixelFormat
-import android.view.GestureDetector
+import android.graphics.Rect
+import android.os.Build
+import android.os.SystemClock
 import android.view.ContextThemeWrapper
 import android.view.Gravity
 import android.view.LayoutInflater
-import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
-import android.widget.Button
-import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.widget.TextView
 import app.ridecompanion.core.CallState
 import app.ridecompanion.core.Destination
 import app.ridecompanion.core.GestureMap
+import app.ridecompanion.core.NavigationStatus
+import app.ridecompanion.core.MediaSource
 import app.ridecompanion.core.NowPlaying
 import app.ridecompanion.core.PanelGesture
 import app.ridecompanion.core.RideAction
 import app.ridecompanion.core.RideController
+import app.ridecompanion.core.SafetyPolicy
+import app.ridecompanion.core.TypingDecision
+import app.ridecompanion.databinding.ItemFavouriteBinding
+import app.ridecompanion.databinding.ItemPlaceBinding
+import app.ridecompanion.databinding.ItemSourceBinding
+import app.ridecompanion.databinding.ModuleStatusBinding
 import app.ridecompanion.databinding.PanelCallBinding
 import app.ridecompanion.databinding.PanelConfirmBinding
+import app.ridecompanion.databinding.PanelHandleBinding
+import app.ridecompanion.databinding.PanelNoteBinding
+import app.ridecompanion.databinding.PanelMusicBinding
 import app.ridecompanion.databinding.PanelRidingBinding
 import app.ridecompanion.databinding.PanelWhereToBinding
-import kotlin.math.abs
 
 /**
- * Design C1: a left-hand panel docked over Google Maps, sized for gloves.
- * The map side stays the live Google Maps app and keeps its own gestures.
+ * Map first: Google Maps has the whole screen and Ride Companion waits as a slim handle on the left edge.
+ * Tap or swipe the handle and the panel (design C1 screens, sized for gloves) slides out over the map; it slides
+ * away again after a few idle seconds or a tap on the map. Calls open it by themselves, track changes show a
+ * short note out of the handle.
  */
-@SuppressLint("ClickableViewAccessibility")
 class OverlayPanel(
     private val context: Context,
     private val controller: RideController,
     private val settings: RideSettings,
+    /** Rider held the speed readout: leave the ride and show the setup screen. */
+    private val onOpenSetup: () -> Unit,
 ) {
+    private enum class Screen(val autoHideMs: Long) {
+        RIDING(6_000), MUSIC(6_000), WHERE_TO(15_000), CONFIRM(15_000), CALL(0) // 0: stays while the call lasts
+    }
+
+    /** What is on screen: just the handle, the handle grown into a track note, or the full panel. */
+    private enum class Mode { HANDLE, NOTE, PANEL }
+
     private val windowManager = context.getSystemService(WindowManager::class.java)
     // Services have no theme; wrap so layouts get the Ride Companion look.
     private val themed = ContextThemeWrapper(context, R.style.Theme_RideCompanion)
     private val inflater = LayoutInflater.from(themed)
-    private val root = FrameLayout(themed)
+    private val root = PanelRoot(themed, ::onGesture, ::onOutsideTap, ::onAnyTouch)
 
     private val riding = PanelRidingBinding.inflate(inflater, root, false)
+    private val music = PanelMusicBinding.inflate(inflater, root, false)
     private val whereTo = PanelWhereToBinding.inflate(inflater, root, false)
     private val confirm = PanelConfirmBinding.inflate(inflater, root, false)
     private val call = PanelCallBinding.inflate(inflater, root, false)
+    private val handle = PanelHandleBinding.inflate(inflater, root, false)
+    private val note = PanelNoteBinding.inflate(inflater, root, false)
+
+    private val panelWidth = context.resources.getDimensionPixelSize(R.dimen.panel_width)
+    private val handleHeight = context.resources.getDimensionPixelSize(R.dimen.handle_touch_height)
+
+    private var mode = Mode.HANDLE
+    private var screen = Screen.RIDING
+    private var attached = false
 
     private var callState: CallState = CallState.Idle
-    private var current: View? = null
-    private var attached = false
+    private var status = StatusState()
+    private var now: NowPlaying? = null
     private var pending: Destination? = null
+    private var searchConfirmUntil = 0L
 
     private val params = WindowManager.LayoutParams(
-        context.resources.getDimensionPixelSize(R.dimen.panel_width),
-        WindowManager.LayoutParams.MATCH_PARENT,
+        WindowManager.LayoutParams.WRAP_CONTENT,
+        handleHeight,
         WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
-        WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+        // Not focusable: keys and the keyboard stay with Google Maps. Watch-outside: a tap on the map folds
+        // the panel away. Keep-screen-on: the dashboard must not sleep mid-ride.
+        WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+            WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH or
+            WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON,
         PixelFormat.TRANSLUCENT,
-    ).apply { gravity = Gravity.START or Gravity.TOP }
+    ).apply { gravity = Gravity.START or Gravity.CENTER_VERTICAL }
+
+    /** Moves the progress bar once a second, only while the Music screen is up and a track is playing. */
+    private val progressTick = object : Runnable {
+        override fun run() {
+            renderProgress()
+            if (attached && mode == Mode.PANEL && screen == Screen.MUSIC && now?.isPlaying == true) root.postDelayed(this, 1000)
+        }
+    }
+
+    private val resetSearchText = Runnable { whereTo.searchText.setText(R.string.search_in_maps) }
+    private val resetFavouritesLabel = Runnable { riding.favouritesLabel.setText(R.string.call_a_favourite) }
+    private val autoHide = Runnable { collapse() }
+    private val endNote = Runnable { if (mode == Mode.NOTE) setMode(Mode.HANDLE) }
 
     init {
         wireRiding()
+        wireMusic()
         wireWhereTo()
         wireConfirm()
         call.answerButton.setOnClickListener { controller.handle(RideAction.AnswerCall) }
         call.declineButton.setOnClickListener { controller.handle(RideAction.DeclineCall) }
-        show(riding.root)
+        // Holding the speed readout reopens setup: the only way back once Ride Companion is the home screen.
+        listOf(riding.status, music.status, call.status).forEach { s ->
+            s.root.setOnLongClickListener { onOpenSetup(); true }
+        }
+        handle.root.setOnClickListener { show(Screen.RIDING) }
+        // With gesture navigation, a swipe in from the left edge means Back, which would end navigation in Maps.
+        // Claim the handle's area so the swipe opens the panel instead (Android allows up to 200 dp per edge).
+        if (Build.VERSION.SDK_INT >= 29) { // gesture navigation (and this API) arrived in Android 10
+            handle.root.addOnLayoutChangeListener { v, _, _, _, _, _, _, _, _ ->
+                v.systemGestureExclusionRects = listOf(Rect(0, 0, v.width, v.height))
+            }
+        }
+        note.root.setOnClickListener { show(Screen.MUSIC) }
+        refreshSettings()
+        setMode(Mode.HANDLE)
     }
 
     fun show() {
+        if (attached) return
         windowManager.addView(root, params)
         attached = true
+        restartProgressTick()
     }
 
+    /** Takes the panel off screen. [show] brings it back as it was. */
     fun hide() {
+        root.removeCallbacks(progressTick)
+        root.removeCallbacks(autoHide)
+        root.removeCallbacks(endNote)
         if (attached) runCatching { windowManager.removeView(root) }
         attached = false
+    }
+
+    /** Re-reads favourites after the rider changes them in setup. */
+    fun refreshSettings() {
+        val favourites = settings.favourites
+        listOf(riding.fav1, riding.fav2, riding.fav3).forEachIndexed { i, chip: ItemFavouriteBinding ->
+            val fav = favourites.getOrNull(i)
+            chip.root.visibility = if (fav == null) View.INVISIBLE else View.VISIBLE
+            if (fav == null) return@forEachIndexed
+            chip.avatar.text = initial(fav.name)
+            chip.name.text = fav.name
+            chip.root.contentDescription = context.getString(R.string.hold_to_call, fav.name)
+            // Long press to call, so a stray tap with a glove never dials.
+            chip.root.setOnClickListener {
+                riding.favouritesLabel.text = context.getString(R.string.hold_to_call, fav.name)
+                root.removeCallbacks(resetFavouritesLabel)
+                root.postDelayed(resetFavouritesLabel, 2000)
+            }
+            chip.root.setOnLongClickListener { controller.handle(RideAction.CallFavourite(fav)); true }
+        }
     }
 
     // ---- Rendering ----
 
     fun renderNowPlaying(now: NowPlaying?) {
-        riding.trackTitle.text = now?.title ?: context.getString(R.string.nothing_playing)
-        riding.trackArtist.text = now?.let { listOf(it.artist, it.source).filter(String::isNotBlank).joinToString(" · ") }.orEmpty()
-        riding.playButton.setImageResource(if (now?.isPlaying == true) R.drawable.ic_pause else R.drawable.ic_play)
-        riding.playButton.contentDescription = context.getString(if (now?.isPlaying == true) R.string.pause else R.string.play)
+        val previousTitle = this.now?.title
+        this.now = now
+        val title = now?.title ?: context.getString(R.string.nothing_playing)
+        val playing = now?.isPlaying == true
+        val icon = if (playing) R.drawable.ic_pause else R.drawable.ic_play
+        val label = context.getString(if (playing) R.string.pause else R.string.play)
+
+        riding.trackTitle.text = title
+        riding.trackArtist.text = joined(now?.artist, now?.source)
+        riding.playButton.setImageResource(icon)
+        riding.playButton.contentDescription = label
+
+        music.trackTitle.text = title
+        music.trackArtist.text = joined(now?.artist, now?.album)
+        music.playButton.setImageResource(icon)
+        music.playButton.contentDescription = label
+        restartProgressTick()
+
+        // New track while the panel is folded away: say so briefly out of the handle.
+        if (mode != Mode.PANEL && now != null && previousTitle != null && now.title != previousTitle) {
+            note.noteTitle.text = now.title
+            note.noteSubtitle.text = joined(now.artist, now.source)
+            setMode(Mode.NOTE)
+            root.postDelayed(endNote, NOTE_MS)
+        }
+    }
+
+    fun renderSources(sources: List<MediaSource>) {
+        val row = music.sourceSwitch
+        row.removeAllViews()
+        row.visibility = if (sources.isEmpty()) View.INVISIBLE else View.VISIBLE
+        sources.forEachIndexed { i, source ->
+            if (i > 0) row.addView(View(themed).apply { setBackgroundResource(R.color.outline) }, LinearLayout.LayoutParams(dp(1), LinearLayout.LayoutParams.MATCH_PARENT))
+            val cell = ItemSourceBinding.inflate(inflater, row, false)
+            cell.name.text = source.name
+            cell.check.visibility = if (source.selected) View.VISIBLE else View.GONE
+            cell.root.isSelected = source.selected
+            cell.name.isSelected = source.selected
+            cell.root.setOnClickListener { if (!source.selected) controller.handle(RideAction.SelectSource(source)) }
+            row.addView(cell.root)
+        }
     }
 
     fun renderStatus(status: StatusState) {
-        riding.speedText.text = status.speedKmh?.toString() ?: "–"
-        riding.audioChip.text = context.getString(if (status.headsetConnected) R.string.headset_on else R.string.headset_off)
-        riding.batteryChip.text = status.batteryPercent?.let { "$it%" } ?: "–"
+        this.status = status
+        listOf(riding.status, music.status, call.status).forEach { s: ModuleStatusBinding ->
+            s.speedText.text = status.speedKmh?.toString() ?: context.getString(R.string.no_value)
+            s.audioChip.setText(if (status.headsetConnected) R.string.headset_on else R.string.headset_off)
+            s.audioChip.compoundDrawableTintList = ColorStateList.valueOf(
+                context.getColor(if (status.headsetConnected) R.color.primary else R.color.on_surface_variant),
+            )
+            s.batteryChip.text = status.batteryPercent?.let { "$it%" } ?: context.getString(R.string.no_value)
+        }
+        renderCallSubtitle()
+    }
+
+    /**
+     * While Google Maps navigates, the Where to card shows the next step and ETA instead of the prompt.
+     * Tapping it still opens Where to, to change the destination.
+     */
+    fun renderNavigation(nav: NavigationStatus?) {
+        if (nav == null) {
+            riding.whereToTitle.setText(R.string.where_to)
+            riding.whereToTitle.textSize = 20f
+            riding.whereToSub.visibility = View.GONE
+            riding.whereToIcon.setImageResource(R.drawable.ic_place)
+            riding.whereToButton.contentDescription = null
+            return
+        }
+        riding.whereToTitle.text = joined(nav.nextStep, nav.road)
+        riding.whereToTitle.textSize = 18f
+        riding.whereToSub.text = nav.summary
+        riding.whereToSub.visibility = if (nav.summary.isBlank()) View.GONE else View.VISIBLE
+        riding.whereToIcon.setImageResource(R.drawable.ic_navigation)
+        riding.whereToButton.contentDescription = context.getString(R.string.navigating_change)
     }
 
     fun renderCall(state: CallState) {
         callState = state
-        when (state) {
-            is CallState.Ringing -> {
-                call.callerName.text = state.caller.name
-                call.callerSub.setText(R.string.incoming_call)
-                call.answerButton.visibility = View.VISIBLE
-                call.declineButton.setText(R.string.decline)
-                show(call.root)
+        val caller = when (state) {
+            is CallState.Ringing -> state.caller
+            is CallState.Active -> state.caller
+            CallState.Idle -> {
+                if (screen == Screen.CALL) collapse()
+                return
             }
-            is CallState.Active -> {
-                call.callerName.text = state.caller.name
-                call.callerSub.setText(R.string.on_call)
-                call.answerButton.visibility = View.GONE
-                call.declineButton.setText(R.string.end_call)
-                show(call.root)
-            }
-            CallState.Idle -> if (current == call.root) show(riding.root)
         }
+        val ringing = state is CallState.Ringing
+        call.callerName.text = caller.name
+        call.callerAvatar.text = initial(caller.name)
+        call.answerButton.visibility = if (ringing) View.VISIBLE else View.GONE
+        call.answerSpacer.visibility = if (ringing) View.GONE else View.VISIBLE
+        call.declineLabel.setText(if (ringing) R.string.decline else R.string.end_call)
+        renderCallSubtitle()
+        show(Screen.CALL)
+    }
+
+    private fun renderCallSubtitle() {
+        val base = context.getString(if (callState is CallState.Ringing) R.string.incoming_call else R.string.on_call)
+        call.callerSub.text = if (status.headsetConnected) joined(base, context.getString(R.string.headset_on)) else base
+    }
+
+    private fun renderProgress() {
+        val progress = now?.progressAt(SystemClock.elapsedRealtime())
+        music.progress.visibility = if (progress == null) View.INVISIBLE else View.VISIBLE
+        if (progress != null) music.progress.progress = (progress * 1000).toInt()
+    }
+
+    private fun restartProgressTick() {
+        root.removeCallbacks(progressTick)
+        progressTick.run()
     }
 
     // ---- Screens ----
 
-    private fun show(view: View) {
-        if (current == view) return
+    /** Opens the panel on [next], sliding it out if it was folded away. */
+    private fun show(next: Screen) {
+        val changed = screen != next
+        screen = next
+        if (mode != Mode.PANEL) {
+            setMode(Mode.PANEL)
+            return
+        }
+        if (changed) {
+            root.removeAllViews()
+            root.addView(screenView(next))
+        }
+        scheduleAutoHide()
+        restartProgressTick()
+    }
+
+    /** Folds the panel back into the handle. Never during a call. */
+    private fun collapse() {
+        root.removeCallbacks(autoHide)
+        if (mode != Mode.PANEL || callState !is CallState.Idle) return
+        val view = root.getChildAt(0) ?: return
+        view.animate().translationX(-view.width.toFloat()).setDuration(SLIDE_MS).withEndAction {
+            view.translationX = 0f
+            screen = Screen.RIDING
+            setMode(Mode.HANDLE)
+        }.start()
+    }
+
+    private fun setMode(next: Mode) {
+        root.removeCallbacks(endNote)
+        mode = next
+        val view = when (next) {
+            Mode.HANDLE -> handle.root
+            Mode.NOTE -> note.root
+            Mode.PANEL -> screenView(screen)
+        }
         root.removeAllViews()
         root.addView(view)
-        current = view
-        // Destination screens widen the panel (design: 460 dp); riding and call screens stay narrow.
-        val wide = view == whereTo.root || view == confirm.root
-        params.width = context.resources.getDimensionPixelSize(if (wide) R.dimen.panel_width_wide else R.dimen.panel_width)
+        params.apply {
+            when (next) {
+                Mode.PANEL -> { width = panelWidth; height = WindowManager.LayoutParams.MATCH_PARENT; gravity = Gravity.START or Gravity.TOP }
+                Mode.HANDLE -> { width = WindowManager.LayoutParams.WRAP_CONTENT; height = handleHeight; gravity = Gravity.START or Gravity.CENTER_VERTICAL }
+                Mode.NOTE -> { width = WindowManager.LayoutParams.WRAP_CONTENT; height = WindowManager.LayoutParams.WRAP_CONTENT; gravity = Gravity.START or Gravity.CENTER_VERTICAL }
+            }
+        }
         if (attached) windowManager.updateViewLayout(root, params)
+        if (next == Mode.PANEL) {
+            view.translationX = -panelWidth.toFloat()
+            view.animate().translationX(0f).setDuration(SLIDE_MS).start()
+            scheduleAutoHide()
+        } else {
+            root.removeCallbacks(autoHide)
+        }
+        restartProgressTick()
+    }
+
+    private fun screenView(s: Screen): View = when (s) {
+        Screen.RIDING -> riding.root
+        Screen.MUSIC -> music.root
+        Screen.WHERE_TO -> whereTo.root
+        Screen.CONFIRM -> confirm.root
+        Screen.CALL -> call.root
+    }
+
+    private fun scheduleAutoHide() {
+        root.removeCallbacks(autoHide)
+        if (mode == Mode.PANEL && screen.autoHideMs > 0) root.postDelayed(autoHide, screen.autoHideMs)
+    }
+
+    /** Every touch on the open panel restarts its idle timer. */
+    private fun onAnyTouch() {
+        if (mode == Mode.PANEL) scheduleAutoHide()
+    }
+
+    private fun onGesture(gesture: PanelGesture) {
+        // Folded away: a swipe out of the handle opens the panel; nothing else.
+        if (mode != Mode.PANEL) {
+            if (gesture == PanelGesture.SWIPE_RIGHT) show(Screen.RIDING)
+            return
+        }
+        val action = GestureMap.actionFor(gesture, callState)
+        when {
+            // Track swipes only where music is on screen, so scrolling places never skips a song.
+            action is RideAction.DeclineCall || (action != null && (screen == Screen.RIDING || screen == Screen.MUSIC)) ->
+                controller.handle(action)
+            gesture == PanelGesture.SWIPE_UP && screen == Screen.RIDING -> show(Screen.MUSIC)
+            gesture == PanelGesture.SWIPE_DOWN && screen == Screen.MUSIC -> show(Screen.RIDING)
+        }
+    }
+
+    /** A tap on the Google Maps side: the rider wants the map back. */
+    private fun onOutsideTap() {
+        if (mode == Mode.PANEL) collapse()
     }
 
     private fun wireRiding() {
         riding.playButton.setOnClickListener { controller.handle(RideAction.PlayPause) }
         riding.nextButton.setOnClickListener { controller.handle(RideAction.NextTrack) }
         riding.prevButton.setOnClickListener { controller.handle(RideAction.PreviousTrack) }
+        riding.trackInfo.setOnClickListener { show(Screen.MUSIC) }
+        riding.trackInfo.setOnLongClickListener { openVoice(); true }
         riding.whereToButton.setOnClickListener { openWhereTo() }
         riding.whereToMic.setOnClickListener { openVoice() }
+    }
 
-        val favButtons = listOf(riding.fav1, riding.fav2, riding.fav3)
-        val favourites = settings.favourites
-        favButtons.forEachIndexed { i, button ->
-            val fav = favourites.getOrNull(i)
-            button.visibility = if (fav == null) View.INVISIBLE else View.VISIBLE
-            button.text = fav?.name
-            // Long press to call, so a stray tap with a glove never dials.
-            button.setOnClickListener { button.setText(R.string.hold_to_call) ; button.postDelayed({ button.text = fav?.name }, 1500) }
-            button.setOnLongClickListener { fav?.let { controller.handle(RideAction.CallFavourite(it)) }; true }
-        }
-
-        val detector = GestureDetector(context, object : GestureDetector.SimpleOnGestureListener() {
-            override fun onDown(e: MotionEvent) = true
-            override fun onFling(e1: MotionEvent?, e2: MotionEvent, vx: Float, vy: Float): Boolean {
-                val start = e1 ?: return false
-                val dx = e2.x - start.x
-                val dy = e2.y - start.y
-                val gesture = when {
-                    abs(dx) > abs(dy) && abs(dx) > SWIPE_MIN -> if (dx < 0) PanelGesture.SWIPE_LEFT else PanelGesture.SWIPE_RIGHT
-                    abs(dy) > SWIPE_MIN -> if (dy < 0) PanelGesture.SWIPE_UP else PanelGesture.SWIPE_DOWN
-                    else -> return false
-                }
-                GestureMap.actionFor(gesture, callState)?.let(controller::handle)
-                return true
-            }
-            override fun onLongPress(e: MotionEvent) = openVoice()
-        })
-        riding.mediaCard.setOnTouchListener { _, event -> detector.onTouchEvent(event) }
+    private fun wireMusic() {
+        music.playButton.setOnClickListener { controller.handle(RideAction.PlayPause) }
+        music.nextButton.setOnClickListener { controller.handle(RideAction.NextTrack) }
+        music.prevButton.setOnClickListener { controller.handle(RideAction.PreviousTrack) }
+        music.trackInfo.setOnClickListener { show(Screen.RIDING) }
+        music.trackInfo.setOnLongClickListener { openVoice(); true }
+        music.sourceSwitch.clipToOutline = true // selected cell follows the pill's rounded ends
     }
 
     private fun wireWhereTo() {
-        whereTo.closeButton.setOnClickListener { show(riding.root) }
-        whereTo.searchButton.setOnClickListener {
-            show(riding.root)
-            controller.handle(RideAction.OpenMapSearch)
-        }
+        whereTo.closeButton.setOnClickListener { show(Screen.RIDING) }
         whereTo.micButton.setOnClickListener { openVoice() }
+        whereTo.searchButton.setOnClickListener {
+            // Searching means typing. Gentle asks once, Strict refuses, both only while moving.
+            val speed = status.speedKmh?.toFloat() ?: 0f
+            when (SafetyPolicy.typing(settings.safetyLevel, speed)) {
+                TypingDecision.ALLOW -> openSearch()
+                TypingDecision.CONFIRM_ONCE ->
+                    if (SystemClock.uptimeMillis() < searchConfirmUntil) openSearch()
+                    else {
+                        searchConfirmUntil = SystemClock.uptimeMillis() + CONFIRM_WINDOW_MS
+                        flashSearchText(R.string.search_confirm)
+                    }
+                TypingDecision.BLOCK -> flashSearchText(R.string.search_blocked)
+            }
+        }
+    }
+
+    private fun flashSearchText(text: Int) {
+        whereTo.searchText.setText(text)
+        root.removeCallbacks(resetSearchText)
+        root.postDelayed(resetSearchText, CONFIRM_WINDOW_MS)
+    }
+
+    private fun openSearch() {
+        searchConfirmUntil = 0
+        root.removeCallbacks(resetSearchText)
+        resetSearchText.run()
+        collapse()
+        controller.handle(RideAction.OpenMapSearch)
     }
 
     private fun openWhereTo() {
         whereTo.placesList.removeAllViews()
-        val places = settings.savedPlaces()
+        val places = settings.savedPlaces(context.getString(R.string.place_home), context.getString(R.string.place_office))
         whereTo.emptyText.visibility = if (places.isEmpty()) View.VISIBLE else View.GONE
         places.forEach { place ->
-            val row = inflater.inflate(R.layout.item_place, whereTo.placesList, false) as Button
-            row.text = place.label
-            row.setOnClickListener { openConfirm(place) }
-            whereTo.placesList.addView(row)
+            val row = ItemPlaceBinding.inflate(inflater, whereTo.placesList, false)
+            val saved = place.kind != PlaceKind.RECENT
+            row.title.text = place.destination.label
+            row.subtitle.setText(if (saved) R.string.saved_place else R.string.recent_place)
+            row.icon.setImageResource(
+                when (place.kind) {
+                    PlaceKind.HOME -> R.drawable.ic_home
+                    PlaceKind.OFFICE -> R.drawable.ic_work
+                    PlaceKind.RECENT -> R.drawable.ic_history
+                },
+            )
+            row.icon.setBackgroundResource(if (saved) R.drawable.bg_icon_primary else R.drawable.bg_circle_neutral)
+            row.icon.imageTintList = ColorStateList.valueOf(
+                context.getColor(if (saved) R.color.on_primary_container else R.color.on_surface_variant),
+            )
+            row.root.setOnClickListener { openConfirm(place.destination) }
+            whereTo.placesList.addView(row.root)
         }
-        show(whereTo.root)
+        show(Screen.WHERE_TO)
     }
 
     private fun wireConfirm() {
         confirm.backButton.setOnClickListener { openWhereTo() }
+        listOf(confirm.avoidTolls, confirm.avoidHighways).forEach { chip ->
+            chip.setOnClickListener { setToggle(chip, !chip.isSelected) }
+        }
         confirm.startButton.setOnClickListener {
             val dest = pending ?: return@setOnClickListener
-            val chosen = dest.copy(avoidTolls = confirm.avoidTolls.isChecked, avoidHighways = confirm.avoidHighways.isChecked)
+            val chosen = dest.copy(avoidTolls = confirm.avoidTolls.isSelected, avoidHighways = confirm.avoidHighways.isSelected)
+            settings.avoidTolls = chosen.avoidTolls
+            settings.avoidHighways = chosen.avoidHighways
             settings.remember(chosen)
-            show(riding.root)
+            collapse()
             controller.handle(RideAction.Navigate(chosen))
         }
     }
@@ -201,7 +479,9 @@ class OverlayPanel(
     private fun openConfirm(destination: Destination) {
         pending = destination
         confirm.destinationName.text = destination.label
-        show(confirm.root)
+        setToggle(confirm.avoidTolls, settings.avoidTolls)
+        setToggle(confirm.avoidHighways, settings.avoidHighways)
+        show(Screen.CONFIRM)
     }
 
     /** Google Assistant: "navigate to…", "call…". Ride Companion's own voice commands come in Phase 3. */
@@ -211,7 +491,21 @@ class OverlayPanel(
         }
     }
 
+    private fun dp(value: Int) = (value * context.resources.displayMetrics.density).toInt()
+
+    private fun initial(name: String) = name.trim().firstOrNull { it.isLetterOrDigit() }?.uppercase() ?: "?"
+
+    private fun joined(vararg parts: String?) = parts.filterNot { it.isNullOrBlank() }.joinToString(" · ")
+
     companion object {
-        private const val SWIPE_MIN = 80f
+        private const val CONFIRM_WINDOW_MS = 5000L
+        private const val NOTE_MS = 2500L
+        private const val SLIDE_MS = 180L
+
+        /** Filter chip look shared with the setup screen: filled with a tick when selected. */
+        fun setToggle(chip: TextView, selected: Boolean) {
+            chip.isSelected = selected
+            chip.setCompoundDrawablesRelativeWithIntrinsicBounds(if (selected) R.drawable.ic_check else 0, 0, 0, 0)
+        }
     }
 }

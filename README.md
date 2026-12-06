@@ -28,10 +28,12 @@ Moving to dedicated hardware later means adding a new adapters module, not rewri
 
 1. Open the folder in Android Studio (Ladybug or newer) and let it sync, or run `./gradlew assembleDebug` (Gradle 8.14 wrapper included).
 2. Install on the ride phone: `./gradlew :app:installDebug`. Run the core tests with `./gradlew :core:test`.
-3. On the phone, grant: **Display over other apps**, **Notification access** (for music), **Phone** and **Contacts**.
+3. On the phone, grant: **Display over other apps**, **Notification access** (for music, and to read Google Maps' next turn and ETA), **Phone** and **Contacts**.
 4. Press Home and pick **Ride Companion** as the default launcher.
 
-Dependency versions in `gradle/libs.versions.toml` were chosen without a network check; bump them to the latest stable if Android Studio suggests it.
+You need JDK 17 and an Android SDK; point `local.properties` at it (`sdk.dir=/path/to/sdk`). To change places, favourites or the safety level later, hold the speed readout on the panel: it reopens setup.
+
+Dependency versions in `gradle/libs.versions.toml` build as they are; bump them to the latest stable if Android Studio suggests it.
 
 ## Docs
 

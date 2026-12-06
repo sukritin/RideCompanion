@@ -8,7 +8,7 @@ Android launcher that turns a spare phone into a motorcycle dashboard. Owner rid
 
 - **Google Maps only, strictly.** Never draw our own map or route. Start navigation with the `google.navigation:` intent, `mode=l` (two-wheeler). Route, ETA and traffic come from Google Maps itself.
 - **Touch-first, built for gloves.** No physical handlebar buttons are planned. Targets ≥ 56 dp, main actions 72–96 dp, actions fire on release.
-- **Controls on the LEFT.** The right hand is on the throttle; the left hand is free. Design "C1": a left panel docked beside the live Google Maps app.
+- **Controls on the LEFT.** The right hand is on the throttle; the left hand is free. Design "C1" screens, now **map first**: Google Maps fills the screen, Ride Companion waits as a slim handle on the left edge and its panel slides out over the map only when used (auto-hides; calls open it by themselves). Decided 6 Dec 2026 after the first phone run: a docked panel left the map too small. Split-screen was tested and works, but only at 50/50 on this phone.
 - **Material 3 look**, dark tonal theme from one green seed (`#8DD88C` primary). Modular cards: Status, Where to, Media, Favourites.
 - **Safety lock is lenient.** Levels Off / Gentle (default) / Strict. Gentle never blocks; it asks "Continue?" once when typing at speed.
 - **Lean.** One foreground service, no polling, plain Views for the overlay, minimal libraries; the phone is low-RAM and Google Maps needs the memory.
@@ -25,9 +25,13 @@ Android launcher that turns a spare phone into a motorcycle dashboard. Owner rid
 
 - `core/` plain Kotlin, no Android imports. Actions, `GestureMap`, `SafetyPolicy`, adapter interfaces, `RideController`. Unit tests here.
 - `adapters-android/` implementations: `GoogleMapsNavigation`, `MediaSessionControl` (+ `RideNotificationListener`), `TelecomCallControl`, `TtsSpeaker`.
-- `app/` `LauncherActivity` (home screen + setup), `RideService` (foreground), `OverlayPanel` (left panel screens), `RideStatus`, `RideSettings`.
+- `app/` `LauncherActivity` (home screen + setup), `RideService` (foreground), `OverlayPanel` (left panel screens: riding, music, where to, ready to ride, call), `PanelRoot` (swipes, short-press filter, taps on the map side), `RideStatus`, `RideSettings`.
 
 New devices get a new adapters module; keep `core` device-independent.
+
+## Phone setup
+
+`phone-setup/ride-setup.sh` (with `phone-setup/README.md`) sets up a rider's phone end to end: optional debloat (rider picks the apps), build, install with permissions and home role, places and favourites, riding settings (hidden navigation bar and status icons), start. Agents: follow the README's "For agents" section (also the `setup-ride-phone` skill).
 
 ## Build and test
 
@@ -37,7 +41,11 @@ New devices get a new adapters module; keep `core` device-independent.
 ./gradlew :app:installDebug   # phone connected over ADB
 ```
 
-The first commit was written without compiling (no network in that session). Expect small fixes on the first build, and check `gradle/libs.versions.toml` for newer stable versions.
+The project builds, lints clean and passes `:core:test`. First run on a phone (Motorola Edge 40 Neo, Android 15, 6 Dec 2026): all five screens render to the design and panel gestures work. Not yet tried on a device: music with a real player, calls, and navigation with a network. Needs JDK 17 and an Android SDK (`local.properties` with `sdk.dir=...`, not checked in).
+
+Testing over ADB: the panel drops presses under 20 ms, so `adb shell input tap` is ignored on it; use `input swipe x y x y 150`. A debug build's settings can be written with `run-as app.ridecompanion` (`shared_prefs/ride_settings.xml`).
+
+The panel is inflated in `RideService` with the framework inflater, not AppCompat: use `android:tint` / `android:drawableStart` in panel layouts (the matching lint checks are disabled in `app/build.gradle.kts`).
 
 ## Design references
 

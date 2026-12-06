@@ -3,11 +3,15 @@ package app.ridecompanion.core
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class RideControllerTest {
 
     private class FakeNav(private val available: Boolean = true) : NavigationProvider {
+        override val status: StateFlow<NavigationStatus?> = MutableStateFlow(null)
         val started = mutableListOf<Destination>()
         override fun startNavigation(destination: Destination) = available.also { if (it) started += destination }
         override fun openSearch() = available
@@ -16,8 +20,11 @@ class RideControllerTest {
 
     private class FakeMedia(playing: Boolean) : MediaControl {
         override val nowPlaying: StateFlow<NowPlaying?> =
-            MutableStateFlow(NowPlaying("Song", "Artist", "YT Music", playing, null))
+            MutableStateFlow(NowPlaying("Song", "Artist", "YT Music", playing))
+        override val sources: StateFlow<List<MediaSource>> = MutableStateFlow(emptyList())
         var toggles = 0
+        val selected = mutableListOf<String>()
+        override fun selectSource(id: String) { selected += id }
         override fun playPause() { toggles++ }
         override fun next() {}
         override fun previous() {}
@@ -78,5 +85,34 @@ class RideControllerTest {
         assertEquals(RideAction.DeclineCall, GestureMap.actionFor(PanelGesture.SWIPE_DOWN, ringing))
         assertEquals(null, GestureMap.actionFor(PanelGesture.SWIPE_DOWN, CallState.Idle))
         assertEquals(RideAction.NextTrack, GestureMap.actionFor(PanelGesture.SWIPE_LEFT, CallState.Idle))
+    }
+
+    @Test fun `swipes do not change track during a call`() {
+        val active = CallState.Active(Caller("Rahul", null), muted = false)
+        assertNull(GestureMap.actionFor(PanelGesture.SWIPE_LEFT, active))
+        assertNull(GestureMap.actionFor(PanelGesture.SWIPE_RIGHT, CallState.Ringing(Caller("Rahul", null))))
+    }
+
+    @Test fun `selecting a source switches player and says its name`() {
+        val media = FakeMedia(playing = true)
+        val speaker = FakeSpeaker()
+        RideController(FakeNav(), media, FakeCalls(), speaker)
+            .handle(RideAction.SelectSource(MediaSource("com.spotify.music", "Spotify", selected = false)))
+        assertEquals(listOf("com.spotify.music"), media.selected)
+        assertEquals(listOf("Spotify"), speaker.said)
+    }
+
+    @Test fun `progress advances only while playing`() {
+        val playing = NowPlaying("Song", "Artist", "YT Music", isPlaying = true, durationMs = 200_000, positionMs = 50_000, positionAtMs = 1_000)
+        assertEquals(0.25f, playing.progressAt(1_000)!!, 0.001f)
+        assertEquals(0.5f, playing.progressAt(51_000)!!, 0.001f)
+        assertEquals(1f, playing.progressAt(900_000)!!, 0.001f)
+        assertEquals(0.25f, playing.copy(isPlaying = false).progressAt(51_000)!!, 0.001f)
+        assertNull(playing.copy(durationMs = 0).progressAt(51_000))
+    }
+
+    @Test fun `very short presses are ignored`() {
+        assertFalse(TouchFilter.isDeliberate(5))
+        assertTrue(TouchFilter.isDeliberate(60))
     }
 }

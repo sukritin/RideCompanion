@@ -21,7 +21,11 @@ import kotlinx.coroutines.flow.StateFlow
  * Answers, declines and places calls without becoming the default dialer.
  * Call audio goes to the paired Cardo headset through normal Bluetooth HFP.
  */
-class TelecomCallControl(private val context: Context) : CallControl {
+class TelecomCallControl(
+    private val context: Context,
+    /** Called right after we start an outgoing call, when the phone's call screen is about to appear. */
+    private val onDialling: () -> Unit = {},
+) : CallControl {
 
     private val telecom = context.getSystemService(TelecomManager::class.java)
     private val telephony = context.getSystemService(TelephonyManager::class.java)
@@ -39,10 +43,11 @@ class TelecomCallControl(private val context: Context) : CallControl {
             _callState.value = when (state) {
                 TelephonyManager.CALL_STATE_RINGING -> CallState.Ringing(caller)
                 TelephonyManager.CALL_STATE_OFFHOOK -> CallState.Active(
-                    (_callState.value as? CallState.Ringing)?.caller ?: caller, muted = false,
+                    (_callState.value as? CallState.Ringing)?.caller ?: outgoing ?: caller, muted = false,
                 )
                 else -> CallState.Idle
             }
+            if (state != TelephonyManager.CALL_STATE_OFFHOOK) outgoing = null
         }
     }
 
@@ -70,11 +75,16 @@ class TelecomCallControl(private val context: Context) : CallControl {
         return telecom.endCall()
     }
 
+    /** The number we are dialling, so the call card shows the favourite's name rather than "Unknown caller". */
+    private var outgoing: Caller? = null
+
     override fun call(number: String): Boolean {
         if (!granted(Manifest.permission.CALL_PHONE)) return false
+        outgoing = Caller(lookupName(number) ?: number, number)
         context.startActivity(
             Intent(Intent.ACTION_CALL, Uri.fromParts("tel", number, null)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
         )
+        onDialling()
         return true
     }
 

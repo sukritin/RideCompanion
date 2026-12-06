@@ -11,12 +11,19 @@
     <string name="setup_home">Home address</string>
     <string name="setup_office">Office address</string>
     <string name="setup_favourites">Favourites, one per line: Name, number (up to 3)</string>
+    <string name="setup_safety">Safety lock while moving</string>
+    <string name="safety_off">Off</string>
+    <string name="safety_gentle">Gentle</string>
+    <string name="safety_strict">Strict</string>
+    <string name="setup_hint">To come back to this screen later, hold the speed readout on the panel.</string>
     <string name="setup_start">Start riding</string>
 
+    <string name="no_value">–</string>
     <string name="kmh">km/h</string>
     <string name="headset_on">Cardo</string>
     <string name="headset_off">No headset</string>
     <string name="where_to">Where to?</string>
+    <string name="navigating_change">Navigating. Tap to change destination</string>
     <string name="speak_destination">Speak a destination</string>
     <string name="nothing_playing">Nothing playing</string>
     <string name="play">Play</string>
@@ -24,12 +31,21 @@
     <string name="next_track">Next track</string>
     <string name="previous_track">Previous track</string>
     <string name="call_a_favourite">Call a favourite</string>
-    <string name="hold_to_call">Hold to call</string>
+    <string name="hold_to_call">Hold to call %1$s</string>
+    <string name="open_music">Open music</string>
+    <string name="open_panel">Open ride panel</string>
+    <string name="music_source">Music source</string>
 
     <string name="close">Close</string>
     <string name="back">Back</string>
     <string name="saved_and_recent">Saved and recent</string>
-    <string name="no_places">Add Home and Office in setup, or search below.</string>
+    <string name="no_places">Add Home and Office in setup, or search above.</string>
+    <string name="saved_place">Saved place</string>
+    <string name="recent_place">Recent</string>
+    <string name="place_home">Home</string>
+    <string name="place_office">Office</string>
+    <string name="search_confirm">Moving. Continue? Tap again</string>
+    <string name="search_blocked">Stop to type, or use the mic</string>
     <string name="search_in_maps">Search in Google Maps</string>
     <string name="ready_to_ride">Ready to ride</string>
     <string name="two_wheeler_route">Two-wheeler route in Google Maps</string>
@@ -38,8 +54,9 @@
     <string name="start_in_maps">Start in Google Maps</string>
 
     <string name="incoming_call">Incoming call</string>
-    <string name="on_call">On call · Cardo</string>
+    <string name="on_call">On call</string>
     <string name="answer">Answer</string>
     <string name="decline">Decline</string>
     <string name="end_call">End call</string>
+    <string name="call_failed">Call failed</string>
 </resources>

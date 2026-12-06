@@ -1,0 +1,7 @@
+# Suggested removals added on Xiaomi, Redmi and POCO phones (manufacturer "xiaomi"). Offered as choices only.
+
+com.miui.msa.global                     # System ads
+com.miui.analytics                      # Usage analytics
+com.xiaomi.glgm                         # Games
+com.xiaomi.mipicks                      # GetApps store
+com.miui.videoplayer                    # Mi Video

@@ -9,6 +9,9 @@
         <item name="colorAccent">@color/primary</item>
     </style>
 
+    <!-- Empty root so the dotted names below (Ride.Button, Ride.Chip) have a parent to resolve. -->
+    <style name="Ride" />
+
     <!-- Shared button looks. Text sizes stay large for glances in sunlight. -->
     <style name="Ride.Button" parent="Widget.AppCompat.Button.Borderless">
         <item name="android:minHeight">@dimen/target_min</item>
@@ -29,10 +32,30 @@
     <style name="Ride.Chip">
         <item name="android:layout_height">32dp</item>
         <item name="android:gravity">center</item>
-        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingStart">8dp</item>
         <item name="android:paddingEnd">12dp</item>
+        <item name="android:drawablePadding">6dp</item>
+        <item name="android:drawableTint">@color/primary</item>
         <item name="android:background">@drawable/bg_chip</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:textSize">13sp</item>
         <item name="android:textColor">@color/on_surface</item>
+    </style>
+
+    <!-- Filter chip: set isSelected from code; a tick is added while selected. -->
+    <style name="Ride.Toggle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:drawablePadding">8dp</item>
+        <item name="android:drawableTint">@color/on_secondary_container</item>
+        <item name="android:background">@drawable/bg_toggle</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/toggle_text</item>
     </style>
 </resources>

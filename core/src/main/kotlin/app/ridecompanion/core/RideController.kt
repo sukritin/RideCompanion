@@ -19,6 +19,7 @@ class RideController(
             }
             RideAction.NextTrack -> { media.next(); speaker.say("Next track") }
             RideAction.PreviousTrack -> { media.previous(); speaker.say("Previous track") }
+            is RideAction.SelectSource -> { media.selectSource(action.source.id); speaker.say(action.source.name) }
             RideAction.AnswerCall -> calls.answer()
             RideAction.DeclineCall -> if (calls.decline()) speaker.say("Call declined")
             is RideAction.CallFavourite -> {

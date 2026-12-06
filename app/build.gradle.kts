@@ -27,6 +27,12 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    lint {
+        // The panel is inflated in a service with the framework inflater (no AppCompat views),
+        // so android:tint / android:drawableStart are the attributes that actually apply there.
+        disable += setOf("UseAppTint", "UseCompatTextViewDrawableXml", "UseCompatTextViewDrawableApis")
+    }
+
     buildFeatures {
         viewBinding = true
     }

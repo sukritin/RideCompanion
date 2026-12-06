@@ -1,0 +1,11 @@
+# Offered under "Optional": apps some riders keep. Never preselected; the rider picks.
+
+com.google.android.youtube              # YouTube (videos; music uses YouTube Music)
+com.google.android.apps.wellbeing       # Digital Wellbeing
+com.google.android.apps.nbu.files       # Files by Google
+com.google.android.calculator           # Calculator
+com.google.android.deskclock            # Clock and alarms
+com.google.android.apps.wallpaper       # Wallpaper picker
+com.motorola.moto                       # Moto app (gestures such as chop-chop torch)
+com.motorola.actions                    # Moto Actions
+com.lenovo.lsf.user                     # Lenovo ID

@@ -1,0 +1,9 @@
+# Suggested removals added on Samsung phones (manufacturer "samsung"). Offered as choices only; the rider picks.
+
+com.samsung.android.game.gamehome       # Game Launcher
+com.samsung.android.game.gametools      # Game Booster
+com.samsung.android.arzone              # AR Zone
+com.samsung.android.aremoji             # AR Emoji
+com.samsung.android.app.tips            # Tips
+com.samsung.android.app.spage           # Samsung Free / Daily feed
+com.samsung.android.kidsinstaller       # Samsung Kids installer
