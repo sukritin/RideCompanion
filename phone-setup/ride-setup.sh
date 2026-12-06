@@ -406,6 +406,13 @@ cmd_build() {
 # ---------------------------------------------------------------- install
 
 cmd_install() {
+    while [ "$#" -gt 0 ]; do
+        case "$1" in
+            --apk) shift; [ "$#" -gt 0 ] || die "--apk needs a file"; APK="$1" ;;
+            *) die "install: unknown option $1" ;;
+        esac
+        shift
+    done
     need_device
     step "Install Ride Companion on $(sh_ getprop ro.product.model)"
     [ -f "$APK" ] || die "No app built yet. Run: ./ride-setup.sh build"
@@ -422,6 +429,11 @@ cmd_install() {
     sh_ appops set "$PKG" SYSTEM_ALERT_WINDOW allow
     ok "Allowed to draw the panel over Google Maps"
     sh_ cmd notification allow_listener "$LISTENER" >/dev/null 2>&1 || true
+    # The setting can take a moment to show up right after an install.
+    local tries=0
+    until sh_ settings get secure enabled_notification_listeners | grep -q "$PKG" || [ "$tries" -ge 5 ]; do
+        sleep 1; tries=$((tries + 1))
+    done
     if sh_ settings get secure enabled_notification_listeners | grep -q "$PKG"; then ok "Notification access on (music control, Maps' next turn)";
     else warn "Could not turn on notification access: Settings > Notifications > Device & app notifications > Ride Companion"; fi
     sh_ dumpsys deviceidle whitelist +"$PKG" >/dev/null 2>&1 || true
@@ -662,7 +674,8 @@ Usage: ./ride-setup.sh [-s SERIAL] [--yes] <command> [options]
     --suggested            remove every app in the "Suggested" group (asks unless --yes)
   restore-apps [pkg ...]   put back apps removed by debloat (all of them if none named)
   build [--skip-tests]     build the app from this repo (JDK 17 + Android SDK)
-  install                  install the app and grant its permissions
+  install [--apk FILE]     install the app and grant its permissions (default: the debug build;
+                           --apk installs another, e.g. a release APK)
   configure ...            set places and favourites: --home TEXT --office TEXT
                            --favourite "Name:number" (up to 3) --safety off|gentle|strict
   tune [--keep-navbar] [--keep-statusbar]
@@ -702,7 +715,7 @@ main() {
         debloat) cmd_debloat "$@" ;;
         restore-apps) cmd_restore_apps "$@" ;;
         build) cmd_build "$@" ;;
-        install) cmd_install ;;
+        install) cmd_install "$@" ;;
         configure) cmd_configure "$@" ;;
         tune) cmd_tune "$@" ;;
         statusbar) cmd_statusbar ;;

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Folded away: one tab on the left edge. The chevron opens the panel; while a player has a track, the same tab
-  grows to show it, and tapping the song opens Music. The touch frame is taller than the tab, for gloves.
+  Folded away: one tab on the left edge. The chevron opens the panel; while a player has a track, the tab adds a
+  music button (opens Music) and, while riding, the song's title. The touch frame is taller than the tab, for gloves.
 -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
@@ -51,7 +51,9 @@
                 android:src="@drawable/ic_music_note"
                 android:tint="?attr/rcOnAccent" />
 
+            <!-- Hidden in the compact state (the rider is using Maps); the music button stays. -->
             <LinearLayout
+                android:id="@+id/nowText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"

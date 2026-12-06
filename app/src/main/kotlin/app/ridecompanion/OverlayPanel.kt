@@ -86,6 +86,13 @@ class OverlayPanel(
     private var callState: CallState = CallState.Idle
     private var status = StatusState()
     private var now: NowPlaying? = null
+
+    // The folded tab shows the song's title only while riding: Maps navigating and the map left alone for a bit.
+    // Touching the map (searching, panning) or browsing Maps without a route keeps it compact.
+    private var navigating = false
+    private var mapTouchedAt = 0L
+    private var peekUntil = 0L
+    private val refreshNote = Runnable { renderNote() }
     private var pending: Destination? = null
     private var searchConfirmUntil = 0L
 
@@ -188,6 +195,7 @@ class OverlayPanel(
     // ---- Rendering ----
 
     fun renderNowPlaying(now: NowPlaying?) {
+        val previousTitle = this.now?.title
         this.now = now
         val title = now?.title ?: context.getString(R.string.nothing_playing)
         val playing = now?.isPlaying == true
@@ -205,17 +213,33 @@ class OverlayPanel(
         music.playButton.contentDescription = label
         restartProgressTick()
 
+        // A new track shows its title for a moment, even while the rider is using Maps.
+        if (now != null && previousTitle != null && now.title != previousTitle) peekUntil = SystemClock.uptimeMillis() + PEEK_MS
         renderNote()
     }
 
     /** While a player has a track (playing or paused), the folded tab grows to show it; otherwise it's just the chevron. */
     private fun renderNote() {
+        root.removeCallbacks(refreshNote)
         val now = now
         handle.nowPlaying.visibility = if (now == null) View.GONE else View.VISIBLE
         if (now == null) return
         handle.nowLabel.setText(if (now.isPlaying) R.string.now_in_helmet else R.string.paused_caps)
         handle.nowTitle.text = joined(now.title, now.artist)
         handle.nowPlaying.contentDescription = context.getString(R.string.open_music_now, now.title)
+
+        val t = SystemClock.uptimeMillis()
+        val quietAt = mapTouchedAt + MAP_QUIET_MS
+        val peeking = t < peekUntil
+        val riding = navigating && t >= quietAt
+        val expanded = peeking || riding
+        handle.nowText.visibility = if (expanded) View.VISIBLE else View.GONE
+        handle.nowPlaying.setPaddingRelative(
+            handle.nowPlaying.paddingStart, 0, dp(if (expanded) 24 else 10), 0,
+        )
+        // Come back when the state can change by itself: the peek ends, or the map has been quiet long enough.
+        val next = listOfNotNull(peekUntil.takeIf { peeking }, quietAt.takeIf { navigating && !riding }).minOrNull()
+        if (next != null) root.postDelayed(refreshNote, next - t)
     }
 
     fun renderSources(sources: List<MediaSource>) {
@@ -257,6 +281,9 @@ class OverlayPanel(
      * Tapping it still opens Where to, to change the destination.
      */
     fun renderNavigation(nav: NavigationStatus?) {
+        val wasNavigating = navigating
+        navigating = nav != null
+        if (navigating != wasNavigating) renderNote()
         if (nav == null) {
             riding.whereToTitle.setText(R.string.where_to)
             riding.whereToTitle.textSize = 24f
@@ -428,9 +455,13 @@ class OverlayPanel(
     }
 
     /** A tap on the Google Maps side: the rider wants the map back. */
+    /** A touch on the Google Maps side: fold the panel away, or keep the folded tab compact while Maps is in use. */
     private fun onOutsideTap() {
-        if (mode == Mode.PANEL) collapse()
+        if (mode == Mode.PANEL) { collapse(); return }
+        mapTouchedAt = SystemClock.uptimeMillis()
+        renderNote()
     }
+
 
     private fun wireRiding() {
         riding.playButton.setOnClickListener { controller.handle(RideAction.PlayPause) }
@@ -559,5 +590,9 @@ class OverlayPanel(
         private const val CONFIRM_WINDOW_MS = 5000L
         /** The card tucks in next to the handle's visible tab rather than its wider touch area. */
         private const val SLIDE_MS = 180L
+        /** How long the map must be left alone before the folded tab shows the song again. */
+        private const val MAP_QUIET_MS = 8_000L
+        /** How long a new track's title shows on the folded tab while Maps is in use. */
+        private const val PEEK_MS = 5_000L
     }
 }

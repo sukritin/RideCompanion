@@ -141,7 +141,7 @@ With several phones connected, pick one: `./ride-setup.sh -s <serial> <command>`
 | `debloat --suggested` | Removes every app in the Suggested group, after a confirmation |
 | `restore-apps [pkg ...]` | Puts back apps removed with `debloat` (all of them if none are named) |
 | `build [--skip-tests]` | Builds the debug app with Gradle (runs the core unit tests first unless skipped) |
-| `install` | Installs the app and grants everything it needs: phone, contacts and location permissions, drawing over Maps, notification access (music control and Maps' next turn), no battery optimisation |
+| `install [--apk FILE]` | `--apk` installs another APK, such as a release build, instead of the debug build. Installs the app and grants everything it needs: phone, contacts and location permissions, drawing over Maps, notification access (music control and Maps' next turn), no battery optimisation |
 | `configure ...` | `--home TEXT`, `--office TEXT`, `--favourite "Name:number"` (up to 3), `--safety off\|gentle\|strict` |
 | `tune [--keep-navbar] [--keep-statusbar]` | Applies the riding settings (below) and records the originals first |
 | `statusbar` | Hides notification icons again (needed after each reboot) |

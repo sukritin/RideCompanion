@@ -41,7 +41,10 @@ New devices get a new adapters module; keep `core` device-independent.
 ./gradlew :core:test          # pure-Kotlin unit tests
 ./gradlew assembleDebug
 ./gradlew :app:installDebug   # phone connected over ADB
+./gradlew :app:assembleRelease # signed, shrunk APK: needs keystore.properties (git-ignored; README 'Release build')
 ```
+
+The release key lives outside the repo (`keystore.properties` points to it). A release and a debug build can't be installed over each other (different signatures).
 
 The project builds, lints clean and passes `:core:test`. First run on a phone (Motorola Edge 40 Neo, Android 15, 6 Dec 2026): all five screens render to the design and panel gestures work. Not yet tried on a device: music with a real player, calls, and navigation with a network. Needs JDK 17 and an Android SDK (`local.properties` with `sdk.dir=...`, not checked in).
 

@@ -32,7 +32,7 @@
 
     <string name="close">Close</string>
     <string name="back">Back</string>
-    <string name="no_places">Add Home and Office in setup, or search above.</string>
+    <string name="no_places">Add Home and Office in the Garage, or search above.</string>
     <string name="saved_place">Saved place</string>
     <string name="recent_place">Recent</string>
     <string name="place_home">Home</string>

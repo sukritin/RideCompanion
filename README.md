@@ -4,6 +4,8 @@ A rider-first Android app that turns a phone (and later a dedicated handlebar un
 
 ![Ride Companion home in the Daylight look](docs/screenshots/daylight-home.png)
 
+**[Download the app (APK)](https://github.com/sukritin/RideCompanion/releases/latest/download/RideCompanion.apk)** for Android 9 and newer. See [Install the app](#install-the-app-no-computer-needed).
+
 ## How it works
 
 Google Maps keeps the whole screen. Ride Companion waits as a slim handle on the left edge; tap or swipe it and a panel slides out over the map for music, a new destination or calls, then slides away by itself. Calls open it on their own.
@@ -51,6 +53,21 @@ app/               Home (Ignition), Garage, foreground RideService, the left pan
 
 Moving to dedicated hardware later means adding a new adapters module, not rewriting the app.
 
+## Install the app (no computer needed)
+
+1. On the phone, download the APK: **[Download Ride Companion (latest)](https://github.com/sukritin/RideCompanion/releases/latest/download/RideCompanion.apk)**.
+   All versions and their checksums are on the [Releases page](https://github.com/sukritin/RideCompanion/releases).
+2. Open it. Android asks to allow installing from this source (your browser or Files app): allow it, go back, tap
+   **Install**. If Play Protect asks to scan, let it, then **Install anyway**.
+3. Open **Ride Companion** and tap the gear (**Garage**). Under **Access**, allow each item:
+   **Panel over Maps** (display over other apps), **Music and navigation** (notification access), and **Calls,
+   contacts, location**. Android 13+ may show "Restricted setting" for notification access on sideloaded apps:
+   open Settings > Apps > Ride Companion > ⋮ > **Allow restricted settings**, then try again.
+4. Add Home and Office under **Places**, up to three **Crew** from your contacts, and tap **RIDE**.
+
+Needs Android 9 or newer and the Google Maps app. To hide the navigation bar and status icons as well, use the
+[phone setup tool](phone-setup/README.md) from a computer.
+
 ## Build
 
 1. Open the folder in Android Studio (Ladybug or newer) and let it sync, or run `./gradlew assembleDebug` (Gradle 8.14 wrapper included).
@@ -61,6 +78,32 @@ Moving to dedicated hardware later means adding a new adapters module, not rewri
 Or let `phone-setup/ride-setup.sh` do all of this (see [`phone-setup/README.md`](phone-setup/README.md)).
 
 You need JDK 17 and an Android SDK; point `local.properties` at it (`sdk.dir=/path/to/sdk`). Places, crew, safety level and look are in the Garage (the gear on the home screen).
+
+### Release build
+
+Release APKs are shrunk (R8) and signed with the project's release key, which never goes in git:
+
+1. Create `keystore.properties` at the repo root (it's in `.gitignore`):
+
+   ```properties
+   storeFile=/absolute/path/to/release.jks
+   storePassword=...
+   keyAlias=ridecompanion
+   keyPassword=...
+   ```
+
+   New key: `keytool -genkeypair -keystore release.jks -storetype PKCS12 -alias ridecompanion -keyalg RSA -keysize 4096 -validity 10000`.
+   CI can set `RC_STORE_FILE`, `RC_STORE_PASSWORD`, `RC_KEY_ALIAS` and `RC_KEY_PASSWORD` instead.
+2. Bump `versionCode` and `versionName` in `app/build.gradle.kts`.
+3. `./gradlew :core:test :app:assembleRelease` writes `app/build/outputs/apk/release/RideCompanion-<version>.apk`.
+4. Publish a GitHub release tagged `v<version>` with two copies of the APK: `RideCompanion-<version>.apk`, and
+   `RideCompanion.apk`, which the README's download link points to (`releases/latest/download/RideCompanion.apk`).
+   Put the SHA-256 in the release notes.
+
+**Back up the key and its passwords.** Every update must be signed with the same key, or phones refuse to install
+it over the old version. A phone with a debug build (from `installDebug` or the setup tool) needs that removed first,
+since the two are signed differently. `./phone-setup/ride-setup.sh install --apk <file>` installs a release APK and
+grants its permissions over USB.
 
 Dependency versions in `gradle/libs.versions.toml` build as they are; bump them to the latest stable if Android Studio suggests it.
 

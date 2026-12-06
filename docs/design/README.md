@@ -33,7 +33,7 @@ Daylight is the main look; Night cluster is its dark mode; Classic keeps the ori
 
 | File | Screen |
 | --- | --- |
-| [`panel/folded.png`](panel/folded.png) | Folded: one tab on the left edge; while a song is loaded it grows to show it (chevron opens the panel, song opens Music). Kept clear of Google Maps' trip sheet in the bottom-left |
+| [`panel/folded.png`](panel/folded.png) | Folded: one tab on the left edge; while a song is loaded it adds a music button, and the song's title while riding (compact while the rider uses Maps). Chevron opens the panel, music opens Music. Kept clear of Google Maps' trip sheet in the bottom-left |
 | [`panel/riding.png`](panel/riding.png) | Riding: speed and status, route sign (or Where to), music, crew |
 | [`panel/music.png`](panel/music.png) | Music: big track, progress, controls, which app is playing |
 | [`panel/where-to.png`](panel/where-to.png) | Where to: search Google Maps (or speak), then saved and recent places |
