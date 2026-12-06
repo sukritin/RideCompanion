@@ -2,9 +2,11 @@
 
 A rider-first Android app that turns a phone (and later a dedicated handlebar unit) into a motorcycle dashboard: full **Google Maps**, **music** and **calls**, touch-friendly with gloves, controls on the **left** for the free hand.
 
-![Ride Companion home in the Daylight look](docs/screenshots/daylight-home.png)
+[![Download APK for Android 9 and newer](docs/badges/download-apk.svg)](https://github.com/sukritin/RideCompanion/releases/latest/download/RideCompanion.apk)
 
-**[Download the app (APK)](https://github.com/sukritin/RideCompanion/releases/latest/download/RideCompanion.apk)** for Android 9 and newer. See [Install the app](#install-the-app-no-computer-needed).
+Latest version, free, no Play Store needed: [how to install](#install-the-app-no-computer-needed) · [all releases](https://github.com/sukritin/RideCompanion/releases)
+
+![Ride Companion home in the Daylight look](docs/screenshots/daylight-home.png)
 
 ## How it works
 
