@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ride Companion</string>
+    <string name="channel_ride">Ride panel</string>
+    <string name="ride_running">Ride panel is on</string>
+
+    <string name="setup_title">Set up Ride Companion</string>
+    <string name="setup_grant_overlay">Allow the panel over Google Maps</string>
+    <string name="setup_grant_notifications">Allow music control (notification access)</string>
+    <string name="setup_grant_phone">Allow calls, contacts and location</string>
+    <string name="setup_home">Home address</string>
+    <string name="setup_office">Office address</string>
+    <string name="setup_favourites">Favourites, one per line: Name, number (up to 3)</string>
+    <string name="setup_start">Start riding</string>
+
+    <string name="kmh">km/h</string>
+    <string name="headset_on">Cardo</string>
+    <string name="headset_off">No headset</string>
+    <string name="where_to">Where to?</string>
+    <string name="speak_destination">Speak a destination</string>
+    <string name="nothing_playing">Nothing playing</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="next_track">Next track</string>
+    <string name="previous_track">Previous track</string>
+    <string name="call_a_favourite">Call a favourite</string>
+    <string name="hold_to_call">Hold to call</string>
+
+    <string name="close">Close</string>
+    <string name="back">Back</string>
+    <string name="saved_and_recent">Saved and recent</string>
+    <string name="no_places">Add Home and Office in setup, or search below.</string>
+    <string name="search_in_maps">Search in Google Maps</string>
+    <string name="ready_to_ride">Ready to ride</string>
+    <string name="two_wheeler_route">Two-wheeler route in Google Maps</string>
+    <string name="avoid_tolls">Avoid tolls</string>
+    <string name="avoid_highways">Avoid highways</string>
+    <string name="start_in_maps">Start in Google Maps</string>
+
+    <string name="incoming_call">Incoming call</string>
+    <string name="on_call">On call · Cardo</string>
+    <string name="answer">Answer</string>
+    <string name="decline">Decline</string>
+    <string name="end_call">End call</string>
+</resources>

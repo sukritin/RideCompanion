@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Riding screen (design M-Maps): Status, Where to, Media, Favourites stacked on the left. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface"
+    android:orientation="vertical"
+    android:padding="10dp">
+
+    <!-- Status -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/speedText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="–"
+            android:textColor="@color/on_surface"
+            android:textSize="34sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:text="@string/kmh"
+            android:textColor="@color/on_surface_variant"
+            android:textSize="13sp" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/audioChip"
+            style="@style/Ride.Chip"
+            android:layout_width="wrap_content"
+            android:text="@string/headset_off" />
+
+        <TextView
+            android:id="@+id/batteryChip"
+            style="@style/Ride.Chip"
+            android:layout_width="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="–" />
+    </LinearLayout>
+
+    <!-- Where to -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_marginTop="@dimen/gap"
+        android:background="@drawable/bg_secondary"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="6dp">
+
+        <Button
+            android:id="@+id/whereToButton"
+            style="@style/Ride.Button"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:drawableStart="@drawable/ic_place"
+            android:drawablePadding="12dp"
+            android:drawableTint="@color/primary"
+            android:gravity="start|center_vertical"
+            android:text="@string/where_to"
+            android:textColor="@color/on_secondary_container"
+            android:textSize="20sp" />
+
+        <ImageButton
+            android:id="@+id/whereToMic"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="@string/speak_destination"
+            android:src="@drawable/ic_mic"
+            android:tint="@color/on_secondary_container" />
+    </LinearLayout>
+
+    <!-- Media card: swipe left/right anywhere on it to change track, long press for voice -->
+    <LinearLayout
+        android:id="@+id/mediaCard"
+        android:layout_width="match_parent"
+        android:layout_height="132dp"
+        android:layout_marginTop="@dimen/gap"
+        android:background="@drawable/bg_card"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/trackTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="@string/nothing_playing"
+            android:textColor="@color/on_surface"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/trackArtist"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/on_surface_variant"
+            android:textSize="13sp" />
+
+        <Space
+            android:layout_width="1dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/prevButton"
+                android:layout_width="64dp"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_tonal"
+                android:contentDescription="@string/previous_track"
+                android:src="@drawable/ic_prev"
+                android:tint="@color/on_surface" />
+
+            <ImageButton
+                android:id="@+id/playButton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/gap"
+                android:layout_marginEnd="@dimen/gap"
+                android:layout_weight="1"
+                android:background="@drawable/bg_primary"
+                android:contentDescription="@string/play"
+                android:src="@drawable/ic_play"
+                android:tint="@color/on_primary" />
+
+            <ImageButton
+                android:id="@+id/nextButton"
+                android:layout_width="64dp"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_tonal"
+                android:contentDescription="@string/next_track"
+                android:src="@drawable/ic_next"
+                android:tint="@color/on_surface" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Favourites: long press to call -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/gap"
+        android:layout_weight="1"
+        android:background="@drawable/bg_card"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="6dp"
+            android:text="@string/call_a_favourite"
+            android:textColor="@color/on_surface_variant"
+            android:textSize="13sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="@dimen/gap"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/fav1"
+                style="@style/Ride.Button"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:textSize="15sp" />
+
+            <Button
+                android:id="@+id/fav2"
+                style="@style/Ride.Button"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/gap"
+                android:layout_marginEnd="@dimen/gap"
+                android:layout_weight="1"
+                android:textSize="15sp" />
+
+            <Button
+                android:id="@+id/fav3"
+                style="@style/Ride.Button"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:textSize="15sp" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

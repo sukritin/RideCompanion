@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="panel_width">336dp</dimen>
+    <dimen name="panel_width_wide">460dp</dimen>
+    <dimen name="gap">8dp</dimen>
+    <dimen name="card_radius">28dp</dimen>
+    <!-- Glove targets: never below 56dp, main actions 72-96dp. -->
+    <dimen name="target_min">56dp</dimen>
+    <dimen name="target_main">72dp</dimen>
+    <dimen name="target_big">96dp</dimen>
+</resources>

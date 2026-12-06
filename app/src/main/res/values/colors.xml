@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material 3 dark tonal palette from one green seed (design "Material 3 — C1"). -->
+<resources>
+    <color name="surface">#111411</color>
+    <color name="surface_container">#1D211C</color>
+    <color name="surface_container_high">#282B26</color>
+    <color name="surface_container_highest">#323630</color>
+    <color name="on_surface">#E1E4DC</color>
+    <color name="on_surface_variant">#C2C8BD</color>
+    <color name="outline">#8C9388</color>
+    <color name="outline_variant">#42493F</color>
+    <color name="primary">#8DD88C</color>
+    <color name="on_primary">#00390E</color>
+    <color name="primary_container">#10521D</color>
+    <color name="on_primary_container">#A8F5A6</color>
+    <color name="secondary_container">#3A4B38</color>
+    <color name="on_secondary_container">#D5E8D0</color>
+    <color name="tertiary_container">#1F4D52</color>
+    <color name="on_tertiary_container">#BCEBF0</color>
+    <color name="error_container">#93000A</color>
+    <color name="on_error_container">#FFDAD6</color>
+</resources>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One-time setup. Shown only until permissions and basic places are in. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/setup_title"
+            android:textColor="@color/on_surface"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/grantOverlay"
+            style="@style/Ride.Button"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/target_main"
+            android:layout_marginTop="16dp"
+            android:text="@string/setup_grant_overlay" />
+
+        <Button
+            android:id="@+id/grantNotifications"
+            style="@style/Ride.Button"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/target_main"
+            android:layout_marginTop="@dimen/gap"
+            android:text="@string/setup_grant_notifications" />
+
+        <Button
+            android:id="@+id/grantPhone"
+            style="@style/Ride.Button"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/target_main"
+            android:layout_marginTop="@dimen/gap"
+            android:text="@string/setup_grant_phone" />
+
+        <EditText
+            android:id="@+id/homeInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:hint="@string/setup_home"
+            android:importantForAutofill="no"
+            android:inputType="textPostalAddress"
+            android:minHeight="@dimen/target_min"
+            android:textColor="@color/on_surface"
+            android:textColorHint="@color/on_surface_variant"
+            android:textSize="18sp" />
+
+        <EditText
+            android:id="@+id/officeInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/setup_office"
+            android:importantForAutofill="no"
+            android:inputType="textPostalAddress"
+            android:minHeight="@dimen/target_min"
+            android:textColor="@color/on_surface"
+            android:textColorHint="@color/on_surface_variant"
+            android:textSize="18sp" />
+
+        <EditText
+            android:id="@+id/favouritesInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="top"
+            android:hint="@string/setup_favourites"
+            android:importantForAutofill="no"
+            android:inputType="textMultiLine"
+            android:minLines="3"
+            android:textColor="@color/on_surface"
+            android:textColorHint="@color/on_surface_variant"
+            android:textSize="18sp" />
+
+        <Button
+            android:id="@+id/startRide"
+            style="@style/Ride.Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/target_big"
+            android:layout_marginTop="16dp"
+            android:text="@string/setup_start"
+            android:textSize="22sp" />
+    </LinearLayout>
+</ScrollView>
