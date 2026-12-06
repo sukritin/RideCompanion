@@ -13,6 +13,7 @@ import android.os.BatteryManager
 import android.os.Build
 import android.provider.Settings
 import androidx.core.content.ContextCompat
+import app.ridecompanion.adapters.GoogleMapsNavigation
 import app.ridecompanion.adapters.RideNotificationListener
 
 /** What the home screen checks before a ride: access Ride Companion needs, and the rider's kit. */
@@ -44,6 +45,21 @@ object Readiness {
     /** Everything a ride needs from Android; otherwise the Garage still has something to grant. */
     fun accessComplete(context: Context) =
         overlayAllowed(context) && notificationAccess(context) && runtimePermissionsGranted(context)
+
+    /**
+     * Google Maps may post notifications. Android 13+ asks per app; without it Maps never shows its navigation
+     * notification, so the panel can't show the route, next turn or ETA.
+     */
+    fun mapsNotificationsOn(context: Context): Boolean {
+        if (Build.VERSION.SDK_INT < 33) return true
+        return context.packageManager.checkPermission(
+            Manifest.permission.POST_NOTIFICATIONS, GoogleMapsNavigation.MAPS_PACKAGE,
+        ) == PackageManager.PERMISSION_GRANTED
+    }
+
+    /** Google Maps' own notification settings, to switch them on. */
+    fun mapsNotificationSettings() = android.content.Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+        .putExtra(Settings.EXTRA_APP_PACKAGE, GoogleMapsNavigation.MAPS_PACKAGE)
 
     /** Name of the connected Bluetooth headset (the Cardo), or null when none is connected. */
     fun helmet(context: Context): String? {

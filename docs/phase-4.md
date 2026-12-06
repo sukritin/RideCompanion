@@ -30,6 +30,7 @@ Home > **GROUP** (shows the code while in a group). Start a group, or join with 
 | Regroup | Sign board with the distance and an ETA. RIDE THERE (replaces the route; the earlier destination stays first in Where to) |
 | SOS | Whole panel red, stays open, said every 20 s (up to 8 times) until a button is used. RIDE TO, CALL (tap), CALL 112 (hold, so a glove can't dial it by accident). Swipe down: heard it, fold |
 | Folded tab | An unanswered alert takes the music's place on the tab (2 min; SOS until answered) |
+| END (status row) | Tap twice to end the ride (also: hold the speed). Ending a ride doesn't leave the group |
 
 Alerts: **fell behind** = more than 2 km from the lead (clears under 1.5 km); **stopped** = no movement for 2 min
 and more than 500 m from me. Each fires once per episode (`GroupWatch` in `core`).
@@ -62,8 +63,9 @@ The lead ending the group deletes all of it. Free plan limit: 100 phones connect
 
 - An SOS reaches riders whose ride is on (the ride service keeps the connection). A rider with the app closed gets
   nothing; no push notifications (they need a paid server function). Agreed: riders keep the app running.
-- The Google Maps app can't show our pins. Riders who want faces on the main map turn on Google Maps' own location
-  sharing (the Group screen explains how).
+- The Google Maps app can't show our pins. Google Maps' own location sharing (the Group screen explains how) shows the
+  riders while browsing the map or previewing a route, but Maps hides them once navigation starts (checked 6 Dec 2026
+  with two phones). During the ride, the panel's riders strip is the way to see the group.
 - Regroup points carry no reason ("fuel stop"): the mockup showed one, but there is no screen to pick it yet.
 - Tested 6 Dec 2026 on one phone (Motorola Edge 40 Neo) with three simulated riders written through the database's
   REST API: the rules (19 checks), start a group, members appearing live, riders strip and Riders screen, stopped and

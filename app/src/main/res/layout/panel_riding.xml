@@ -181,6 +181,7 @@
 
     <!-- Crew: three favourites from contacts, hold to call (or, in a group ride, the riders). Takes the remaining height. -->
     <LinearLayout
+        android:id="@+id/crewArea"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"

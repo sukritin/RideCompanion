@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Riding status: speed (hold it to end the ride), helmet and battery chips. -->
+<!-- Riding status: speed (hold it to end the ride), helmet and battery chips, END (tap twice to end the ride). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="48dp"
@@ -73,4 +73,26 @@
         android:text="@string/no_value"
         android:textColor="?attr/rcText"
         android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/endButton"
+        android:layout_width="wrap_content"
+        android:layout_height="44dp"
+        android:layout_marginStart="8dp"
+        android:background="@drawable/bg_end_ride"
+        android:clickable="true"
+        android:contentDescription="@string/end_ride_desc"
+        android:drawableStart="@drawable/ic_power"
+        android:drawablePadding="6dp"
+        android:drawableTint="?attr/rcDangerText"
+        android:focusable="true"
+        android:fontFamily="@font/barlow_condensed_bold"
+        android:gravity="center_vertical"
+        android:letterSpacing="0.06"
+        android:minWidth="76dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="14dp"
+        android:text="@string/end_caps"
+        android:textColor="?attr/rcDangerText"
+        android:textSize="16sp" />
 </LinearLayout>

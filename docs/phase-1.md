@@ -43,6 +43,7 @@ During a ride the panel handle stays on the left edge over any app except Ride C
 | Long press | Favourite | Call (a single tap only shows "Hold to call") |
 | Swipe down | During a ringing call | Decline |
 | Long press | Speed readout | End the ride |
+| Tap END twice | Status row (riding screen) | End the ride |
 
 Swipes are read by the panel root, so they work even when they start on a button. Presses shorter than 20 ms are dropped (`TouchFilter` in `core`).
 
@@ -59,6 +60,7 @@ Google Maps keeps its own gestures on the right. An overlay cannot add gestures 
 - The short-press filter is 20 ms. The plan's 80 ms dropped ordinary finger taps on the first phone test ("Where to" and Play did nothing). Raise `TouchFilter.MIN_PRESS_MS` only after road tests with gloves.
 - The source switch lists players that already have a media session. A player that has not been opened since boot does not appear.
 - The panel shows only in landscape. With the phone upright it hides (it would cover most of the screen) and returns when the phone is turned back.
+- Landscape lock (optional, Garage > Access, Android's "Modify system settings"): during a ride Ride Companion sets the phone's own rotation to landscape and puts the rider's setting back at the end, so Google Maps opens sideways even with rotation locked upright. Added 6 Dec 2026 after Maps opened in portrait on a Galaxy S25. Asking for landscape from the panel's overlay window was tried first: the screen turned, but on Android 16+ Maps kept drawing in portrait, rotated into a strip.
 - Anything Google Maps draws on its left edge (search bar, side sheet, dialogs) sits under the panel. Seen on the first phone run; decide in road tests whether the panel should fold away while Maps needs the full width.
 - Like Google Maps, the open panel runs from the very top of the screen to the bottom, under the status bar; its content starts below the status bar. It keeps clear of the camera cutout and of the navigation bar when one is shown.
 - Calls: the phone's own call screen takes over when a call starts. Ride Companion puts Google Maps back in front about 1.2 s after placing a call (or after an incoming call connects) and handles the call from the panel's call card. If an outgoing call hasn't connected after 6 s, it says "Call failed" through the headset, since the rider no longer sees the dialer's error. Tested 6 Dec 2026 with a failing call (airplane mode, no SIM): Maps returned within 1 s and "Call failed" was spoken. A call that really connects is not tested yet.

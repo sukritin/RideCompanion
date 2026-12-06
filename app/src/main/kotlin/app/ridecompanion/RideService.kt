@@ -66,6 +66,8 @@ class RideService : Service() {
         startInForeground()
         // Restarted by the system after the overlay permission was taken away: nothing to show, so stop.
         if (!Settings.canDrawOverlays(this)) { stopSelf(); return }
+        // Landscape for the whole ride, so Google Maps opens sideways even when the phone's rotation is locked upright.
+        RotationLock.engage(this)
 
         settings = RideSettings(this)
         navigation = GoogleMapsNavigation(this)
@@ -150,7 +152,10 @@ class RideService : Service() {
         showPanelIfLandscape(newConfig)
     }
 
-    /** The panel is designed for a landscape mount; upright it would cover most of the screen, so it steps aside. */
+    /**
+     * The panel is designed for a landscape mount; upright it would cover most of the screen, so it steps aside.
+     * With the landscape lock ([RotationLock]) the phone stays landscape for the whole ride anyway.
+     */
     private fun showPanelIfLandscape(config: Configuration) {
         if (!stepAside && config.orientation == Configuration.ORIENTATION_LANDSCAPE) panel.show() else panel.hide()
     }
@@ -159,6 +164,7 @@ class RideService : Service() {
         handler.removeCallbacks(showMap)
         handler.removeCallbacks(checkConnected)
         scope.cancel()
+        RotationLock.release(this)
         if (::panel.isInitialized) {
             panel.hide()
             media.stop()

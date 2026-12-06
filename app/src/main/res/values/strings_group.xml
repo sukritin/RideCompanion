@@ -56,9 +56,9 @@
     <string name="lead_caps">LEAD</string>
     <string name="in_caps">IN</string>
     <string name="show_on_maps">ALSO SHOW US ON GOOGLE MAPS</string>
-    <string name="show_on_maps_sub">Maps\' own location sharing, set up once</string>
+    <string name="show_on_maps_sub">While you browse or plan a route; Maps hides them when navigating</string>
     <string name="maps_sharing_title">Show the group on Google Maps</string>
-    <string name="maps_sharing_steps">Google Maps can show your friends\' faces on the main map. Each rider does this once:\n\n1. In Google Maps, tap your profile picture.\n2. Location sharing &gt; New share.\n3. Pick the riders from your contacts, choose \"Until you turn this off\", Share.\n\nRide Companion\'s Riders card works without it.</string>
+    <string name="maps_sharing_steps">Google Maps can show your friends\' faces on the main map. Each rider does this once:\n\n1. In Google Maps, tap your profile picture.\n2. Location sharing &gt; New share.\n3. Pick the riders from your contacts, choose \"Until you turn this off\", Share.\n\nGoogle Maps shows the riders while you browse the map or look at a route, handy at a regroup. It hides them once navigation starts; during the ride, the panel\'s riders strip shows everyone.</string>
     <string name="open_google_maps">OPEN GOOGLE MAPS</string>
     <string name="not_now">NOT NOW</string>
     <string name="join_the_ride">Join the ride.</string>
@@ -151,4 +151,10 @@
     <string name="say_one_km">one kilometre</string>
     <string name="say_m">%1$d metres</string>
     <string name="group_channel">Group alerts</string>
+    <string name="access_rotation">Landscape lock</string>
+    <string name="setup_grant_rotation">Optional. Keeps Google Maps sideways during a ride, even with rotation locked upright; your setting comes back after. Android calls it \"Modify system settings\".</string>
+    <string name="end_caps">END</string>
+    <string name="end_sure">SURE?</string>
+    <string name="end_ride_desc">End the ride, tap twice</string>
+    <string name="maps_notifications_off">Maps can\'t send notifications: no next turn. Tap to allow.</string>
 </resources>

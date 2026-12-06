@@ -163,6 +163,18 @@ class OverlayPanel(
         (listOf(riding.status.speedBox) + headers.map { it.speedBox }).forEach { box ->
             box.setOnLongClickListener { onEndRide(); true }
         }
+        // END on the status row: tap once, it asks SURE? for a moment; tap again to end the ride.
+        val endButton = riding.status.endButton
+        val resetEnd = Runnable { endButton.setText(R.string.end_caps) }
+        endButton.setOnClickListener {
+            if (endButton.text == context.getString(R.string.end_sure)) {
+                root.removeCallbacks(resetEnd)
+                onEndRide()
+            } else {
+                endButton.setText(R.string.end_sure)
+                root.postDelayed(resetEnd, END_CONFIRM_MS)
+            }
+        }
         handle.root.setOnClickListener { show(Screen.RIDING) }
         // With gesture navigation, a swipe in from the left edge means Back, which would end navigation in Maps.
         // Claim the handle's area so the swipe opens the panel instead (Android allows up to 200 dp per edge).
@@ -174,6 +186,16 @@ class OverlayPanel(
         }
         handle.nowPlaying.setOnClickListener { show(Screen.MUSIC) }
         handle.groupAlert.setOnClickListener { prompt?.let { show(screenFor(it)) } }
+        // Short screens: the crew / riders label above the chips gets clipped, so drop it when it doesn't fit.
+        // The area's height comes from the screen, not its content, so hiding the label can't change it.
+        riding.crewArea.addOnLayoutChangeListener { v, _, top, _, bottom, _, oldTop, _, oldBottom ->
+            if (bottom - top == oldBottom - oldTop) return@addOnLayoutChangeListener
+            val label = riding.favouritesLabel
+            label.measure(View.MeasureSpec.makeMeasureSpec(v.width, View.MeasureSpec.AT_MOST), View.MeasureSpec.UNSPECIFIED)
+            val needed = label.measuredHeight + dp(6) + context.resources.getDimensionPixelSize(R.dimen.target_min)
+            val fits = bottom - top >= needed
+            if (fits != labelFits) { labelFits = fits; v.post { applyLabel() } }
+        }
         wireGroup()
         renderNote()
         refreshSettings()
@@ -199,7 +221,8 @@ class OverlayPanel(
     fun refreshSettings() {
         if (groupState != null) return // the riders strip has the row during a group ride
         val favourites = settings.favourites
-        riding.favouritesLabel.visibility = if (favourites.isEmpty()) View.INVISIBLE else View.VISIBLE
+        labelWanted = favourites.isNotEmpty()
+        applyLabel()
         listOf(riding.fav1, riding.fav2, riding.fav3).forEachIndexed { i, chip: ItemFavouriteBinding ->
             val fav = favourites.getOrNull(i)
             chip.root.visibility = if (fav == null) View.INVISIBLE else View.VISIBLE
@@ -597,8 +620,11 @@ class OverlayPanel(
 
     /** Riders strip in place of the crew row, and the Riders screen, from the group's latest state. */
     fun renderGroup(state: GroupPanelState?) {
-        val wasInGroup = groupState != null
+        val previousCode = groupState?.code
+        val wasInGroup = previousCode != null
         groupState = state
+        // An alert can arrive before the group's details; draw it again so its label has the code.
+        if (state != null && state.code != previousCode) prompt?.let(::bindPrompt)
         riding.crewRow.visibility = if (state == null) View.VISIBLE else View.GONE
         riding.ridersRow.visibility = if (state == null) View.GONE else View.VISIBLE
         if (state == null) {
@@ -606,7 +632,8 @@ class OverlayPanel(
             if (screen == Screen.RIDERS) show(Screen.RIDING)
             return
         }
-        riding.favouritesLabel.visibility = View.VISIBLE
+        labelWanted = true
+        applyLabel()
         if (!flashingLabel) riding.favouritesLabel.text = context.getString(R.string.group_strip, state.code)
         riderChips.forEachIndexed { i, chip ->
             val view = state.riders.getOrNull(i)
@@ -685,18 +712,22 @@ class OverlayPanel(
             renderNote()
             return
         }
-        when (p) {
-            is GroupPrompt.Sos -> bindSos(p)
-            is GroupPrompt.Regroup -> bindRegroup(p)
-            is GroupPrompt.Stopped, is GroupPrompt.Behind -> bindAlert(p)
-        }
-        bindTabAlert(p)
+        bindPrompt(p)
         // A quiet alert left alone gives the tab back after a while; an SOS stays.
         if (p !is GroupPrompt.Sos) root.postDelayed(expirePrompt, PROMPT_TAB_MS)
         if (p != previous) show(screenFor(p))
     }
 
     private val expirePrompt = Runnable { group.dismiss() }
+
+    private fun bindPrompt(p: GroupPrompt) {
+        when (p) {
+            is GroupPrompt.Sos -> bindSos(p)
+            is GroupPrompt.Regroup -> bindRegroup(p)
+            is GroupPrompt.Stopped, is GroupPrompt.Behind -> bindAlert(p)
+        }
+        bindTabAlert(p)
+    }
 
     private fun screenFor(p: GroupPrompt) = when (p) {
         is GroupPrompt.Sos -> Screen.SOS
@@ -842,6 +873,18 @@ class OverlayPanel(
     }
 
     private var flashingLabel = false
+    /** The label has something to say (crew, or a group). */
+    private var labelWanted = true
+    /** The screen is tall enough for the label above the chips. */
+    private var labelFits = true
+
+    private fun applyLabel() {
+        riding.favouritesLabel.visibility = when {
+            !labelFits -> View.GONE
+            labelWanted -> View.VISIBLE
+            else -> View.INVISIBLE
+        }
+    }
 
     private fun flashLabel(view: android.widget.TextView, text: String, restore: () -> Unit) {
         flashingLabel = view == riding.favouritesLabel
@@ -906,5 +949,7 @@ class OverlayPanel(
         /** A group alert (not SOS) left unanswered gives the folded tab back after this. */
         private const val PROMPT_TAB_MS = 120_000L
         private const val SOS_HOLD_S = 3
+        /** How long END waits for the second tap. */
+        private const val END_CONFIRM_MS = 3_000L
     }
 }

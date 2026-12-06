@@ -74,6 +74,7 @@ class MainActivity : AppCompatActivity() {
         binding.boardSearch.setOnClickListener { beginRide { navigation.openSearch() } }
         binding.boardMic.setOnClickListener { beginRide { openVoice() } }
         binding.endRide.setOnClickListener {
+            RotationLock.release(this)
             settings.rideActive = false
             settings.rideStartedAt = 0L
             stopService(Intent(this, RideService::class.java))
@@ -158,6 +159,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun render() {
         if (!::binding.isInitialized) return
+        if (!settings.rideActive) RotationLock.release(this)
         if (settings.rideActive) renderRiding() else renderReady()
     }
 
@@ -169,14 +171,23 @@ class MainActivity : AppCompatActivity() {
         val batteryLow = battery.percent != null && battery.percent < LOW_BATTERY && !battery.charging
 
         binding.title.setText(R.string.kit_up)
+        val mapsNotes = Readiness.mapsNotificationsOn(this)
         val warning = when {
             !access -> R.string.finish_garage
+            !mapsNotes -> R.string.maps_notifications_off
             helmet == null -> R.string.helmet_quiet
             !gps -> R.string.gps_off
             batteryLow -> R.string.battery_low
             else -> null
         }
         binding.subtitle.setText(warning ?: R.string.all_green)
+        // The Maps warning is a shortcut to the setting that fixes it.
+        binding.subtitle.setOnClickListener(
+            if (warning == R.string.maps_notifications_off) View.OnClickListener {
+                runCatching { startActivity(Readiness.mapsNotificationSettings()) }
+            } else null,
+        )
+        binding.subtitle.isClickable = warning == R.string.maps_notifications_off
         binding.subtitle.setTextColor(themeColor(if (warning == null) R.attr.rcAccent else R.attr.rcWarn))
 
         row(0, R.string.label_helmet, helmet ?: getString(R.string.not_connected), ok = helmet != null)
@@ -184,7 +195,7 @@ class MainActivity : AppCompatActivity() {
         row(2, R.string.label_phone, batteryText(battery), ok = !batteryLow)
         row(3, R.string.label_music, Readiness.musicPlayer(this) ?: getString(R.string.any_player), ok = true)
 
-        val ready = listOf(access, helmet != null, gps, !batteryLow).count { it }
+        val ready = listOf(access && mapsNotes, helmet != null, gps, !batteryLow).count { it }
         binding.ignition.progress = ready / 4f
         binding.ignition.ringColor = themeColor(if (warning == null) R.attr.rcIgnitionRing else R.attr.rcWarn)
         binding.ignition.contentDescription = getString(R.string.start_ride_desc)
@@ -207,8 +218,14 @@ class MainActivity : AppCompatActivity() {
         val helmet = Readiness.helmet(this)
 
         binding.title.setText(R.string.on_the_road)
-        binding.subtitle.text = rideDuration()
-        binding.subtitle.setTextColor(themeColor(R.attr.rcAccent))
+        // Without Maps' notifications there's no route, next turn or ETA here or on the panel: say so, tap to fix.
+        val mapsNotes = Readiness.mapsNotificationsOn(this)
+        binding.subtitle.text = if (mapsNotes) rideDuration() else getString(R.string.maps_notifications_off)
+        binding.subtitle.setTextColor(themeColor(if (mapsNotes) R.attr.rcAccent else R.attr.rcWarn))
+        binding.subtitle.setOnClickListener(
+            if (mapsNotes) null else View.OnClickListener { runCatching { startActivity(Readiness.mapsNotificationSettings()) } },
+        )
+        binding.subtitle.isClickable = !mapsNotes
 
         row(0, R.string.label_next, nav?.let { listOf(it.nextStep, it.road).filter(String::isNotBlank).joinToString(" · ") }
             ?: getString(R.string.free_ride), ok = true)

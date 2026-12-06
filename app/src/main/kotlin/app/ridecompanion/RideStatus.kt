@@ -47,7 +47,8 @@ class RideStatus(private val context: Context) {
 
     /**
      * Wi-Fi / cell position, only for the group beacon while GPS has no fix (indoors at the meetup, a tunnel),
-     * so riders show up before they ride off. Never used for the speed readout.
+     * so riders show up before they ride off. Every 30 s even when not moving (no distance filter), or a phone
+     * sitting still indoors would stop reporting. Never used for the speed readout.
      */
     private val networkListener = LocationListener { location: Location ->
         if (SystemClock.elapsedRealtime() - gpsFixAt > GPS_STALE_MS) _fix.value = location
@@ -86,7 +87,7 @@ class RideStatus(private val context: Context) {
                         ?.takeIf { SystemClock.elapsedRealtimeNanos() - it.elapsedRealtimeNanos < LAST_KNOWN_MAX_NS }
                         ?.let { _fix.value = it }
                 }
-                locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 30_000L, 50f, networkListener, Looper.getMainLooper())
+                locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 30_000L, 0f, networkListener, Looper.getMainLooper())
             }
         }
         if (started) return

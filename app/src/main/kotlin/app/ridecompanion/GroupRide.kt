@@ -87,7 +87,9 @@ class GroupRide(
     private var movingAt = 0L
     private var battery: Int? = null
     private var lastRefresh = 0L
-    private val seenEvents = mutableSetOf<String>()
+    /** SOS / regroup already raised on this phone, kept across ride restarts so they don't pop up again. */
+    private val seenPrefs = context.getSharedPreferences("group_seen", Context.MODE_PRIVATE)
+    private val seenEvents: MutableSet<String> = seenPrefs.getStringSet(SEEN, emptySet()).orEmpty().toMutableSet()
     private var sosRepeats = 0
 
     /** An SOS is said again until the rider acts on it. */
@@ -107,7 +109,6 @@ class GroupRide(
         if (s == null) {
             _panel.value = null
             dismiss()
-            seenEvents.clear()
             lastSent = null
             return
         }
@@ -115,12 +116,17 @@ class GroupRide(
         (_prompt.value as? GroupPrompt.Sos)?.let { sos -> if (s.events.none { it.id == sos.event.id }) dismiss() }
         val local = withMe(s)
         val now = System.currentTimeMillis()
+        // Forget events that are gone (cancelled, group ended) so the list stays small.
+        val live = s.events.mapTo(mutableSetOf()) { it.id }
+        var changed = seenEvents.retainAll(live)
         for (e in s.events) {
             if (e.fromId == s.myId || !seenEvents.add(e.id)) continue
+            changed = true
             if (now - e.timeMs > EVENT_FRESH_MS) continue
             val from = s.riders[e.fromId] ?: continue
             raise(eventPrompt(local, e, from))
         }
+        if (changed) seenPrefs.edit().putStringSet(SEEN, seenEvents.toSet()).apply()
         for (alert in watch.newAlerts(local, now)) {
             val rider = s.riders[alert.riderId] ?: continue
             raise(alertPrompt(local, alert, rider))
@@ -256,6 +262,7 @@ class GroupRide(
     }
 
     private companion object {
+        const val SEEN = "seen_events"
         const val LOW_BATTERY = 20
         const val REFRESH_MS = 2_000L
         const val SOS_REPEAT_MS = 20_000L

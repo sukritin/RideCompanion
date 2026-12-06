@@ -49,6 +49,7 @@ class GarageActivity : AppCompatActivity() {
             startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
         }
         binding.grantPhone.setOnClickListener { requestPermissions(Readiness.RUNTIME_PERMISSIONS, 1) }
+        binding.grantRotation.setOnClickListener { runCatching { startActivity(RotationLock.settingsIntent(this)) } }
         binding.back.setOnClickListener { finish() }
 
         // Opens on Access while something is still missing, otherwise on Rider (or the tab asked for).
@@ -130,6 +131,7 @@ class GarageActivity : AppCompatActivity() {
             binding.grantOverlayState to Readiness.overlayAllowed(this),
             binding.grantNotificationsState to Readiness.notificationAccess(this),
             binding.grantPhoneState to Readiness.runtimePermissionsGranted(this),
+            binding.grantRotationState to RotationLock.allowed(this),
         ).forEach { (state, granted) -> renderAccessState(state, granted) }
     }
 
