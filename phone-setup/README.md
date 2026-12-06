@@ -1,6 +1,6 @@
 # Phone setup: turn an Android phone into a Ride Companion dashboard
 
-`ride-setup.sh` sets up a phone over USB, from a Mac or Linux computer:
+`ride-setup.sh` sets up a phone over USB or Wi-Fi, from a Mac or Linux computer:
 
 1. **Checks** the computer and the phone.
 2. **Removes unneeded apps**, only the ones you pick. This step is optional.
@@ -26,10 +26,76 @@ The script finds these by itself in the usual places, including Homebrew and And
 
 ## 2. Prepare the phone
 
-1. **Developer options:** Settings > About phone, then tap **Build number** 7 times.
-2. **USB debugging:** Settings > System > Developer options, turn on **USB debugging**. On Xiaomi/Redmi/POCO, also turn on **Install via USB** and **USB debugging (Security settings)**.
-3. **Connect:** plug the phone in by USB, unlock it, and tap **Allow** on "Allow USB debugging?" (tick **Always allow from this computer**).
-4. **Google Maps:** make sure it's installed and signed in. Ride Companion uses the real Google Maps app for everything.
+The computer talks to the phone through **debugging**, which is hidden in a menu called **Developer options**. You turn
+it on once; it takes about two minutes. Then connect **by USB cable** (simplest) or **over Wi-Fi** (Android 11+).
+
+### 2a. Turn on Developer options
+
+1. Open **Settings** and find **Build number**. Where it is depends on the brand:
+
+   | Phone | Where "Build number" is |
+   | --- | --- |
+   | Motorola, Google Pixel, Nokia, most others | Settings > **About phone** > Build number (at the bottom) |
+   | Samsung | Settings > **About phone** > **Software information** > Build number |
+   | Xiaomi, Redmi, POCO | Settings > **About phone** > tap **OS version** (or **MIUI version**) instead |
+   | OnePlus, OPPO, realme | Settings > **About device** > **Version** > Build number |
+   | vivo | Settings > **About phone** > **Software version** |
+
+   Can't find it? Type "build number" in the search box at the top of Settings.
+2. **Tap Build number 7 times**, quickly. After a few taps the phone counts down ("You are now 3 steps away from
+   being a developer"). If it asks for your PIN or pattern, enter it.
+3. You'll see **"You are now a developer!"**. Nothing else on the phone changes.
+4. The new **Developer options** menu is usually at **Settings > System > Developer options**. On Samsung it's at
+   the bottom of Settings; on Xiaomi it's under **Settings > Additional settings**. Searching Settings for
+   "developer" also finds it.
+
+### 2b. Connect by USB (recommended)
+
+1. In **Developer options**, turn on **USB debugging** and confirm.
+   - Xiaomi, Redmi, POCO: also turn on **Install via USB** and **USB debugging (Security settings)**. These need a
+     Mi account and a SIM in the phone.
+2. Plug the phone into the computer with a cable that carries data (some charging-only cables don't).
+3. Unlock the phone. A box asks **"Allow USB debugging?"**: tick **Always allow from this computer** and tap
+   **Allow**.
+   - No box? Pull down the notification shade, tap the USB notification and pick **File transfer**, then replug.
+4. Check on the computer: `./ride-setup.sh doctor` should show the phone's model.
+
+### 2c. Or connect over Wi-Fi (wireless debugging, Android 11 and newer)
+
+Use this if you don't have a data cable. The phone and the computer must be on **the same Wi-Fi network**.
+
+1. In **Developer options**, turn on **Wireless debugging** and tap **Allow** on "Allow wireless debugging on this
+   network?".
+2. Tap the words **Wireless debugging** (not the switch) to open its screen, then tap **Pair device with pairing
+   code**. The phone shows a six-digit **Wi-Fi pairing code** and an **IP address & Port** such as `192.168.1.23:37145`.
+3. On the computer, with that screen still open:
+
+   ```sh
+   ./ride-setup.sh pair 192.168.1.23:37145 123456     # address and code from the pairing box
+   ```
+
+4. Close the pairing box. The Wireless debugging screen itself shows another **IP address & Port** (same address,
+   **different port**). Connect to that one:
+
+   ```sh
+   ./ride-setup.sh connect 192.168.1.23:41231
+   ```
+
+5. Check with `./ride-setup.sh doctor`. You pair only once per computer; next time just turn Wireless debugging on
+   and run `connect` with the port it shows (the port changes each time).
+
+Good to know:
+- Wireless debugging switches itself off when the phone changes Wi-Fi network or restarts. Turn it on again and
+  `connect`.
+- Keep the phone on a charger; building and installing takes a few minutes.
+- Turn Wireless debugging off when you're done, and only use it on Wi-Fi you trust (home, not public Wi-Fi).
+- Android 9 or 10: there's no Wireless debugging. Connect by USB once, run `adb tcpip 5555`, unplug, then
+  `./ride-setup.sh connect <phone's Wi-Fi IP>:5555` (the IP is in Settings > About phone > Status). This lasts until
+  the phone restarts.
+
+### 2d. Google Maps
+
+Make sure Google Maps is installed and signed in. Ride Companion uses the real Google Maps app for everything.
 
 ## 3. Run it
 
@@ -67,6 +133,8 @@ With several phones connected, pick one: `./ride-setup.sh -s <serial> <command>`
 | --- | --- |
 | `all [--skip-tests]` | `doctor`, then asks about removing apps, then `build`, `install`, `tune`, `start` |
 | `doctor` | Checks `adb`, JDK 17 and the Android SDK, the phone's model and Android version, Google Maps, and Ride Companion's permissions |
+| `pair IP:PORT [CODE]` | Wireless debugging: pairs with the code from the phone's "Pair device with pairing code" box (Android 11+) |
+| `connect IP:PORT` | Wireless debugging: connects to the address on the phone's Wireless debugging screen |
 | `debloat` | Lists removable apps in groups and asks which to remove (needs a terminal) |
 | `debloat --list [--all]` | Lists only. `--all` also lists every other system app that isn't protected |
 | `debloat --remove a,b,c` | Removes exactly these packages, after a confirmation (`--yes` skips it) |
@@ -85,7 +153,9 @@ Global options: `-s SERIAL` picks the phone; `--yes` skips confirmations.
 
 ## Removing apps (debloat)
 
-Removing apps is optional. The script never removes anything you didn't pick and confirm. It lists what's on the phone in three groups:
+Removing apps is optional. The script never removes anything you didn't pick and confirm.
+
+Most listed apps are **system apps**: they came preinstalled, so the phone's own uninstall button can't remove them. The script removes them for the phone's user only (see *How removal works* below), so nothing is deleted for good and any of them can be put back. It lists what's on the phone in three groups:
 
 - **Suggested:** preinstalled apps a ride phone doesn't need, such as app installers, ad and feed services, Meet, Google TV and retail demos. Listed in `lists/recommended-common.txt` plus a brand list when one exists (`lists/recommended-<manufacturer>.txt`; there are lists for Motorola, Samsung and Xiaomi).
 - **Optional:** apps some riders keep, such as YouTube, Clock and Files (`lists/optional.txt`).
@@ -128,7 +198,9 @@ Limits:
 
 | Problem | Fix |
 | --- | --- |
-| "No phone found" | Check the cable carries data, USB debugging is on, and the phone is unlocked |
+| "No phone found" | Check the cable carries data, USB debugging is on, and the phone is unlocked. Over Wi-Fi: rerun `connect` with the port now shown on the Wireless debugging screen |
+| No "Build number" to tap | Search Settings for "build number"; on Xiaomi tap OS version / MIUI version instead (section 2a) |
+| `pair` fails | The code and port change every time the pairing box opens. Open it again and use the new ones; both devices must be on the same Wi-Fi |
 | "connected but not authorised" | Unlock the phone and tap Allow on the USB debugging prompt. If it doesn't appear: Developer options > Revoke USB debugging authorisations, then replug |
 | Gradle download times out | The script already fetches Gradle with `curl` when the wrapper hasn't. Rerun `build` |
 | Install blocked (Play Protect, or Xiaomi "Install via USB") | Accept the prompt on the phone, or turn on Install via USB, then rerun `install` |
@@ -142,9 +214,9 @@ When the rider asks you to set up their phone for Ride Companion:
 
 1. **Run `./ride-setup.sh doctor`** from `phone-setup/` and fix what it reports.
    - Missing tools: show the rider the install command it prints and ask before installing anything on their computer.
-   - No phone or not authorised: tell the rider exactly what to do on the phone (section 2) and wait for them.
+   - No phone or not authorised: tell the rider exactly what to do on the phone (section 2) and wait for them. For a beginner, walk through 2a (Developer options) step by step, then 2b (USB). If they have no data cable and Android 11+, use 2c: ask them to read out the pairing address and code, run `./ride-setup.sh pair <ip:port> <code>`, then ask for the address on the Wireless debugging screen and run `./ride-setup.sh connect <ip:port>`. The pairing code is a one-time secret: use it only in that command.
 2. **Ask whether they want to remove apps.** Don't assume.
-   - If yes: run `./ride-setup.sh debloat --list`, show the groups, and ask which to remove. The Suggested group is a sensible default; never pick "Installed by you" apps for them.
+   - If yes: run `./ride-setup.sh debloat --list`, show the groups, and ask which to remove. Say that most are preinstalled system apps that Android's own uninstall can't remove: the script removes them for this phone's user only, and `restore-apps` brings them back. The Suggested group is a sensible default; never pick "Installed by you" apps for them.
    - Then run `./ride-setup.sh debloat --remove <their packages, comma-separated> --yes`, only with the packages they chose.
    - The interactive menu needs a terminal, so use `--list` and `--remove`.
 3. **Run `./ride-setup.sh build`**, then **`install`**. If the phone shows a prompt (Play Protect, Install via USB), tell the rider to accept it, then rerun.

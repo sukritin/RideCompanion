@@ -124,7 +124,7 @@ need_device() {
         count="$(printf '%s' "$ready" | grep -c . || true)"
         if [ "$count" -eq 0 ]; then
             [ -n "$unauth" ] && die "Phone $unauth is connected but not authorised. Unlock it and tap 'Allow' on the 'Allow USB debugging?' prompt (tick 'Always allow'), then rerun."
-            die "No phone found. Connect it by USB with USB debugging on (README: 'Prepare the phone'), then rerun."
+            die "No phone found. Connect it by USB with USB debugging on, or over Wi-Fi with './ride-setup.sh pair' and 'connect' (README: 'Prepare the phone'), then rerun."
         fi
         [ "$count" -gt 1 ] && die "Several phones connected: $(echo $ready). Pick one: ./ride-setup.sh -s <serial> <command>"
         SERIAL="$ready"
@@ -223,6 +223,9 @@ build_candidates() {
 print_candidates() {
     local file="$STATE/candidates.tsv" group="" num g pkg desc
     if [ ! -s "$file" ]; then info "Nothing to remove: none of the listed apps are on this phone."; return 0; fi
+    printf '\n  Most of these came preinstalled (system apps), so Android\x27s own uninstall can\x27t remove them.\n'
+    printf '  This removes them for the phone\x27s user only: they stay in the system image, and\n'
+    printf '  ./ride-setup.sh restore-apps brings any of them back. Apps the phone needs are never listed.\n'
     while IFS="$(printf '\t')" read -r num g pkg desc; do
         if [ "$g" != "$group" ]; then
             group="$g"
@@ -356,6 +359,31 @@ print(s)' "$url")"
     if [ -n "$want" ] && [ "$want" != "$got" ]; then warn "Gradle checksum mismatch; discarded"; rm -f "$dir/$name.zip.part"; return 0; fi
     mv "$dir/$name.zip.part" "$dir/$name.zip"
     ok "Gradle downloaded and verified"
+}
+
+# ---------------------------------------------------------------- wireless debugging (Android 11+)
+
+# pair IP:PORT [CODE]: the address and six-digit code from "Pair device with pairing code" on the phone.
+cmd_pair() {
+    find_adb || die "adb not found. Install it: $(install_hint)"
+    [ "$#" -ge 1 ] || die "usage: ./ride-setup.sh pair <ip:port> [code]   (from Wireless debugging > Pair device with pairing code)"
+    step "Pair with the phone over Wi-Fi"
+    local out
+    if [ "$#" -ge 2 ]; then out="$("$ADB" pair "$1" "$2" 2>&1 || true)"; else out="$("$ADB" pair "$1" 2>&1 || true)"; fi
+    echo "$out" | sed 's/^/  /'
+    echo "$out" | grep -qi "successfully paired" || die "Pairing failed. The code and port change each time the pairing screen opens; open it again and use the new ones."
+    ok "Paired. Now connect with the address on the Wireless debugging screen itself (a different port): ./ride-setup.sh connect <ip:port>"
+}
+
+# connect IP:PORT: the "IP address & Port" shown at the top of the Wireless debugging screen.
+cmd_connect() {
+    find_adb || die "adb not found. Install it: $(install_hint)"
+    [ "$#" -ge 1 ] || die "usage: ./ride-setup.sh connect <ip:port>   (Wireless debugging > IP address & Port)"
+    step "Connect to the phone over Wi-Fi"
+    "$ADB" connect "$1" 2>&1 | sed 's/^/  /'
+    [ "$("$ADB" -s "$1" get-state 2>/dev/null || true)" = "device" ] \
+        || die "Not connected. Check the phone and computer are on the same Wi-Fi and Wireless debugging is still on (it turns off when Wi-Fi changes), then rerun."
+    ok "Connected to $1. Other commands use it automatically while it's the only phone connected (otherwise add -s $1)."
 }
 
 cmd_build() {
@@ -626,6 +654,8 @@ Usage: ./ride-setup.sh [-s SERIAL] [--yes] <command> [options]
 
   all [--skip-tests]       doctor, optional debloat (asks), build, install, tune, start
   doctor                   check the computer (adb, JDK 17, Android SDK) and the phone
+  pair IP:PORT [CODE]      wireless debugging: pair with the code shown on the phone (Android 11+)
+  connect IP:PORT          wireless debugging: connect to the phone after pairing
   debloat                  list removable apps and ask which to remove (needs a terminal)
     --list [--all]         only list them (--all adds every other non-protected system app)
     --remove a,b,c         remove exactly these packages (asks to confirm unless --yes)
@@ -667,6 +697,8 @@ main() {
     case "$cmd" in
         all) cmd_all "$@" ;;
         doctor) cmd_doctor ;;
+        pair) cmd_pair "$@" ;;
+        connect) cmd_connect "$@" ;;
         debloat) cmd_debloat "$@" ;;
         restore-apps) cmd_restore_apps "$@" ;;
         build) cmd_build "$@" ;;
