@@ -35,6 +35,9 @@
         <item name="rcIgnitionText">@color/classic_ignitiontext</item>
         <item name="rcIgnitionIcon">@color/classic_ignitionicon</item>
         <item name="rcIgnitionSub">@color/classic_ignitionsub</item>
+        <item name="rcSos">@color/classic_sos</item>
+        <item name="rcOnSos">@color/classic_onsos</item>
+        <item name="rcOnSosMuted">@color/classic_onsosmuted</item>
     </style>
 
     <!-- Daylight: warm white, ink and safety orange; readable in full sun. -->
@@ -72,6 +75,9 @@
         <item name="rcIgnitionText">@color/daylight_ignitiontext</item>
         <item name="rcIgnitionIcon">@color/daylight_ignitionicon</item>
         <item name="rcIgnitionSub">@color/daylight_ignitionsub</item>
+        <item name="rcSos">@color/daylight_sos</item>
+        <item name="rcOnSos">@color/daylight_onsos</item>
+        <item name="rcOnSosMuted">@color/daylight_onsosmuted</item>
     </style>
 
     <!-- Night cluster: black and amber, like a bike cluster after dark. -->
@@ -109,6 +115,9 @@
         <item name="rcIgnitionText">@color/night_ignitiontext</item>
         <item name="rcIgnitionIcon">@color/night_ignitionicon</item>
         <item name="rcIgnitionSub">@color/night_ignitionsub</item>
+        <item name="rcSos">@color/night_sos</item>
+        <item name="rcOnSos">@color/night_onsos</item>
+        <item name="rcOnSosMuted">@color/night_onsosmuted</item>
     </style>
 
     <!-- Empty root so the dotted names below (Ride.Label, Ride.Glance…) have a parent to resolve. -->
@@ -128,11 +137,26 @@
         <item name="android:textColor">?attr/rcText</item>
     </style>
 
+    <!-- Big pill action (CONTINUE, LET'S RIDE): 220 x 60. Background and text colour set where used. -->
+    <style name="Ride.BigPill">
+        <item name="android:layout_width">220dp</item>
+        <item name="android:layout_height">60dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:drawablePadding">10dp</item>
+        <item name="android:fontFamily">@font/barlow_condensed_extrabold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:paddingStart">24dp</item>
+        <item name="android:paddingEnd">24dp</item>
+        <item name="android:textSize">24sp</item>
+    </style>
+
     <!-- Garage rail tab: icon + condensed caps label; selected state from code. -->
     <style name="Ride.GarageTab">
         <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">52dp</item>
-        <item name="android:layout_marginBottom">4dp</item>
+        <item name="android:layout_height">46dp</item>
+        <item name="android:layout_marginBottom">2dp</item>
         <item name="android:background">@drawable/bg_garage_tab</item>
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>

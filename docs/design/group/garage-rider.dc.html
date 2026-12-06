@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Garage: Rider</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 844px; height: 390px; box-sizing: border-box; padding: 14px 28px 20px; background: #F4F1EA; color: #16181B; font-family: Barlow, system-ui, sans-serif; display: flex; gap: 24px">
+  <div style="width: 200px; flex-shrink: 0; display: flex; flex-direction: column; gap: 4px">
+    <div style="height: 48px; display: flex; align-items: center; gap: 4px; margin-left: -10px">
+      <button aria-label="Back" style="width: 48px; height: 48px; border-radius: 24px; border: none; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16181B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 34px; font-weight: 800">Garage</h1>
+    </div>
+    <button style="height: 48px; border: 2px solid #16181B; border-radius: 14px; background: #FFFFFF; color: #16181B; padding: 0 16px; display: flex; align-items: center; text-align: left; font-family: 'Barlow Condensed', sans-serif; font-size: 21px; font-weight: 700; letter-spacing: 1px"><span style="width: 8px; height: 8px; border-radius: 4px; background: #F0561A; margin-right: 10px"></span>RIDER</button>
+    <button style="height: 46px; border: none; border-radius: 14px; background: transparent; color: #5A5E66; padding: 0 18px 0 34px; text-align: left; font-family: 'Barlow Condensed', sans-serif; font-size: 21px; font-weight: 700; letter-spacing: 1px">PLACES</button>
+    <button style="height: 46px; border: none; border-radius: 14px; background: transparent; color: #5A5E66; padding: 0 18px 0 34px; text-align: left; font-family: 'Barlow Condensed', sans-serif; font-size: 21px; font-weight: 700; letter-spacing: 1px">CREW</button>
+    <button style="height: 46px; border: none; border-radius: 14px; background: transparent; color: #5A5E66; padding: 0 18px 0 34px; text-align: left; font-family: 'Barlow Condensed', sans-serif; font-size: 21px; font-weight: 700; letter-spacing: 1px">SAFETY</button>
+    <button style="height: 46px; border: none; border-radius: 14px; background: transparent; color: #5A5E66; padding: 0 18px 0 34px; text-align: left; font-family: 'Barlow Condensed', sans-serif; font-size: 21px; font-weight: 700; letter-spacing: 1px">LOOK</button>
+    <button style="height: 46px; border: none; border-radius: 14px; background: transparent; color: #5A5E66; padding: 0 18px 0 34px; text-align: left; font-family: 'Barlow Condensed', sans-serif; font-size: 21px; font-weight: 700; letter-spacing: 1px">ACCESS</button>
+  </div>
+
+  <div style="flex-grow: 1; border-radius: 22px; background: #FFFFFF; border: 1.5px solid #D9D3C6; padding: 18px 22px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 800">Rider</span>
+      <span style="font-size: 14px; font-weight: 500; color: #5A5E66">How your group sees you. Saves as you type.</span>
+    </div>
+    <div style="display: flex; gap: 12px">
+      <div style="flex: 1 1 0; display: flex; flex-direction: column; gap: 4px">
+        <label for="gname" style="font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.6px; color: #5A5E66">RIDER NAME</label>
+        <input id="gname" value="[Your name]" style="height: 56px; box-sizing: border-box; border: 2px solid #16181B; border-radius: 12px; padding: 0 14px; font-family: Barlow, sans-serif; font-size: 20px; font-weight: 700; color: #16181B; background: #FFFFFF">
+      </div>
+      <div style="flex: 1.2 1 0; display: flex; flex-direction: column; gap: 4px">
+        <label for="gphone" style="font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.6px; color: #5A5E66">MOBILE NUMBER</label>
+        <div style="height: 56px; box-sizing: border-box; border: 2px solid #16181B; border-radius: 12px; display: flex; align-items: center; overflow: hidden">
+          <span style="height: 100%; padding: 0 12px; display: flex; align-items: center; background: #F4F1EA; border-right: 1.5px solid #D9D3C6; font-size: 18px; font-weight: 700">+91</span>
+          <input id="gphone" type="tel" value="98XXX XXXXX" style="flex-grow: 1; min-width: 0; height: 100%; border: none; padding: 0 12px; font-family: Barlow, sans-serif; font-size: 20px; font-weight: 700; color: #16181B; background: transparent">
+        </div>
+      </div>
+    </div>
+    <label style="min-height: 56px; border-radius: 12px; background: #FFF1EA; padding: 8px 14px; display: flex; align-items: center; gap: 12px; box-sizing: border-box">
+      <span style="flex-grow: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">Share my number in group rides</span><span style="font-size: 13px; font-weight: 500; color: #5A5E66">Only riders in your current group get it; removed when the group ends</span></span>
+      <input type="checkbox" checked style="width: 26px; height: 26px; accent-color: #F0561A">
+    </label>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":844,"height":390}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

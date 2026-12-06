@@ -24,6 +24,9 @@
     <color name="classic_ignitionring">#8DD88C</color>
     <color name="classic_ignitionicon">#8DD88C</color>
     <color name="classic_ignitionsub">#A7AFA4</color>
+    <color name="classic_sos">#B3261E</color>
+    <color name="classic_onsos">#FFFFFF</color>
+    <color name="classic_onsosmuted">#FFD9D4</color>
     <color name="classic_ignitiontext">#F1F4EE</color>
     <!-- Daylight -->
     <color name="daylight_bg">#F4F1EA</color>
@@ -48,6 +51,9 @@
     <color name="daylight_ignitionring">#16181B</color>
     <color name="daylight_ignitionicon">#FFFFFF</color>
     <color name="daylight_ignitionsub">#F2FFFFFF</color>
+    <color name="daylight_sos">#B3261E</color>
+    <color name="daylight_onsos">#FFFFFF</color>
+    <color name="daylight_onsosmuted">#FFD9D4</color>
     <color name="daylight_ignitiontext">#FFFFFF</color>
     <!-- Night -->
     <color name="night_bg">#0B0B0C</color>
@@ -72,6 +78,9 @@
     <color name="night_ignitionring">#FFB020</color>
     <color name="night_ignitionicon">#FFB020</color>
     <color name="night_ignitionsub">#9C968A</color>
+    <color name="night_sos">#9E2218</color>
+    <color name="night_onsos">#FFFFFF</color>
+    <color name="night_onsosmuted">#FFD9D4</color>
     <color name="night_ignitiontext">#FFB020</color>
     <!-- App icon background (unchanged by the look) -->
     <color name="launcher_background">#10521D</color>

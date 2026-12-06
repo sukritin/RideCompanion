@@ -62,6 +62,9 @@ class MainActivity : AppCompatActivity() {
         rows.last().divider.visibility = View.GONE
 
         binding.garage.setOnClickListener { openGarage() }
+        binding.group.setOnClickListener { startActivity(Intent(this, GroupActivity::class.java)) }
+        // First run: who's riding, permissions, places.
+        if (!settings.onboarded) startActivity(Intent(this, OnboardingActivity::class.java))
         binding.ignition.setOnClickListener { beginRide() }
         binding.boardHome.setOnClickListener { rideTo(Destination(getString(R.string.place_home), settings.home)) }
         binding.boardOffice.setOnClickListener { rideTo(Destination(getString(R.string.place_office), settings.office)) }
@@ -87,6 +90,9 @@ class MainActivity : AppCompatActivity() {
         super.onStart()
         // The look was changed in the Garage: redraw in it.
         if (Looks.theme(this) != appliedTheme) recreate()
+        // In a group: the GROUP button shows its code.
+        val code = settings.groupCode
+        binding.group.text = if (code.isEmpty()) getString(R.string.group_caps) else code
         registerReceiver(batteryReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
         getSystemService(AudioManager::class.java).registerAudioDeviceCallback(audioCallback, null)
         RideScreens.started(this)

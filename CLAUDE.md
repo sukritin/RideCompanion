@@ -20,14 +20,14 @@ Android app that turns a spare phone into a motorcycle dashboard. Owner rides in
 1. **Maps, music, calls** ← current. See `docs/phase-1.md` for scope and done criteria.
 2. Ride controls polish: device-owner kiosk, overlay tuning, Cardo status.
 3. Voice and spoken alerts (Ride Companion's own commands).
-4. Group riding: rider locations via Firebase Realtime Database (free plan), Riders card in the left panel, optional Maps SDK riders view. Google Maps app can't show our pins.
+4. Group riding ← built ahead of the Phase 1 road test (6 Dec 2026), see `docs/phase-4.md`: onboarding (rider name, mobile, share it), groups by code / link / QR, riders strip and Riders screen in the panel, fell-behind / stopped alerts, regroup, SOS. Firebase Realtime Database + anonymous sign-in (free Spark plan, project `ridecompanion-c53f1`, rules in `database.rules.json`). Google Maps app can't show our pins; riders may add Maps' own location sharing.
 5. Beyond the phone: dedicated receiver unit (Android Auto projection, Raspberry Pi 4 → Radxa Zero 3W), LoRa 865–867 MHz offline tracking, helmet HUD.
 
 ## Code layout
 
-- `core/` plain Kotlin, no Android imports. Actions, `GestureMap`, `SafetyPolicy`, adapter interfaces, `RideController`. Unit tests here.
-- `adapters-android/` implementations: `GoogleMapsNavigation`, `MediaSessionControl` (+ `RideNotificationListener`), `TelecomCallControl`, `TtsSpeaker`.
-- `app/` `MainActivity` (home, design A "Ignition": readiness, RIDE/MAP, sign boards, End ride), `GarageActivity` (rail of Places / Crew / Safety / Access: places as sign boards, favourites from contacts, safety lock, permissions), `RideScreens` (hides the panel while any Ride Companion screen is visible), `Readiness`, `IgnitionButton`, `BootReceiver` (resumes a ride after a restart), `RideService` (foreground), `OverlayPanel` (left panel screens: riding, music, where to, ready to ride, call), `PanelRoot` (swipes, short-press filter, taps on the map side), `RideStatus`, `RideSettings`.
+- `core/` plain Kotlin, no Android imports. Actions, `GestureMap`, `SafetyPolicy`, adapter interfaces, `RideController`; group rides in `Group.kt` (`GroupLink`, `GroupCode`, `Geo`, `BeaconSchedule`, `GroupWatch`). Unit tests here.
+- `adapters-android/` implementations: `GoogleMapsNavigation`, `MediaSessionControl` (+ `RideNotificationListener`), `TelecomCallControl`, `TtsSpeaker`, `FirebaseGroupLink`.
+- `app/` `MainActivity` (home, design A "Ignition": readiness, RIDE/MAP, sign boards, End ride), `GarageActivity` (rail of Places / Crew / Safety / Access: places as sign boards, favourites from contacts, safety lock, permissions), `RideScreens` (hides the panel while any Ride Companion screen is visible), `Readiness`, `IgnitionButton`, `BootReceiver` (resumes a ride after a restart), `RideService` (foreground), `OverlayPanel` (left panel screens: riding, music, where to, ready to ride, call, riders, group alert, regroup, SOS), `PanelRoot` (swipes, short-press filter, taps on the map side), `RideStatus`, `RideSettings`, `OnboardingActivity` (first run + `RiderForm`), `GroupActivity` (start / join / share, join links), `GroupSession` (the one group link), `GroupRide` (beacon, alerts, prompts during a ride).
 
 New devices get a new adapters module; keep `core` device-independent.
 
@@ -55,6 +55,6 @@ The panel is inflated in `RideService` with the framework inflater, not AppCompa
 ## Design references
 
 - In repo: `docs/design/` is the standard: `looks/`, `home/`, `panel/`, each `name.png` rendered from its `name.dc.html` spec (index in `docs/design/README.md`; old Material 3 screens in `archive/`). App screenshots for the README: `docs/screenshots/` (map, streets and contacts blurred; the repo is public).
-- Current design canvases: home, Garage and panel https://claude.ai/artifact/M5y3cQ7gmKezVpFXwcSPTR; looks https://claude.ai/artifact/9AmCs1xuc7ZZ6K86o39MuH
+- Current design canvases: home, Garage and panel https://claude.ai/artifact/M5y3cQ7gmKezVpFXwcSPTR; looks https://claude.ai/artifact/9AmCs1xuc7ZZ6K86o39MuH; group rides and onboarding https://claude.ai/artifact/SUXNptXrhYyAgfitF4RZ3s
 - First UI canvas (all early directions, Material 3 C1 page): https://claude.ai/code/artifact/f518f449-4ed1-41a2-baf6-7e595fbddc37
 - Build plan doc: https://claude.ai/artifact/66Sc3XXxVpnBNihWpMShTq

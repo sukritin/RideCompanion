@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Secondary actions on the SOS panel. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="?attr/rcRipple">
+    <item>
+        <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+            <stroke android:width="2dp" android:color="?attr/rcOnSos" />
+            <corners android:radius="100dp" />
+        </shape>
+    </item>
+</ripple>

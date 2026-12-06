@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Riders screen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 844px; height: 390px; position: relative; overflow: hidden; background: #EEECE6; font-family: Barlow, system-ui, sans-serif; color: #16181B">
+  <svg width="844" height="390" viewBox="0 0 844 390" aria-hidden="true" style="position: absolute; left: 0; top: 0">
+    <path d="M-10 300 L330 250 L560 290 L854 240" stroke="#FFFFFF" stroke-width="16" fill="none"/>
+    <path d="M600 -10 L560 290 L580 400" stroke="#FFFFFF" stroke-width="14" fill="none"/>
+    <path d="M300 140 L600 110 L854 150" stroke="#FFFFFF" stroke-width="10" fill="none"/>
+    <path d="M580 400 L560 290 L600 110 L640 -10" stroke="#4C8DF6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M562 340 l14 -30 l14 30 l-14 -8 z" fill="#FFFFFF" stroke="#4C8DF6" stroke-width="3"/>
+  </svg>
+  <span style="position: absolute; right: 16px; bottom: 16px; height: 30px; padding: 0 12px; border-radius: 15px; background: rgba(32,33,36,0.78); color: #FFFFFF; font-size: 13px; font-weight: 500; display: flex; align-items: center">Google Maps (live app)</span>
+
+  <div style="position: absolute; left: 0; top: 0; width: 352px; height: 390px; box-sizing: border-box; padding: 10px 14px 14px; background: #F4F1EA; box-shadow: 10px 0 28px rgba(0,0,0,0.18); display: flex; flex-direction: column; gap: 8px">
+    <div style="height: 44px; display: flex; align-items: center; gap: 6px">
+      <button aria-label="Back to riding" style="width: 44px; height: 44px; margin-left: -6px; border: none; border-radius: 22px; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16181B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 800; letter-spacing: 1px; flex-grow: 1">GROUP NH48KX</span>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.4px; color: #5A5E66">4 RIDERS · LIVE</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; border-top: 1.5px solid #16181B">
+      <button style="height: 52px; border: none; border-bottom: 1px solid #D9D3C6; background: transparent; color: #16181B; padding: 0; display: flex; align-items: center; gap: 10px; text-align: left">
+        <span style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 18px; background: #16181B; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="transform: rotate(-30deg)"><path d="M12 3l6 17-6-4-6 4z" fill="#FFFFFF"/></svg></span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700; line-height: 1.1">Arjun <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1.2px; color: #5A5E66">LEAD</span></span><span style="font-size: 13px; font-weight: 500; color: #5A5E66">Ahead · 51 km/h · now</span></span>
+        <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700">400 M</span>
+      </button>
+      <button style="height: 52px; border: none; border-bottom: 1px solid #D9D3C6; background: transparent; color: #16181B; padding: 0; display: flex; align-items: center; gap: 10px; text-align: left">
+        <span style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 18px; background: #16181B; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="transform: rotate(20deg)"><path d="M12 3l6 17-6-4-6 4z" fill="#FFFFFF"/></svg></span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700; line-height: 1.1">Rahul</span><span style="font-size: 13px; font-weight: 500; color: #5A5E66">Ahead · 44 km/h · 5 s ago</span></span>
+        <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700">1.2 KM</span>
+      </button>
+      <button style="height: 52px; border: none; border-bottom: 1px solid #D9D3C6; background: #FFF1EA; color: #16181B; padding: 0 6px 0 0; display: flex; align-items: center; gap: 10px; text-align: left">
+        <span style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 18px; background: #F0561A; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="transform: rotate(175deg)"><path d="M12 3l6 17-6-4-6 4z" fill="#FFFFFF"/></svg></span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700; line-height: 1.1">Meera</span><span style="font-size: 13px; font-weight: 600; color: #B8400F">Behind · stopped 3 min</span></span>
+        <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700; color: #B8400F">3.1 KM</span>
+      </button>
+      <div style="height: 40px; display: flex; align-items: center; gap: 10px">
+        <span style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 18px; border: 2px dashed #16181B; box-sizing: border-box"></span>
+        <span style="flex-grow: 1; font-size: 13px; font-weight: 600; color: #5A5E66">You · sharing live · hold a rider to call</span>
+      </div>
+    </div>
+
+    <span style="flex-grow: 1"></span>
+    <div style="height: 72px; display: flex; gap: 8px">
+      <button style="flex: 1 1 0; border: none; border-radius: 16px; background: #16181B; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F0561A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>
+        <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 1px">REGROUP HERE</span>
+      </button>
+      <button aria-label="SOS, hold for 3 seconds" style="width: 120px; border: 3px solid #B3261E; border-radius: 16px; background: #FFFFFF; color: #B3261E; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0">
+        <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: 2px; line-height: 1">SOS</span>
+        <span style="font-size: 12px; font-weight: 700">hold 3 s</span>
+      </button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":844,"height":390}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

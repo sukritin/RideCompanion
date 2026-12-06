@@ -57,6 +57,41 @@ class RideSettings(context: Context) {
             .putString("favourites", value.take(3).joinToString("\n") { "${it.name}|${it.number}" })
             .apply()
 
+    // ---- Rider (onboarding, Garage > Rider) ----
+
+    var riderName: String
+        get() = prefs.getString("rider_name", "").orEmpty()
+        set(value) = prefs.edit().putString("rider_name", value.trim().take(40)).apply()
+
+    /** As typed, without the country code (shown as "+91" beside the field). */
+    var riderPhone: String
+        get() = prefs.getString("rider_phone", "").orEmpty()
+        set(value) = prefs.edit().putString("rider_phone", value.filter { it.isDigit() || it == ' ' }.trim().take(16)).apply()
+
+    var sharePhone: Boolean
+        get() = prefs.getBoolean("share_phone", true)
+        set(value) = prefs.edit().putBoolean("share_phone", value).apply()
+
+    /** First run done: rider named, access walked through, places offered. */
+    var onboarded: Boolean
+        get() = prefs.getBoolean("onboarded", false) && riderName.isNotBlank()
+        set(value) = prefs.edit().putBoolean("onboarded", value).apply()
+
+    /** The group this phone is in, so a restart rejoins it. Empty when not in one. */
+    var groupCode: String
+        get() = prefs.getString("group_code", "").orEmpty()
+        set(value) = prefs.edit().putString("group_code", value).apply()
+
+    /** What the group sees: the name, and the number only when shared. */
+    val profile: app.ridecompanion.core.RiderProfile
+        get() {
+            val digits = riderPhone.filter { it.isDigit() }
+            val phone = if (sharePhone && digits.length >= 8) {
+                if (digits.length == 10) "+91$digits" else "+$digits"
+            } else null
+            return app.ridecompanion.core.RiderProfile(riderName.ifBlank { "Rider" }, phone)
+        }
+
     /** Last two destinations, newest first. */
     val recents: List<String>
         get() = prefs.getString("recents", "").orEmpty().lines().filter { it.isNotBlank() }

@@ -3,6 +3,7 @@ import java.util.Properties
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.google.services)
 }
 
 // Release signing: keystore.properties at the repo root (never committed), or RC_* environment variables (CI).
@@ -20,8 +21,8 @@ android {
         applicationId = "app.ridecompanion"
         minSdk = 28
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
     }
 
     signingConfigs {
@@ -88,5 +89,9 @@ dependencies {
     implementation(project(":adapters-android"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.kotlinx.coroutines.android)
+    // Group rides: QR code for the group (drawn here), Google's code scanner (no camera permission needed).
+    implementation(libs.zxing.core)
+    implementation(libs.code.scanner)
 }

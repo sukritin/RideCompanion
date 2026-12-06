@@ -17,6 +17,10 @@ import android.view.WindowManager
 import android.widget.LinearLayout
 import app.ridecompanion.core.CallState
 import app.ridecompanion.core.Destination
+import app.ridecompanion.core.Favourite
+import app.ridecompanion.core.Geo
+import app.ridecompanion.core.Rider
+import app.ridecompanion.core.RiderView
 import app.ridecompanion.core.GestureMap
 import app.ridecompanion.core.NavigationStatus
 import app.ridecompanion.core.MediaSource
@@ -37,6 +41,13 @@ import app.ridecompanion.databinding.PanelHandleBinding
 import app.ridecompanion.databinding.PanelMusicBinding
 import app.ridecompanion.databinding.PanelRidingBinding
 import app.ridecompanion.databinding.PanelWhereToBinding
+import app.ridecompanion.databinding.ItemRiderChipBinding
+import app.ridecompanion.databinding.ItemRiderRowBinding
+import app.ridecompanion.databinding.PanelGroupAlertBinding
+import app.ridecompanion.databinding.PanelRegroupBinding
+import app.ridecompanion.databinding.PanelRidersBinding
+import app.ridecompanion.databinding.PanelSosBinding
+import android.view.MotionEvent
 
 /**
  * Map first: Google Maps has the whole screen and Ride Companion waits as a slim handle on the left edge.
@@ -50,9 +61,12 @@ class OverlayPanel(
     private val settings: RideSettings,
     /** Rider held the speed readout: end the ride. */
     private val onEndRide: () -> Unit,
+    /** The group ride: riders, alerts, SOS and regroup. */
+    private val group: GroupRide,
 ) {
     private enum class Screen(val autoHideMs: Long) {
-        RIDING(6_000), MUSIC(6_000), WHERE_TO(15_000), CONFIRM(15_000), CALL(0) // 0: stays while the call lasts
+        RIDING(6_000), MUSIC(6_000), WHERE_TO(15_000), CONFIRM(15_000), CALL(0), // 0: stays while the call lasts
+        RIDERS(10_000), ALERT(15_000), REGROUP(15_000), SOS(0), // SOS stays until the rider acts on it
     }
 
     /** What is on screen: the folded tab (chevron, plus what's playing), or the full panel. */
@@ -73,6 +87,14 @@ class OverlayPanel(
     private val confirm = PanelConfirmBinding.inflate(inflater, root, false)
     private val call = PanelCallBinding.inflate(inflater, root, false)
     private val handle = PanelHandleBinding.inflate(inflater, root, false)
+    private val riders = PanelRidersBinding.inflate(inflater, root, false)
+    private val alert = PanelGroupAlertBinding.inflate(inflater, root, false)
+    private val regroup = PanelRegroupBinding.inflate(inflater, root, false)
+    private val sos = PanelSosBinding.inflate(inflater, root, false)
+    private val riderChips: List<ItemRiderChipBinding> = listOf(riding.rider1, riding.rider2, riding.rider3)
+
+    private var groupState: GroupPanelState? = null
+    private var prompt: GroupPrompt? = null
 
     private val headers: List<ModuleHeaderBinding> = listOf(music.header, whereTo.header, confirm.header, call.header)
 
@@ -151,6 +173,8 @@ class OverlayPanel(
             }
         }
         handle.nowPlaying.setOnClickListener { show(Screen.MUSIC) }
+        handle.groupAlert.setOnClickListener { prompt?.let { show(screenFor(it)) } }
+        wireGroup()
         renderNote()
         refreshSettings()
         setMode(Mode.HANDLE)
@@ -173,6 +197,7 @@ class OverlayPanel(
 
     /** Re-reads favourites after the rider changes them in setup. */
     fun refreshSettings() {
+        if (groupState != null) return // the riders strip has the row during a group ride
         val favourites = settings.favourites
         riding.favouritesLabel.visibility = if (favourites.isEmpty()) View.INVISIBLE else View.VISIBLE
         listOf(riding.fav1, riding.fav2, riding.fav3).forEachIndexed { i, chip: ItemFavouriteBinding ->
@@ -221,6 +246,8 @@ class OverlayPanel(
     /** While a player has a track (playing or paused), the folded tab grows to show it; otherwise it's just the chevron. */
     private fun renderNote() {
         root.removeCallbacks(refreshNote)
+        // A group alert has the tab until it is answered.
+        if (prompt != null) { handle.nowPlaying.visibility = View.GONE; return }
         val now = now
         handle.nowPlaying.visibility = if (now == null) View.GONE else View.VISIBLE
         if (now == null) return
@@ -368,10 +395,11 @@ class OverlayPanel(
         restartProgressTick()
     }
 
-    /** Folds the panel back into the handle. Never during a call. */
-    private fun collapse() {
+    /** Folds the panel back into the handle. Never during a call, nor over an SOS (unless [force]d). */
+    private fun collapse(force: Boolean = false) {
         root.removeCallbacks(autoHide)
         if (mode != Mode.PANEL || callState !is CallState.Idle) return
+        if (screen == Screen.SOS && !force) return
         val view = root.getChildAt(0) ?: return
         view.animate().translationX(-view.width.toFloat()).setDuration(SLIDE_MS).withEndAction {
             view.translationX = 0f
@@ -411,6 +439,10 @@ class OverlayPanel(
         Screen.WHERE_TO -> whereTo.root
         Screen.CONFIRM -> confirm.root
         Screen.CALL -> call.root
+        Screen.RIDERS -> riders.root
+        Screen.ALERT -> alert.root
+        Screen.REGROUP -> regroup.root
+        Screen.SOS -> sos.root
     }.also(::padBelowStatusBar)
 
     /** The panel's background reaches the top of the screen; its content starts below the status bar. */
@@ -451,6 +483,9 @@ class OverlayPanel(
                 controller.handle(action)
             gesture == PanelGesture.SWIPE_UP && screen == Screen.RIDING -> show(Screen.MUSIC)
             gesture == PanelGesture.SWIPE_DOWN && screen == Screen.MUSIC -> show(Screen.RIDING)
+            gesture == PanelGesture.SWIPE_DOWN && screen == Screen.RIDERS -> show(Screen.RIDING)
+            // Swiping an SOS away means "heard it": it stops being said and folds.
+            gesture == PanelGesture.SWIPE_DOWN && screen == Screen.SOS -> { group.dismiss(); collapse(force = true) }
         }
     }
 
@@ -558,6 +593,280 @@ class OverlayPanel(
         show(Screen.CONFIRM)
     }
 
+    // ---- Group ride ----
+
+    /** Riders strip in place of the crew row, and the Riders screen, from the group's latest state. */
+    fun renderGroup(state: GroupPanelState?) {
+        val wasInGroup = groupState != null
+        groupState = state
+        riding.crewRow.visibility = if (state == null) View.VISIBLE else View.GONE
+        riding.ridersRow.visibility = if (state == null) View.GONE else View.VISIBLE
+        if (state == null) {
+            if (wasInGroup) { riding.favouritesLabel.setText(R.string.call_a_favourite); refreshSettings() }
+            if (screen == Screen.RIDERS) show(Screen.RIDING)
+            return
+        }
+        riding.favouritesLabel.visibility = View.VISIBLE
+        if (!flashingLabel) riding.favouritesLabel.text = context.getString(R.string.group_strip, state.code)
+        riderChips.forEachIndexed { i, chip ->
+            val view = state.riders.getOrNull(i)
+            chip.root.visibility = if (view == null) View.INVISIBLE else View.VISIBLE
+            if (view != null) bindChip(chip, view)
+        }
+        renderRiders(state)
+    }
+
+    private fun bindChip(chip: ItemRiderChipBinding, view: RiderView) {
+        chip.name.text = view.rider.name
+        chip.distance.text = view.distanceM?.let(Geo::formatDistance) ?: context.getString(R.string.no_value)
+        chip.distance.setTextColor(themed.themeColor(if (view.alert) R.attr.rcWarn else R.attr.rcTextMuted))
+        chip.root.setBackgroundResource(if (view.alert) R.drawable.bg_alert_chip else R.drawable.bg_search_bar)
+        chip.arrowDot.setBackgroundResource(if (view.alert) R.drawable.bg_arrow_dot_alert else R.drawable.bg_arrow_dot)
+        chip.arrow.imageTintList = ColorStateList.valueOf(themed.themeColor(if (view.alert) R.attr.rcOnAccent else R.attr.rcBg))
+        pointArrow(chip.arrow, view.arrowDeg)
+        chip.root.contentDescription = "${view.rider.name}, ${chip.distance.text}"
+        chip.root.setOnClickListener { show(Screen.RIDERS) }
+        chip.root.setOnLongClickListener { callRider(view.rider); true }
+    }
+
+    private fun renderRiders(state: GroupPanelState) {
+        riders.title.text = context.getString(R.string.group_title, state.code)
+        riders.count.text = context.getString(R.string.riders_live, state.riders.size + 1)
+        riders.youText.setText(if (state.hasFix) R.string.you_sharing else R.string.you_no_fix)
+        val list = riders.list
+        while (list.childCount > state.riders.size) list.removeViewAt(list.childCount - 1)
+        state.riders.forEachIndexed { i, view ->
+            val row = (list.getChildAt(i)?.tag as? ItemRiderRowBinding)
+                ?: ItemRiderRowBinding.inflate(inflater, list, false).also { it.root.tag = it; list.addView(it.root) }
+            bindRow(row, view)
+        }
+        // SOS button: hold to send; once sent, solid red and hold again to cancel.
+        val sent = state.mySos != null
+        riders.sosButton.setBackgroundResource(if (sent) R.drawable.bg_sos_button_on else R.drawable.bg_sos_button)
+        val sosText = themed.themeColor(if (sent) R.attr.rcOnSos else R.attr.rcSos)
+        riders.sosLabel.setTextColor(sosText)
+        riders.sosSub.setTextColor(sosText)
+        if (!sosHolding) riders.sosSub.setText(if (sent) R.string.sos_cancel_hint else R.string.hold_3s)
+    }
+
+    private fun bindRow(row: ItemRiderRowBinding, view: RiderView) {
+        row.name.text = view.rider.name
+        row.lead.visibility = if (view.isLead) View.VISIBLE else View.GONE
+        row.distance.text = view.distanceM?.let(Geo::formatDistance) ?: context.getString(R.string.no_value)
+        val parts = mutableListOf<String>()
+        if (view.distanceM == null) parts += context.getString(R.string.no_signal)
+        else parts += context.getString(if (view.ahead) R.string.ahead else R.string.behind)
+        if (view.stoppedMs >= 60_000) parts += context.getString(R.string.stopped_min, (view.stoppedMs / 60_000).toInt())
+        else view.speedKmh?.let { parts += context.getString(R.string.speed_kmh, it) }
+        view.seenAgoMs?.let { parts += ago(it) }
+        row.sub.text = parts.joinToString(" · ")
+        val warn = themed.themeColor(R.attr.rcWarn)
+        row.sub.setTextColor(if (view.alert) warn else themed.themeColor(R.attr.rcTextMuted))
+        row.distance.setTextColor(if (view.alert) warn else themed.themeColor(R.attr.rcText))
+        row.row.setBackgroundResource(if (view.alert) R.drawable.bg_rider_alert_row else R.drawable.bg_row)
+        row.arrowDot.setBackgroundResource(if (view.alert) R.drawable.bg_arrow_dot_alert else R.drawable.bg_arrow_dot)
+        row.arrow.imageTintList = ColorStateList.valueOf(themed.themeColor(if (view.alert) R.attr.rcOnAccent else R.attr.rcBg))
+        pointArrow(row.arrow, view.arrowDeg)
+        row.row.contentDescription = "${view.rider.name}, ${row.sub.text}, ${row.distance.text}"
+        row.row.setOnClickListener { flashLabel(riders.youText, context.getString(R.string.hold_to_call, view.rider.name), restore = {
+            riders.youText.setText(if (groupState?.hasFix == true) R.string.you_sharing else R.string.you_no_fix)
+        }) }
+        row.row.setOnLongClickListener { callRider(view.rider); true }
+    }
+
+    /** An alert, regroup point or SOS: opens the panel by itself (and takes the folded tab until answered). */
+    fun renderPrompt(p: GroupPrompt?) {
+        val previous = prompt
+        prompt = p
+        root.removeCallbacks(expirePrompt)
+        if (p == null) {
+            handle.groupAlert.visibility = View.GONE
+            if (screen == Screen.ALERT || screen == Screen.REGROUP || screen == Screen.SOS) collapse(force = true)
+            renderNote()
+            return
+        }
+        when (p) {
+            is GroupPrompt.Sos -> bindSos(p)
+            is GroupPrompt.Regroup -> bindRegroup(p)
+            is GroupPrompt.Stopped, is GroupPrompt.Behind -> bindAlert(p)
+        }
+        bindTabAlert(p)
+        // A quiet alert left alone gives the tab back after a while; an SOS stays.
+        if (p !is GroupPrompt.Sos) root.postDelayed(expirePrompt, PROMPT_TAB_MS)
+        if (p != previous) show(screenFor(p))
+    }
+
+    private val expirePrompt = Runnable { group.dismiss() }
+
+    private fun screenFor(p: GroupPrompt) = when (p) {
+        is GroupPrompt.Sos -> Screen.SOS
+        is GroupPrompt.Regroup -> Screen.REGROUP
+        else -> Screen.ALERT
+    }
+
+    private fun bindAlert(p: GroupPrompt) {
+        val code = groupState?.code.orEmpty()
+        val stopped = p as? GroupPrompt.Stopped
+        alert.label.text = context.getString(if (stopped != null) R.string.alert_stopped_label else R.string.alert_behind_label, code)
+        alert.initial.text = initial(p.rider.name)
+        alert.name.text = p.rider.name
+        alert.status.text = if (stopped != null) context.getString(R.string.stopped_for, stopped.minutes) else context.getString(R.string.fell_behind)
+        alert.distance.text = distanceText(p)
+        pointArrow(alert.pointer, p.arrowDeg)
+        alert.note.text = context.getString(R.string.said_in_helmet, p.spoken)
+        alert.rideButton.text = context.getString(
+            if (isAhead(p.arrowDeg)) R.string.ride_to else R.string.ride_back_to, p.rider.name.uppercase(),
+        )
+    }
+
+    private fun bindRegroup(p: GroupPrompt.Regroup) {
+        regroup.label.text = context.getString(R.string.regroup_label, groupState?.code.orEmpty(), p.rider.name.uppercase())
+        regroup.distance.text = distanceText(p)
+        val speed = maxOf(status.speedKmh ?: 0, 30)
+        val minutes = p.distanceM?.let { ((it / 1000) / speed * 60).toInt().coerceAtLeast(1) } ?: 1
+        regroup.sub.text = context.getString(R.string.regroup_sub, minutes, ago(System.currentTimeMillis() - p.event.timeMs))
+        regroup.note.text = context.getString(R.string.regroup_note, p.spoken)
+    }
+
+    private fun bindSos(p: GroupPrompt.Sos) {
+        sos.label.text = context.getString(R.string.sos_label, groupState?.code.orEmpty())
+        sos.initial.text = initial(p.rider.name)
+        sos.name.text = p.rider.name
+        sos.distance.text = context.getString(R.string.sos_sub, distanceText(p), ago(System.currentTimeMillis() - p.event.timeMs))
+        pointArrow(sos.pointer, p.arrowDeg)
+        sos.rideButton.text = context.getString(R.string.ride_to, p.rider.name.uppercase())
+        sos.callButton.text = context.getString(R.string.call_name, p.rider.name.uppercase())
+        sos.callButton.alpha = if (p.rider.phone == null) 0.5f else 1f
+    }
+
+    private fun bindTabAlert(p: GroupPrompt) {
+        handle.nowPlaying.visibility = View.GONE
+        handle.groupAlert.visibility = View.VISIBLE
+        handle.alertLabel.text = when (p) {
+            is GroupPrompt.Stopped -> context.getString(R.string.alert_tab_stopped, p.minutes)
+            is GroupPrompt.Behind -> context.getString(R.string.alert_tab_behind)
+            is GroupPrompt.Regroup -> context.getString(R.string.alert_tab_regroup)
+            is GroupPrompt.Sos -> context.getString(R.string.alert_tab_sos)
+        }
+        handle.alertText.text = context.getString(R.string.alert_tab_text, p.rider.name, distanceText(p).lowercase())
+        pointArrow(handle.alertArrow, p.arrowDeg)
+    }
+
+    private fun wireGroup() {
+        riders.back.setOnClickListener { show(Screen.RIDING) }
+        riding.favouritesLabel.setOnClickListener { if (groupState != null) show(Screen.RIDERS) }
+        riders.regroupButton.setOnClickListener {
+            if (group.sendRegroup()) flashLabel(riders.youText, context.getString(R.string.regroup_sent)) {
+                riders.youText.setText(R.string.you_sharing)
+            }
+        }
+        wireSosHold()
+
+        alert.rideButton.setOnClickListener { prompt?.let(::rideToPrompt) }
+        alert.callButton.setOnClickListener { flashLabel(alert.note, context.getString(R.string.hold_to_call, prompt?.rider?.name.orEmpty())) {} }
+        alert.callButton.setOnLongClickListener { prompt?.let { callRider(it.rider) }; group.dismiss(); true }
+        alert.okButton.setOnClickListener { group.dismiss() }
+
+        regroup.rideButton.setOnClickListener { prompt?.let(::rideToPrompt) }
+        regroup.laterButton.setOnClickListener { group.dismiss() }
+
+        sos.rideButton.setOnClickListener { prompt?.let(::rideToPrompt) }
+        sos.callButton.setOnClickListener { prompt?.let { callRider(it.rider) }; group.dismiss() }
+        // 112 needs a hold: a stray glove tap must never call emergency services.
+        sos.emergencyButton.setOnClickListener { sos.emergencyButton.setText(R.string.hold_to_call_caps); root.postDelayed({ sos.emergencyButton.setText(R.string.call_112) }, 2000) }
+        sos.emergencyButton.setOnLongClickListener {
+            controller.handle(RideAction.CallFavourite(Favourite("112", "112")))
+            group.dismiss()
+            true
+        }
+    }
+
+    private var sosHolding = false
+    private var sosCountdown = 0
+    private val sosTick = object : Runnable {
+        override fun run() {
+            sosCountdown--
+            if (sosCountdown > 0) {
+                riders.sosSub.text = context.getString(R.string.hold_n, sosCountdown)
+                root.postDelayed(this, 1000)
+                return
+            }
+            sosHolding = false
+            if (groupState?.mySos != null) group.cancelSos()
+            else if (!group.sendSos()) flashLabel(riders.youText, context.getString(R.string.you_no_fix)) {}
+            groupState?.let(::renderRiders)
+        }
+    }
+
+    /** SOS fires after a 3 s hold (counting down on the button); letting go early does nothing. */
+    @SuppressLint("ClickableViewAccessibility")
+    private fun wireSosHold() {
+        riders.sosButton.setOnTouchListener { v, ev ->
+            when (ev.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    v.isPressed = true
+                    sosHolding = true
+                    sosCountdown = SOS_HOLD_S
+                    riders.sosSub.text = context.getString(R.string.hold_n, sosCountdown)
+                    root.postDelayed(sosTick, 1000)
+                }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    v.isPressed = false
+                    if (sosHolding) {
+                        sosHolding = false
+                        root.removeCallbacks(sosTick)
+                        groupState?.let(::renderRiders)
+                    }
+                }
+            }
+            true
+        }
+    }
+
+    private fun rideToPrompt(p: GroupPrompt) {
+        group.dismiss()
+        collapse(force = true)
+        controller.handle(RideAction.Navigate(Destination(p.rider.name, "${p.lat},${p.lng}")))
+    }
+
+    /** Hold a rider: call them if they shared a number. */
+    private fun callRider(rider: Rider) {
+        val phone = rider.phone
+        if (phone.isNullOrBlank()) {
+            flashLabel(riding.favouritesLabel, context.getString(R.string.number_not_shared, rider.name)) {
+                groupState?.let { riding.favouritesLabel.text = context.getString(R.string.group_strip, it.code) }
+            }
+            return
+        }
+        controller.handle(RideAction.CallFavourite(Favourite(rider.name, phone)))
+    }
+
+    private var flashingLabel = false
+
+    private fun flashLabel(view: android.widget.TextView, text: String, restore: () -> Unit) {
+        flashingLabel = view == riding.favouritesLabel
+        view.text = text
+        root.postDelayed({ flashingLabel = false; restore() }, 2000)
+    }
+
+    private fun pointArrow(arrow: View, deg: Float?) {
+        arrow.visibility = if (deg == null) View.INVISIBLE else View.VISIBLE
+        arrow.rotation = deg ?: 0f
+    }
+
+    private fun isAhead(deg: Float?) = deg != null && (deg < 90f || deg > 270f)
+
+    private fun distanceText(p: GroupPrompt): String {
+        val d = p.distanceM?.let(Geo::formatDistance)?.uppercase() ?: return ""
+        return context.getString(if (isAhead(p.arrowDeg)) R.string.distance_ahead else R.string.distance_behind, d)
+    }
+
+    private fun ago(ms: Long): String = when {
+        ms < 10_000 -> context.getString(R.string.now_lower)
+        ms < 60_000 -> context.getString(R.string.secs_ago, (ms / 1000).toInt())
+        else -> context.getString(R.string.mins_ago, (ms / 60_000).toInt())
+    }
+
     /** Google Assistant: "navigate to…", "call…". Ride Companion's own voice commands come in Phase 3. */
     private fun openVoice() {
         runCatching {
@@ -594,5 +903,8 @@ class OverlayPanel(
         private const val MAP_QUIET_MS = 8_000L
         /** How long a new track's title shows on the folded tab while Maps is in use. */
         private const val PEEK_MS = 5_000L
+        /** A group alert (not SOS) left unanswered gives the folded tab back after this. */
+        private const val PROMPT_TAB_MS = 120_000L
+        private const val SOS_HOLD_S = 3
     }
 }

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dotted gauge ring around the rider on the SOS panel. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <stroke android:width="6dp" android:color="?attr/rcOnSos" android:dashWidth="2dp" android:dashGap="5dp" />
+</shape>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Empty crew slot: dashed pill. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="?attr/rcRipple">
+    <item>
+        <shape android:shape="rectangle">
+            <stroke android:width="1.5dp" android:color="?attr/rcText" android:dashWidth="6dp" android:dashGap="4dp" />
+            <corners android:radius="100dp" />
+        </shape>
+    </item>
+</ripple>

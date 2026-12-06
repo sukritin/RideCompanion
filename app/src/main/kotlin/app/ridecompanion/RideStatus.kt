@@ -15,6 +15,7 @@ import android.media.AudioDeviceInfo
 import android.media.AudioManager
 import android.os.BatteryManager
 import android.os.Looper
+import android.os.SystemClock
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -31,9 +32,25 @@ class RideStatus(private val context: Context) {
     private val locationManager = context.getSystemService(LocationManager::class.java)
     private val audioManager = context.getSystemService(AudioManager::class.java)
 
+    private val _fix = MutableStateFlow<Location?>(null)
+    /** The latest GPS fix, for the group beacon. */
+    val fix: StateFlow<Location?> = _fix
+
+    private var gpsFixAt = 0L
+
     private val locationListener = LocationListener { location: Location ->
         val kmh = if (location.hasSpeed()) (location.speed * 3.6f).toInt() else null
         _state.update { it.copy(speedKmh = kmh) }
+        gpsFixAt = SystemClock.elapsedRealtime()
+        _fix.value = location
+    }
+
+    /**
+     * Wi-Fi / cell position, only for the group beacon while GPS has no fix (indoors at the meetup, a tunnel),
+     * so riders show up before they ride off. Never used for the speed readout.
+     */
+    private val networkListener = LocationListener { location: Location ->
+        if (SystemClock.elapsedRealtime() - gpsFixAt > GPS_STALE_MS) _fix.value = location
     }
 
     private val batteryReceiver = object : BroadcastReceiver() {
@@ -63,6 +80,14 @@ class RideStatus(private val context: Context) {
             runCatching {
                 locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000L, 0f, locationListener, Looper.getMainLooper())
             }
+            runCatching {
+                if (_fix.value == null) {
+                    locationManager.getLastKnownLocation(LocationManager.NETWORK_PROVIDER)
+                        ?.takeIf { SystemClock.elapsedRealtimeNanos() - it.elapsedRealtimeNanos < LAST_KNOWN_MAX_NS }
+                        ?.let { _fix.value = it }
+                }
+                locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 30_000L, 50f, networkListener, Looper.getMainLooper())
+            }
         }
         if (started) return
         started = true
@@ -73,10 +98,16 @@ class RideStatus(private val context: Context) {
 
     fun stop() {
         locationManager.removeUpdates(locationListener)
+        locationManager.removeUpdates(networkListener)
         if (!started) return
         started = false
         context.unregisterReceiver(batteryReceiver)
         audioManager.unregisterAudioDeviceCallback(audioCallback)
+    }
+
+    private companion object {
+        const val GPS_STALE_MS = 10_000L
+        const val LAST_KNOWN_MAX_NS = 10 * 60 * 1_000_000_000L
     }
 
     private fun refreshHeadset() {

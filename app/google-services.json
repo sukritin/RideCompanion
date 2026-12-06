@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "115796593288",
+    "firebase_url": "https://ridecompanion-c53f1-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "ridecompanion-c53f1",
+    "storage_bucket": "ridecompanion-c53f1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:115796593288:android:211d0705f2834ef3086d3d",
+        "android_client_info": {
+          "package_name": "app.ridecompanion"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCMLaayp3ORT1kiG9FGTIvKhxNte9XTC9U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

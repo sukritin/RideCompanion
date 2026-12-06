@@ -48,6 +48,12 @@
             </LinearLayout>
 
             <TextView
+                android:id="@+id/tabRider"
+                style="@style/Ride.GarageTab"
+                android:drawableStart="@drawable/ic_rider"
+                android:text="@string/tab_rider" />
+
+            <TextView
                 android:id="@+id/tabPlaces"
                 style="@style/Ride.GarageTab"
                 android:drawableStart="@drawable/ic_place"
@@ -97,11 +103,37 @@
                 android:layout_height="wrap_content">
 
             <LinearLayout
+                android:id="@+id/riderSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Ride.Glance"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tab_rider_title"
+                    android:textSize="28sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="14dp"
+                    android:fontFamily="@font/barlow_medium"
+                    android:text="@string/rider_sub"
+                    android:textColor="?attr/rcTextMuted"
+                    android:textSize="14sp" />
+
+                <include android:id="@+id/riderForm" layout="@layout/module_rider_form" />
+            </LinearLayout>
+
+            <LinearLayout
                 android:id="@+id/placesSection"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:visibility="visible">
+                android:visibility="gone">
 
                 <TextView
                     style="@style/Ride.Glance"

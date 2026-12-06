@@ -43,6 +43,7 @@ class RideService : Service() {
     private lateinit var panel: OverlayPanel
     private lateinit var controller: RideController
     private lateinit var settings: RideSettings
+    private lateinit var group: GroupRide
     private var panelFeed: Job? = null
     /** One of Ride Companion's own screens is open: keep the panel off it. */
     private var stepAside = false
@@ -80,6 +81,13 @@ class RideService : Service() {
         status = RideStatus(this)
         controller = RideController(navigation, media, calls, speaker)
 
+        // Group ride: the same session the Group screen joined. Beacons go out from this service's GPS fixes.
+        val link = GroupSession.link(this)
+        group = GroupRide(this, link, speaker)
+        link.state.onEach(group::onState).launchIn(scope)
+        status.fix.onEach { it?.let(group::onFix) }.launchIn(scope)
+        status.state.onEach { group.onBattery(it.batteryPercent) }.launchIn(scope)
+
         calls.callState.onEach { state ->
             // The phone's own call screen takes over when a call connects; the ride keeps Maps in front and
             // handles the call from the panel's call card.
@@ -96,7 +104,7 @@ class RideService : Service() {
     private fun buildPanel() {
         panelFeed?.cancel()
         if (::panel.isInitialized) panel.hide()
-        val p = OverlayPanel(this, controller, settings, ::endRide)
+        val p = OverlayPanel(this, controller, settings, ::endRide, group)
         panel = p
         panelFeed = scope.launch {
             media.nowPlaying.onEach(p::renderNowPlaying).launchIn(this)
@@ -104,6 +112,8 @@ class RideService : Service() {
             calls.callState.onEach(p::renderCall).launchIn(this)
             navigation.status.onEach(p::renderNavigation).launchIn(this)
             status.state.onEach(p::renderStatus).launchIn(this)
+            group.panel.onEach(p::renderGroup).launchIn(this)
+            group.prompt.onEach(p::renderPrompt).launchIn(this)
         }
         showPanelIfLandscape(resources.configuration)
     }
@@ -154,6 +164,7 @@ class RideService : Service() {
             media.stop()
             calls.stop()
             status.stop()
+            group.stop()
             speaker.shutdown()
         }
         super.onDestroy()
@@ -179,7 +190,16 @@ class RideService : Service() {
             .setSmallIcon(R.drawable.ic_place)
             .setOngoing(true)
             .build()
-        val type = if (Build.VERSION.SDK_INT >= 34) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else 0
+        // Location type too (when allowed), so the group beacon keeps its GPS fixes while Google Maps is in front.
+        val location = checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) ==
+            android.content.pm.PackageManager.PERMISSION_GRANTED
+        val type = when {
+            Build.VERSION.SDK_INT >= 34 && location ->
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE or ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
+            Build.VERSION.SDK_INT >= 34 -> ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+            Build.VERSION.SDK_INT >= 29 && location -> ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
+            else -> 0
+        }
         ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, type)
     }
 

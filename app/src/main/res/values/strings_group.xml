@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Group rides (Phase 4) and first-run onboarding. -->
+<resources>
+    <!-- Onboarding -->
+    <string name="step_of">%1$d / 3</string>
+    <string name="whos_riding">Who\'s riding?</string>
+    <string name="whos_riding_sub">Your group sees this name on their panel. Your number stays on your phone unless you share it.</string>
+    <string name="rider_name_caps">RIDER NAME</string>
+    <string name="mobile_number_caps">MOBILE NUMBER</string>
+    <string name="country_code">+91</string>
+    <string name="name_hint">Your name</string>
+    <string name="phone_hint">98XXX XXXXX</string>
+    <string name="share_number">Share my number in group rides</string>
+    <string name="share_number_sub">Riders hold your tile on their panel to call you</string>
+    <string name="share_number_sub_garage">Only riders in your current group get it; removed when the group ends</string>
+    <string name="change_later">Change it any time in Garage &gt; Rider.</string>
+    <string name="continue_caps">CONTINUE</string>
+    <string name="name_needed">Your group needs a name to show.</string>
+    <string name="hand_over_keys">Hand over the keys.</string>
+    <string name="hand_over_keys_sub">Three switches in Android. Each ALLOW takes you there and brings you back.</string>
+    <string name="done_caps">DONE</string>
+    <string name="restricted_tip">Restricted setting? Settings &gt; Apps &gt; Ride Companion &gt; ⋮ &gt; Allow restricted settings.</string>
+    <string name="where_usually">Where to, usually?</string>
+    <string name="where_usually_sub">Optional. Places become one-tap sign boards; crew are your hold-to-call friends.</string>
+    <string name="places_caps">PLACES</string>
+    <string name="crew_from_contacts">CREW · UP TO 3 FROM CONTACTS</string>
+    <string name="add_caps">ADD</string>
+    <string name="skip_later">SKIP, SET UP LATER</string>
+    <string name="lets_ride">LET\'S RIDE</string>
+    <string name="access_calls_short">Calls, contacts, location</string>
+    <string name="access_calls_desc">Answer calls, call crew, share where you are</string>
+    <string name="access_overlay_short">Panel over Maps</string>
+    <string name="access_overlay_desc">Display over other apps</string>
+    <string name="access_music_short">Music and navigation</string>
+    <string name="access_music_desc">Notification access: song, next turn, ETA</string>
+
+    <!-- Garage > Rider -->
+    <string name="tab_rider">RIDER</string>
+    <string name="tab_rider_title">Rider</string>
+    <string name="rider_sub">How your group sees you. Saves as you type.</string>
+
+    <!-- Home and the Group screen -->
+    <string name="group_caps">GROUP</string>
+    <string name="open_group">Group ride</string>
+    <string name="group_ride_caps">GROUP RIDE</string>
+    <string name="end_group">END GROUP</string>
+    <string name="leave_group">LEAVE GROUP</string>
+    <string name="ride_together">Ride together.</string>
+    <string name="group_code_caps">GROUP CODE</string>
+    <string name="share_link">SHARE LINK</string>
+    <string name="share_link_sub">WhatsApp, SMS, anything. Ends when the starter ends it, or after 24 h.</string>
+    <string name="scan_to_join">SCAN TO JOIN</string>
+    <string name="in_the_group">IN THE GROUP · %1$d</string>
+    <string name="you">You</string>
+    <string name="started_caps">STARTED</string>
+    <string name="lead_caps">LEAD</string>
+    <string name="in_caps">IN</string>
+    <string name="show_on_maps">ALSO SHOW US ON GOOGLE MAPS</string>
+    <string name="show_on_maps_sub">Maps\' own location sharing, set up once</string>
+    <string name="maps_sharing_title">Show the group on Google Maps</string>
+    <string name="maps_sharing_steps">Google Maps can show your friends\' faces on the main map. Each rider does this once:\n\n1. In Google Maps, tap your profile picture.\n2. Location sharing &gt; New share.\n3. Pick the riders from your contacts, choose \"Until you turn this off\", Share.\n\nRide Companion\'s Riders card works without it.</string>
+    <string name="open_google_maps">OPEN GOOGLE MAPS</string>
+    <string name="not_now">NOT NOW</string>
+    <string name="join_the_ride">Join the ride.</string>
+    <string name="code_from_lead">GROUP CODE FROM YOUR LEAD</string>
+    <string name="join_caps">JOIN</string>
+    <string name="code_hint" translatable="false">NH48KX</string>
+    <string name="riding_as_caps">RIDING AS</string>
+    <string name="my_number_caps">MY NUMBER</string>
+    <string name="my_number_desc">Riders can call me from the panel</string>
+    <string name="change_caps">CHANGE</string>
+    <string name="or_caps">OR</string>
+    <string name="scan_qr">SCAN QR CODE</string>
+    <string name="got_a_link">Got a link on WhatsApp? Tap it and you\'re in.</string>
+    <string name="start_new_group">START A NEW GROUP</string>
+    <string name="joining">Joining…</string>
+    <string name="starting">Starting…</string>
+    <string name="no_such_group">No group with that code. Check it with your lead.</string>
+    <string name="group_expired">That group has ended.</string>
+    <string name="group_offline">Couldn\'t reach the group. Check mobile data and try again.</string>
+    <string name="code_six">Group codes are 6 letters and numbers.</string>
+    <string name="share_text">Ride with me on Ride Companion. Group code %1$s: %2$s</string>
+    <string name="share_title">Share the group</string>
+    <string name="end_group_confirm">Tap again to end the group for everyone.</string>
+    <string name="group_ended_toast">The group ride has ended.</string>
+    <string name="number_not_shared">%1$s didn\'t share a number</string>
+
+    <!-- Panel: riders strip and screen -->
+    <string name="group_strip">GROUP %1$s · TAP FOR ALL · HOLD TO CALL</string>
+    <string name="riders_live">%1$d RIDERS · LIVE</string>
+    <string name="group_title">GROUP %1$s</string>
+    <string name="you_sharing">You · sharing live · hold a rider to call</string>
+    <string name="you_no_fix">You · waiting for GPS</string>
+    <string name="regroup_here">REGROUP HERE</string>
+    <string name="regroup_sent">Regroup point sent</string>
+    <string name="sos_caps">SOS</string>
+    <string name="hold_3s">hold 3 s</string>
+    <string name="hold_n">hold… %1$d</string>
+    <string name="sos_sent">SENT</string>
+    <string name="sos_cancel_hint">hold to cancel</string>
+    <string name="sos_hold_desc">SOS, hold for 3 seconds</string>
+    <string name="ahead">Ahead</string>
+    <string name="behind">Behind</string>
+    <string name="no_signal">No position yet</string>
+    <string name="now_lower">now</string>
+    <string name="secs_ago">%1$d s ago</string>
+    <string name="mins_ago">%1$d min ago</string>
+    <string name="stopped_min">stopped %1$d min</string>
+    <string name="speed_kmh">%1$d km/h</string>
+    <string name="open_riders">All riders</string>
+
+    <!-- Panel: alerts -->
+    <string name="alert_stopped_label">GROUP %1$s · RIDER STOPPED</string>
+    <string name="alert_behind_label">GROUP %1$s · RIDER FELL BEHIND</string>
+    <string name="stopped_for">Stopped %1$d min</string>
+    <string name="fell_behind">Fell behind</string>
+    <string name="distance_behind">%1$s BEHIND</string>
+    <string name="distance_ahead">%1$s AHEAD</string>
+    <string name="said_in_helmet">Said in the helmet: “%1$s”</string>
+    <string name="ride_back_to">RIDE BACK TO %1$s</string>
+    <string name="ride_to">RIDE TO %1$s</string>
+    <string name="hold_to_call_caps">HOLD TO CALL</string>
+    <string name="ok_keep_going">OK, KEEP GOING</string>
+    <string name="regroup_label">GROUP %1$s · %2$s SAYS</string>
+    <string name="regroup_caps">REGROUP</string>
+    <string name="regroup_sub">About %1$d min · dropped %2$s</string>
+    <string name="regroup_note">Said in the helmet: “%1$s” Riding there replaces the route in Google Maps; your destination stays first in Where to.</string>
+    <string name="keep_my_route">NOT NOW · KEEP MY ROUTE</string>
+    <string name="sos_label">GROUP %1$s · NEEDS HELP</string>
+    <string name="sos_sub">%1$s · %2$s</string>
+    <string name="sos_note">Said in the helmet until you answer. Riders whose ride is on get it straight away.</string>
+    <string name="call_name">CALL %1$s</string>
+    <string name="call_112">CALL 112</string>
+    <string name="alert_tab_stopped">GROUP · STOPPED %1$d MIN</string>
+    <string name="alert_tab_behind">GROUP · FELL BEHIND</string>
+    <string name="alert_tab_regroup">GROUP · REGROUP</string>
+    <string name="alert_tab_sos">GROUP · SOS</string>
+    <string name="alert_tab_text">%1$s · %2$s</string>
+    <string name="open_group_alert">Open the group alert</string>
+    <string name="regroup_point">Regroup point</string>
+
+    <!-- Spoken -->
+    <string name="say_stopped">%1$s stopped, %2$s behind.</string>
+    <string name="say_behind">%1$s fell behind, %2$s back.</string>
+    <string name="say_regroup">%1$s: regroup, %2$s ahead.</string>
+    <string name="say_regroup_behind">%1$s: regroup, %2$s behind.</string>
+    <string name="say_sos">SOS from %1$s, %2$s away.</string>
+    <string name="say_sos_sent">SOS sent to the group.</string>
+    <string name="say_sos_cancelled">SOS cancelled.</string>
+    <string name="say_km">%1$d kilometres</string>
+    <string name="say_one_km">one kilometre</string>
+    <string name="say_m">%1$d metres</string>
+    <string name="group_channel">Group alerts</string>
+</resources>

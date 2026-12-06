@@ -1,0 +1,484 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Group ride: in a group, the code, SHARE LINK, QR and who's in; otherwise, join by code or QR, or start one. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/rcBg"
+    android:fitsSystemWindows="true">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingStart="28dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="28dp"
+    android:paddingBottom="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/back"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginStart="-10dp"
+            android:background="@drawable/bg_oval_ripple"
+            android:contentDescription="@string/back"
+            android:src="@drawable/ic_arrow_back"
+            android:tint="?attr/rcText" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:fontFamily="@font/barlow_condensed_bold"
+            android:letterSpacing="0.14"
+            android:text="@string/group_ride_caps"
+            android:textColor="?attr/rcText"
+            android:textSize="18sp" />
+
+        <TextView
+            android:id="@+id/endGroup"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_search_bar"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/barlow_condensed_bold"
+            android:gravity="center"
+            android:letterSpacing="0.06"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:text="@string/end_group"
+            android:textColor="?attr/rcText"
+            android:textSize="16sp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- In a group -->
+    <LinearLayout
+        android:id="@+id/groupSection"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="270dp"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Ride.Glance"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/ride_together"
+                android:textSize="44sp" />
+
+            <TextView
+                style="@style/Ride.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/group_code_caps" />
+
+            <TextView
+                android:id="@+id/codeBoard"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_sign_board"
+                android:fontFamily="@font/barlow_condensed_extrabold"
+                android:gravity="center"
+                android:letterSpacing="0.25"
+                android:textColor="?attr/rcOnBoard"
+                android:textIsSelectable="true"
+                android:textSize="38sp" />
+
+            <TextView
+                android:id="@+id/shareLink"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_signal_pill"
+                android:clickable="true"
+                android:drawableStart="@drawable/ic_share"
+                android:drawablePadding="10dp"
+                android:drawableTint="?attr/rcOnAccent"
+                android:focusable="true"
+                android:fontFamily="@font/barlow_condensed_extrabold"
+                android:gravity="center"
+                android:letterSpacing="0.06"
+                android:paddingStart="56dp"
+                android:paddingEnd="56dp"
+                android:text="@string/share_link"
+                android:textColor="?attr/rcOnAccent"
+                android:textSize="22sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="@font/barlow_semibold"
+                android:text="@string/share_link_sub"
+                android:textColor="?attr/rcTextMuted"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="196dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="24dp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingTop="6dp">
+
+            <ImageView
+                android:id="@+id/qr"
+                android:layout_width="176dp"
+                android:layout_height="176dp"
+                android:background="@drawable/bg_qr_card"
+                android:contentDescription="@string/scan_to_join"
+                android:padding="12dp"
+                android:scaleType="fitXY" />
+
+            <TextView
+                style="@style/Ride.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/scan_to_join" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="24dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingTop="6dp">
+
+            <TextView
+                android:id="@+id/membersLabel"
+                style="@style/Ride.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1.5dp"
+                android:layout_marginTop="6dp"
+                android:background="?attr/rcText" />
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/members"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </ScrollView>
+
+            <LinearLayout
+                android:id="@+id/mapsSharing"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_dashed_board"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="@dimen/target_min"
+                android:orientation="horizontal"
+                android:paddingStart="12dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="6dp">
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_sos_pin"
+                    android:tint="?attr/rcText" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/barlow_condensed_bold"
+                        android:letterSpacing="0.04"
+                        android:text="@string/show_on_maps"
+                        android:textColor="?attr/rcText"
+                        android:textSize="17sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/barlow_semibold"
+                        android:text="@string/show_on_maps_sub"
+                        android:textColor="?attr/rcTextMuted"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Not in a group: join or start -->
+    <LinearLayout
+        android:id="@+id/joinSection"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Ride.Glance"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/join_the_ride"
+                android:textSize="44sp" />
+
+            <TextView
+                style="@style/Ride.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:labelFor="@+id/codeInput"
+                android:text="@string/code_from_lead" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/codeInput"
+                    android:layout_width="300dp"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_input"
+                    android:digits="ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789"
+                    android:fontFamily="@font/barlow_condensed_extrabold"
+                    android:hint="@string/code_hint"
+                    android:imeOptions="actionGo|flagNoExtractUi"
+                    android:importantForAutofill="no"
+                    android:inputType="textCapCharacters|textNoSuggestions"
+                    android:letterSpacing="0.3"
+                    android:maxLength="6"
+                    android:maxLines="1"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:textColor="?attr/rcText"
+                    android:textColorHint="?attr/rcSurfaceStroke"
+                    android:textSize="36sp" />
+
+                <TextView
+                    android:id="@+id/joinButton"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_signal_pill"
+                    android:clickable="true"
+                    android:drawableEnd="@drawable/ic_arrow_forward"
+                    android:drawablePadding="8dp"
+                    android:drawableTint="?attr/rcOnAccent"
+                    android:focusable="true"
+                    android:fontFamily="@font/barlow_condensed_extrabold"
+                    android:gravity="center"
+                    android:letterSpacing="0.08"
+                    android:paddingStart="30dp"
+                    android:paddingEnd="30dp"
+                    android:text="@string/join_caps"
+                    android:textColor="?attr/rcOnAccent"
+                    android:textSize="26sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/joinError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/barlow_semibold"
+                android:textColor="?attr/rcWarn"
+                android:textSize="13sp"
+                android:visibility="gone" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1.5dp"
+                android:layout_marginTop="10dp"
+                android:background="?attr/rcText" />
+
+            <LinearLayout
+                android:id="@+id/ridingAs"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_row"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/Ride.Label"
+                    android:layout_width="110dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/riding_as_caps" />
+
+                <TextView
+                    android:id="@+id/ridingAsName"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/barlow_semibold"
+                    android:maxLines="1"
+                    android:textColor="?attr/rcText"
+                    android:textSize="16sp" />
+
+                <TextView
+                    style="@style/Ride.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/change_caps"
+                    android:textColor="?attr/rcText" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="?attr/rcSurfaceStroke" />
+
+            <LinearLayout
+                android:id="@+id/myNumberRow"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_row"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/Ride.Label"
+                    android:layout_width="110dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/my_number_caps" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/barlow_semibold"
+                    android:maxLines="1"
+                    android:text="@string/my_number_desc"
+                    android:textColor="?attr/rcText"
+                    android:textSize="16sp" />
+
+                <CheckBox
+                    android:id="@+id/myNumberCheck"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:buttonTint="?attr/rcAccent"
+                    android:contentDescription="@string/share_number" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="250dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="28dp"
+            android:orientation="vertical"
+            android:paddingTop="4dp">
+
+            <TextView
+                style="@style/Ride.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/or_caps" />
+
+            <TextView
+                android:id="@+id/scanButton"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_sign_board"
+                android:clickable="true"
+                android:drawableStart="@drawable/ic_qr_scan"
+                android:drawablePadding="12dp"
+                android:drawableTint="?attr/rcOnBoard"
+                android:focusable="true"
+                android:fontFamily="@font/barlow_condensed_bold"
+                android:gravity="center_vertical"
+                android:letterSpacing="0.04"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="@string/scan_qr"
+                android:textColor="?attr/rcOnBoard"
+                android:textSize="22sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:fontFamily="@font/barlow_semibold"
+                android:text="@string/got_a_link"
+                android:textColor="?attr/rcTextMuted"
+                android:textSize="13sp" />
+
+            <Space
+                android:layout_width="1dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/startButton"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:background="@drawable/bg_dashed_board"
+                android:clickable="true"
+                android:drawableStart="@drawable/ic_add"
+                android:drawablePadding="10dp"
+                android:drawableTint="?attr/rcText"
+                android:focusable="true"
+                android:fontFamily="@font/barlow_condensed_bold"
+                android:gravity="center_vertical"
+                android:letterSpacing="0.04"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="@string/start_new_group"
+                android:textColor="?attr/rcText"
+                android:textSize="22sp" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
+</FrameLayout>

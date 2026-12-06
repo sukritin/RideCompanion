@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Regroup point</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 844px; height: 390px; position: relative; overflow: hidden; background: #EEECE6; font-family: Barlow, system-ui, sans-serif; color: #16181B">
+  <svg width="844" height="390" viewBox="0 0 844 390" aria-hidden="true" style="position: absolute; left: 0; top: 0">
+    <path d="M-10 300 L330 250 L560 290 L854 240" stroke="#FFFFFF" stroke-width="16" fill="none"/>
+    <path d="M600 -10 L560 290 L580 400" stroke="#FFFFFF" stroke-width="14" fill="none"/>
+    <path d="M300 140 L600 110 L854 150" stroke="#FFFFFF" stroke-width="10" fill="none"/>
+    <path d="M580 400 L560 290 L600 110 L640 -10" stroke="#4C8DF6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M562 340 l14 -30 l14 30 l-14 -8 z" fill="#FFFFFF" stroke="#4C8DF6" stroke-width="3"/>
+  </svg>
+  <span style="position: absolute; right: 16px; bottom: 16px; height: 30px; padding: 0 12px; border-radius: 15px; background: rgba(32,33,36,0.78); color: #FFFFFF; font-size: 13px; font-weight: 500; display: flex; align-items: center">Google Maps (live app)</span>
+
+  <div style="position: absolute; left: 0; top: 0; width: 352px; height: 390px; box-sizing: border-box; padding: 12px 14px 14px; background: #F4F1EA; box-shadow: 10px 0 28px rgba(0,0,0,0.18); display: flex; flex-direction: column; gap: 10px">
+    <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.8px; color: #5A5E66">GROUP NH48KX · ARJUN SAYS</span>
+
+    <div style="border-radius: 16px; background: #16181B; color: #FFFFFF; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; border: 3px solid #16181B; outline: 2px solid #FFFFFF; outline-offset: -7px">
+      <span style="display: flex; align-items: center; gap: 10px">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F0561A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>
+        <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 34px; font-weight: 800; letter-spacing: 1.5px; line-height: 1">REGROUP</span>
+      </span>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: 0.5px">FUEL STOP · 4.2 KM AHEAD</span>
+      <span style="font-size: 14px; font-weight: 500; color: #C9CCD1">About 6 min · dropped 1 min ago</span>
+    </div>
+
+    <span style="font-size: 13px; font-weight: 600; color: #5A5E66">Said in the helmet: “Arjun: regroup, fuel stop, four kilometres ahead.” Riding there replaces the route in Google Maps; your destination comes back as the next stop.</span>
+
+    <span style="flex-grow: 1"></span>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <button style="height: 72px; border: none; border-radius: 36px; background: #F0561A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 10px">
+        <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 800; letter-spacing: 2px">RIDE THERE</span>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <button style="height: 48px; border: 1.5px solid #D9D3C6; border-radius: 24px; background: transparent; color: #16181B; font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 1px">NOT NOW · KEEP MY ROUTE</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":844,"height":390}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

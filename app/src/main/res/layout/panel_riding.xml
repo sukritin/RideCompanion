@@ -179,7 +179,7 @@
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Crew: three favourites from contacts, hold to call. Takes the remaining height. -->
+    <!-- Crew: three favourites from contacts, hold to call (or, in a group ride, the riders). Takes the remaining height. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -198,6 +198,7 @@
             android:textSize="12sp" />
 
         <LinearLayout
+            android:id="@+id/crewRow"
             android:layout_width="match_parent"
             android:layout_height="@dimen/target_min"
             android:layout_marginTop="6dp"
@@ -212,6 +213,26 @@
             <Space android:layout_width="8dp" android:layout_height="1dp" />
 
             <include android:id="@+id/fav3" layout="@layout/item_favourite" />
+        </LinearLayout>
+
+        <!-- In a group ride the crew row becomes the riders strip: arrow, name, distance. -->
+        <LinearLayout
+            android:id="@+id/ridersRow"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/target_min"
+            android:layout_marginTop="6dp"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <include android:id="@+id/rider1" layout="@layout/item_rider_chip" />
+
+            <Space android:id="@+id/riderGap1" android:layout_width="8dp" android:layout_height="1dp" />
+
+            <include android:id="@+id/rider2" layout="@layout/item_rider_chip" />
+
+            <Space android:id="@+id/riderGap2" android:layout_width="8dp" android:layout_height="1dp" />
+
+            <include android:id="@+id/rider3" layout="@layout/item_rider_chip" />
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>

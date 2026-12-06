@@ -20,6 +20,19 @@ Google Maps keeps the whole screen. Ride Companion waits as a slim handle on the
 
 Gestures on the panel: swipe **right** for the next track, **left** for the previous one, **up** for the Music screen, **down** to decline a ringing call. Hold the speed to end the ride.
 
+### Group rides
+
+Tap **GROUP** on the home screen to start a group and share its code, link or QR code, or to join one. During the
+ride the panel's crew row becomes the riders strip: an arrow to each rider and how far away they are. Hold a rider to
+call them (if they shared their number). Ride Companion says in the helmet when someone stops or falls behind, any
+rider can drop a regroup point, and an SOS (hold 3 s) opens every other rider's panel. Details: [`docs/phase-4.md`](docs/phase-4.md).
+
+| Riders strip | Riders | SOS |
+| --- | --- | --- |
+| ![Riders strip](docs/design/group/riding-strip.png) | ![Riders](docs/design/group/riders.png) | ![SOS](docs/design/group/sos.png) |
+
+These are the design mockups; the group screens haven't been photographed on a phone yet.
+
 ### Three looks
 
 **Daylight** (warm white and safety orange, readable in full sun), **Night cluster** (black and amber) and **Classic** (the original green and black). **Auto**, the default, follows the phone's light / dark mode. Pick one in **Garage > Look**.
@@ -43,7 +56,7 @@ Screenshots are from a Motorola Edge 40 Neo; the live map, street names and cont
 | Calls | Incoming call card with Answer / Decline (`TelecomManager`), three favourites from contacts to call out |
 | Garage | Places, crew (favourites), safety lock, look, and the permissions the app needs |
 
-Not in Phase 1: rider tracking, voice commands, LoRa, HUD, device-owner kiosk.
+Not in Phase 1: voice commands, LoRa, HUD, device-owner kiosk. Rider tracking arrived early as Phase 4 (group rides, above).
 
 ## Modules
 
@@ -65,7 +78,8 @@ Moving to dedicated hardware later means adding a new adapters module, not rewri
    **Panel over Maps** (display over other apps), **Music and navigation** (notification access), and **Calls,
    contacts, location**. Android 13+ may show "Restricted setting" for notification access on sideloaded apps:
    open Settings > Apps > Ride Companion > ⋮ > **Allow restricted settings**, then try again.
-4. Add Home and Office under **Places**, up to three **Crew** from your contacts, and tap **RIDE**.
+4. The first run asks your rider name and number, walks through the permissions, and offers Home, Office and three
+   **Crew** from your contacts. Then tap **RIDE**, or **GROUP** to ride with friends.
 
 Needs Android 9 or newer and the Google Maps app. To hide the navigation bar and status icons as well, use the
 [phone setup tool](phone-setup/README.md) from a computer.
@@ -112,6 +126,7 @@ Dependency versions in `gradle/libs.versions.toml` build as they are; bump them 
 ## Docs
 
 - [`docs/phase-1.md`](docs/phase-1.md): screens, gestures and done criteria for Phase 1
+- [`docs/phase-4.md`](docs/phase-4.md): group rides, onboarding, the Firebase backend
 - [`docs/design/`](docs/design/README.md): design mockups (images and HTML specs) and the brand
 - [`docs/architecture.md`](docs/architecture.md): layers and adapters
 - [`docs/debloat.md`](docs/debloat.md): preparing the ride phone over ADB

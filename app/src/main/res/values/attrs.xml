@@ -47,4 +47,10 @@
     <attr name="rcIgnitionIcon" format="color" />
     <!-- Small line under RIDE -->
     <attr name="rcIgnitionSub" format="color" />
+    <!-- SOS panel and button (help needed) -->
+    <attr name="rcSos" format="color" />
+    <!-- Text and icons on the SOS panel -->
+    <attr name="rcOnSos" format="color" />
+    <!-- Secondary text on the SOS panel -->
+    <attr name="rcOnSosMuted" format="color" />
 </resources>

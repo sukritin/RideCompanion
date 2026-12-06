@@ -48,6 +48,27 @@
             android:textColor="?attr/rcText"
             android:textSize="22sp" />
 
+        <TextView
+            android:id="@+id/group"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginStart="12dp"
+            android:background="@drawable/bg_search_bar"
+            android:clickable="true"
+            android:contentDescription="@string/open_group"
+            android:drawableStart="@drawable/ic_people"
+            android:drawablePadding="8dp"
+            android:drawableTint="?attr/rcText"
+            android:focusable="true"
+            android:fontFamily="@font/barlow_condensed_bold"
+            android:gravity="center"
+            android:letterSpacing="0.08"
+            android:paddingStart="14dp"
+            android:paddingEnd="16dp"
+            android:text="@string/group_caps"
+            android:textColor="?attr/rcText"
+            android:textSize="16sp" />
+
         <ImageButton
             android:id="@+id/garage"
             android:layout_width="@dimen/target_min"

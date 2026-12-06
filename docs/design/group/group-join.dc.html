@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Join a group ride</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 844px; height: 390px; box-sizing: border-box; padding: 16px 28px 20px; background: #F4F1EA; color: #16181B; font-family: Barlow, system-ui, sans-serif; display: flex; flex-direction: column; gap: 8px">
+  <div style="height: 36px; display: flex; align-items: center; gap: 10px">
+    <button aria-label="Back" style="width: 44px; height: 44px; margin-left: -10px; border-radius: 22px; border: none; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16181B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 700; letter-spacing: 2.4px; flex-grow: 1">GROUP RIDE</span>
+  </div>
+
+  <div style="flex-grow: 1; display: flex; gap: 28px; align-items: stretch">
+    <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 10px">
+      <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 46px; font-weight: 800; letter-spacing: -0.5px; line-height: 0.95">Join the ride.</h1>
+      <label for="code" style="font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.6px; color: #5A5E66">GROUP CODE FROM YOUR LEAD</label>
+      <div style="display: flex; gap: 8px; align-items: center">
+        <input id="code" value="NH48" maxlength="6" style="width: 300px; height: 64px; box-sizing: border-box; border: 2.5px solid #16181B; border-radius: 14px; background: #FFFFFF; padding: 0 16px; font-family: 'Barlow Condensed', sans-serif; font-size: 40px; font-weight: 800; letter-spacing: 10px; color: #16181B">
+        <button style="flex-grow: 1; height: 64px; border: none; border-radius: 32px; background: #F0561A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 8px">
+          <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 26px; font-weight: 800; letter-spacing: 2px">JOIN</span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div style="display: flex; flex-direction: column; border-top: 1.5px solid #16181B">
+        <div style="height: 44px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #D9D3C6"><span style="font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.6px; color: #5A5E66; width: 110px">RIDING AS</span><span style="flex-grow: 1; font-size: 16px; font-weight: 600">[Your name]</span><span style="font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1px">CHANGE</span></div>
+        <label style="height: 44px; display: flex; align-items: center; gap: 10px"><span style="font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.6px; color: #5A5E66; width: 110px">MY NUMBER</span><span style="flex-grow: 1; font-size: 16px; font-weight: 600">Riders can call me from the panel</span><input type="checkbox" checked style="width: 24px; height: 24px; accent-color: #F0561A"></label>
+      </div>
+    </div>
+
+    <div style="width: 250px; display: flex; flex-direction: column; gap: 10px; padding-top: 4px">
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.6px; color: #5A5E66">OR</span>
+      <button style="height: 64px; border: 2px solid #16181B; border-radius: 14px; background: #FFFFFF; color: #16181B; padding: 0 14px; display: flex; align-items: center; gap: 12px; text-align: left">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16181B" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 8V4h4M21 8V4h-4M3 16v4h4M21 16v4h-4M7 12h10"/></svg>
+        <span style="flex-grow: 1; font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: 1px">SCAN QR CODE</span>
+      </button>
+      <span style="font-size: 13px; font-weight: 600; color: #5A5E66; padding: 0 2px">Got a link on WhatsApp? Tap it and you're in.</span>
+      <span style="flex-grow: 1"></span>
+      <button style="height: 60px; border: 2px dashed #16181B; border-radius: 14px; background: transparent; color: #16181B; padding: 0 14px; display: flex; align-items: center; gap: 10px; text-align: left">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16181B" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span style="flex-grow: 1; font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: 1px">START A NEW GROUP</span>
+      </button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":844,"height":390}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

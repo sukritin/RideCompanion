@@ -80,5 +80,63 @@
                     android:textSize="17sp" />
             </LinearLayout>
         </LinearLayout>
+
+        <!-- A group alert takes the music's place on the tab until it is answered or times out. -->
+        <LinearLayout
+            android:id="@+id/groupAlert"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_now_playing"
+            android:clickable="true"
+            android:contentDescription="@string/open_group_alert"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="4dp"
+            android:paddingEnd="24dp"
+            android:visibility="gone">
+
+            <FrameLayout
+                android:id="@+id/alertDot"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_arrow_dot_alert">
+
+                <ImageView
+                    android:id="@+id/alertArrow"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_rider_arrow"
+                    android:tint="?attr/rcOnAccent" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/alertLabel"
+                    style="@style/Ride.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="?attr/rcAccent"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/alertText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/barlow_bold"
+                    android:maxWidth="300dp"
+                    android:maxLines="1"
+                    android:textColor="?attr/rcText"
+                    android:textSize="17sp" />
+            </LinearLayout>
+        </LinearLayout>
     </LinearLayout>
 </FrameLayout>

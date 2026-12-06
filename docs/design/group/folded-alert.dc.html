@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Folded tab with a group alert</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 844px; height: 390px; position: relative; overflow: hidden; background: #EEECE6; font-family: Barlow, system-ui, sans-serif; color: #16181B">
+  <svg width="844" height="390" viewBox="0 0 844 390" aria-hidden="true" style="position: absolute; left: 0; top: 0">
+    <path d="M-10 300 L330 250 L560 290 L854 240" stroke="#FFFFFF" stroke-width="16" fill="none"/>
+    <path d="M600 -10 L560 290 L580 400" stroke="#FFFFFF" stroke-width="14" fill="none"/>
+    <path d="M300 140 L600 110 L854 150" stroke="#FFFFFF" stroke-width="10" fill="none"/>
+    <path d="M580 400 L560 290 L600 110 L640 -10" stroke="#4C8DF6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M562 340 l14 -30 l14 30 l-14 -8 z" fill="#FFFFFF" stroke="#4C8DF6" stroke-width="3"/>
+  </svg>
+  <span style="position: absolute; right: 16px; bottom: 16px; height: 30px; padding: 0 12px; border-radius: 15px; background: rgba(32,33,36,0.78); color: #FFFFFF; font-size: 13px; font-weight: 500; display: flex; align-items: center">Google Maps (live app)</span>
+
+  <div style="position: absolute; left: 0; top: 151px; height: 88px; box-sizing: border-box; border: 2.5px solid #F0561A; border-left: none; border-radius: 0 22px 22px 0; background: #16181B; color: #FFFFFF; display: flex; align-items: stretch">
+    <button aria-label="Open the ride panel" style="width: 26px; border: none; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#F0561A" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+    </button>
+    <button aria-label="Open the group alert" style="border: none; background: transparent; color: #FFFFFF; padding: 0 24px 0 4px; display: flex; align-items: center; gap: 12px; text-align: left">
+      <span style="width: 44px; height: 44px; border-radius: 22px; background: #F0561A; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="transform: rotate(175deg)"><path d="M12 3l6 17-6-4-6 4z" fill="#FFFFFF"/></svg></span>
+      <span style="display: flex; flex-direction: column"><span style="font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1.6px; color: #F0561A">GROUP · STOPPED 3 MIN</span><span style="font-size: 17px; font-weight: 700">Meera · 3.1 km behind</span></span>
+    </button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":844,"height":390}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

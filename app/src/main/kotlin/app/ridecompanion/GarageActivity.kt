@@ -30,9 +30,9 @@ class GarageActivity : AppCompatActivity() {
     private var safety = SafetyLevel.GENTLE
     private var tab = 0
 
-    private val tabs by lazy { listOf(binding.tabPlaces, binding.tabCrew, binding.tabSafety, binding.tabLook, binding.tabAccess) }
+    private val tabs by lazy { listOf(binding.tabRider, binding.tabPlaces, binding.tabCrew, binding.tabSafety, binding.tabLook, binding.tabAccess) }
     private val sections by lazy {
-        listOf(binding.placesSection, binding.crewSection, binding.safetySection, binding.lookSection, binding.accessSection)
+        listOf(binding.riderSection, binding.placesSection, binding.crewSection, binding.safetySection, binding.lookSection, binding.accessSection)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -51,8 +51,10 @@ class GarageActivity : AppCompatActivity() {
         binding.grantPhone.setOnClickListener { requestPermissions(Readiness.RUNTIME_PERMISSIONS, 1) }
         binding.back.setOnClickListener { finish() }
 
-        // Opens on Access while something is still missing, otherwise on Places.
-        tab = savedInstanceState?.getInt(STATE_TAB) ?: if (Readiness.accessComplete(this)) 0 else 4
+        // Opens on Access while something is still missing, otherwise on Rider (or the tab asked for).
+        tab = savedInstanceState?.getInt(STATE_TAB)
+            ?: intent.getIntExtra(EXTRA_TAB, -1).takeIf { it >= 0 }
+            ?: if (Readiness.accessComplete(this)) 0 else 5
         tabs.forEachIndexed { i, t -> t.setOnClickListener { showTab(i) } }
         showTab(tab)
 
@@ -77,6 +79,7 @@ class GarageActivity : AppCompatActivity() {
         showSafety()
 
         wireLooks()
+        RiderForm.bind(binding.riderForm, settings, garage = true)
 
         binding.homeInput.setText(settings.home)
         binding.officeInput.setText(settings.office)
@@ -191,6 +194,8 @@ class GarageActivity : AppCompatActivity() {
         super.onPause()
         savePlaces()
         settings.setupDone = true
+        // In a group: the group sees the new name or number straight away.
+        GroupSession.link(this).let { if (it.state.value != null) it.updateProfile(settings.profile) }
     }
 
     // ---- Favourites, picked from the phone's contacts ----
@@ -245,8 +250,10 @@ class GarageActivity : AppCompatActivity() {
         }
     }
 
-    private companion object {
-        const val STATE_TAB = "tab"
+    companion object {
+        /** Open on this tab (0 Rider, 1 Places, 2 Crew, 3 Safety, 4 Look, 5 Access). */
+        const val EXTRA_TAB = "tab"
+        private const val STATE_TAB = "tab"
     }
 
 }

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>First run: places and crew</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 844px; height: 390px; box-sizing: border-box; padding: 16px 28px 20px; background: #F4F1EA; color: #16181B; font-family: Barlow, system-ui, sans-serif; display: flex; flex-direction: column; gap: 8px">
+  <div style="height: 36px; display: flex; align-items: center; gap: 10px">
+    <button aria-label="Back" style="width: 44px; height: 44px; margin-left: -10px; border-radius: 22px; border: none; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16181B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 700; letter-spacing: 2.4px; flex-grow: 1">RIDE COMPANION</span>
+    <span style="display: flex; gap: 6px; align-items: center" aria-label="Step 3 of 3"><span style="width: 34px; height: 6px; border-radius: 3px; background: #16181B"></span><span style="width: 34px; height: 6px; border-radius: 3px; background: #16181B"></span><span style="width: 34px; height: 6px; border-radius: 3px; background: #F0561A"></span></span>
+    <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 1.4px; color: #5A5E66">3 / 3</span>
+  </div>
+
+  <div style="flex-grow: 1; display: flex; gap: 28px; align-items: stretch">
+    <div style="width: 250px; display: flex; flex-direction: column; gap: 12px; justify-content: center">
+      <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 54px; font-weight: 800; letter-spacing: -0.5px; line-height: 0.95">Where to, usually?</h1>
+      <span style="font-size: 16px; font-weight: 600; color: #4A4E55">Optional. Places become one-tap sign boards; crew are your hold-to-call friends.</span>
+    </div>
+
+    <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 8px">
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.6px; color: #5A5E66">PLACES</span>
+      <div style="display: flex; gap: 10px">
+        <button style="flex: 1 1 0; height: 60px; border: 2px solid #16181B; border-radius: 14px; background: #FFFFFF; color: #16181B; padding: 0 14px; display: flex; align-items: center; gap: 10px; text-align: left"><span style="flex-grow: 1; display: flex; flex-direction: column"><span style="font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 1px; line-height: 1">HOME</span><span style="font-size: 12px; font-weight: 600; color: #5A5E66">[Home address]</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16181B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>
+        <button style="flex: 1 1 0; height: 60px; border: 2px dashed #16181B; border-radius: 14px; background: transparent; color: #16181B; padding: 0 14px; display: flex; align-items: center; gap: 10px; text-align: left"><span style="flex-grow: 1; font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 1px">OFFICE</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16181B" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.6px; color: #5A5E66; padding-top: 4px">CREW · UP TO 3 FROM CONTACTS</span>
+      <div style="height: 56px; display: flex; gap: 8px">
+        <button style="flex: 1 1 0; border: 1.5px solid #16181B; border-radius: 28px; background: #FFFFFF; color: #16181B; padding: 0 8px 0 6px; display: flex; align-items: center; gap: 8px"><span style="width: 38px; height: 38px; border-radius: 19px; background: #16181B; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700">R</span><span style="font-size: 15px; font-weight: 700">Rahul</span></button>
+        <button style="flex: 1 1 0; border: 1.5px dashed #16181B; border-radius: 28px; background: transparent; color: #16181B; display: flex; align-items: center; justify-content: center; gap: 6px; font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 1px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16181B" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>ADD</button>
+        <button style="flex: 1 1 0; border: 1.5px dashed #16181B; border-radius: 28px; background: transparent; color: #16181B; display: flex; align-items: center; justify-content: center; gap: 6px; font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 1px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16181B" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>ADD</button>
+      </div>
+      <span style="flex-grow: 1"></span>
+      <div style="display: flex; gap: 10px; align-items: center">
+        <button style="flex-grow: 1; height: 60px; border: 1.5px solid #D9D3C6; border-radius: 30px; background: transparent; color: #16181B; font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: 1px">SKIP, SET UP LATER</button>
+        <button style="width: 220px; height: 60px; border: none; border-radius: 30px; background: #F0561A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 10px">
+          <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 800; letter-spacing: 2px">LET'S RIDE</span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":844,"height":390}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

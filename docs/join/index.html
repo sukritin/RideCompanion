@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Join the ride · Ride Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #F4F1EA; --ink: #16181B; --muted: #585C63; --accent: #F0561A; --card: #FFFFFF; --line: #D9D3C6; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0B0B0C; --ink: #F3EEE4; --muted: #9C968A; --accent: #FFB020; --card: #161513; --line: #2A2824; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: Barlow, system-ui, sans-serif; }
+  main { max-width: 460px; margin: 0 auto; padding: 28px 16px 40px; display: flex; flex-direction: column; gap: 16px; }
+  .brand { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: 2.4px; font-size: 15px; }
+  h1 { margin: 8px 0 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 48px; line-height: .95; }
+  .label { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: 1.6px; font-size: 13px; color: var(--muted); }
+  .code { height: 72px; border-radius: 14px; background: var(--card); border: 3px solid var(--ink); display: flex; align-items: center; justify-content: center;
+          font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 44px; letter-spacing: 10px; padding-left: 10px; }
+  a.btn { display: flex; align-items: center; justify-content: center; min-height: 60px; border-radius: 30px; text-decoration: none;
+          font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: 1.5px; }
+  .primary { background: var(--accent); color: #FFFFFF; }
+  .secondary { border: 2px solid var(--ink); color: var(--ink); }
+  p { margin: 0; font-weight: 600; color: var(--muted); line-height: 1.4; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <span class="brand">RIDE COMPANION</span>
+  <h1>Join the ride.</h1>
+  <div id="have">
+    <span class="label">GROUP CODE</span>
+    <div class="code" id="code">······</div>
+  </div>
+  <a class="btn primary" id="open" href="#">OPEN IN RIDE COMPANION</a>
+  <a class="btn secondary" href="https://github.com/sukritin/RideCompanion/releases/latest/download/RideCompanion.apk">DOWNLOAD THE APP (ANDROID)</a>
+  <p id="hint">No app yet? Download it, open it once to set your name, then tap this link again, or type the code under Home &gt; GROUP.</p>
+  <p id="bad" class="hidden">This link has no group code. Ask your lead to share it again.</p>
+</main>
+<script>
+  // ?c=NH48KX. Codes use letters and digits without look-alikes (no 0, O, 1, I, L).
+  var raw = new URLSearchParams(location.search).get('c') || '';
+  var code = raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  var valid = /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(code);
+  var open = document.getElementById('open');
+  if (!valid) {
+    document.getElementById('have').classList.add('hidden');
+    open.classList.add('hidden');
+    document.getElementById('bad').classList.remove('hidden');
+  } else {
+    document.getElementById('code').textContent = code;
+    var back = location.href.split('#')[0] + '#noapp';
+    var intent = 'intent://join/' + code + '#Intent;scheme=ridecompanion;package=app.ridecompanion;' +
+                 'S.browser_fallback_url=' + encodeURIComponent(back) + ';end';
+    var isAndroid = /Android/i.test(navigator.userAgent);
+    open.href = isAndroid ? intent : 'ridecompanion://join/' + code;
+    // Straight into the app when it's installed; otherwise Android brings the rider back here (#noapp).
+    if (isAndroid && location.hash !== '#noapp') location.href = intent;
+  }
+</script>
+</body>
+</html>

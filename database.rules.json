@@ -1,0 +1,34 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "groups": {
+      "$code": {
+        ".read": "auth != null && data.child('members/' + auth.uid).exists()",
+        ".write": "auth != null && ((!data.exists() && newData.child('meta/lead').val() === auth.uid && newData.child('members/' + auth.uid).exists()) || (!newData.exists() && data.child('meta/lead').val() === auth.uid))",
+        "meta": {
+          ".read": "auth != null",
+          ".validate": "newData.hasChildren(['lead', 'createdAt', 'expiresAt']) && newData.child('expiresAt').isNumber() && newData.child('expiresAt').val() <= now + 90000000"
+        },
+        "members": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('groups/' + $code + '/meta/expiresAt').val() > now",
+            ".validate": "newData.hasChildren(['name', 'joinedAt']) && newData.child('name').isString() && newData.child('name').val().length <= 40 && (!newData.child('phone').exists() || (newData.child('phone').isString() && newData.child('phone').val().length <= 20))"
+          }
+        },
+        "loc": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && (!newData.exists() || root.child('groups/' + $code + '/members/' + auth.uid).exists())",
+            ".validate": "newData.hasChildren(['lat', 'lng', 'speed', 'time']) && newData.child('lat').isNumber() && newData.child('lng').isNumber()"
+          }
+        },
+        "events": {
+          "$event": {
+            ".write": "auth != null && root.child('groups/' + $code + '/members/' + auth.uid).exists() && ((!data.exists() && newData.child('from').val() === auth.uid) || (!newData.exists() && data.child('from').val() === auth.uid))",
+            ".validate": "newData.hasChildren(['type', 'from', 'lat', 'lng', 'time']) && (newData.child('type').val() === 'sos' || newData.child('type').val() === 'regroup')"
+          }
+        }
+      }
+    }
+  }
+}
