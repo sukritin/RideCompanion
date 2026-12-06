@@ -4,22 +4,16 @@
     <string name="channel_ride">Ride panel</string>
     <string name="ride_running">Ride panel is on</string>
 
-    <string name="setup_title">Set up Ride Companion</string>
-    <string name="setup_grant_overlay">Allow the panel over Google Maps</string>
-    <string name="setup_grant_notifications">Allow music control (notification access)</string>
-    <string name="setup_grant_phone">Allow calls, contacts and location</string>
-    <string name="setup_home">Home address</string>
-    <string name="setup_office">Office address</string>
-    <string name="setup_favourites">Favourites, one per line: Name, number (up to 3)</string>
-    <string name="setup_safety">Safety lock while moving</string>
+    <string name="setup_grant_overlay">The ride panel slides out over Google Maps.</string>
+    <string name="setup_grant_notifications">Reads the track playing and the next turn.</string>
+    <string name="setup_grant_phone">Calls your crew; speed and helmet status.</string>
+    <string name="remove_favourite">Remove favourite</string>
+    <string name="no_contacts_app">No contacts app found</string>
     <string name="safety_off">Off</string>
     <string name="safety_gentle">Gentle</string>
     <string name="safety_strict">Strict</string>
-    <string name="setup_hint">To come back to this screen later, hold the speed readout on the panel.</string>
-    <string name="setup_start">Start riding</string>
 
     <string name="no_value">–</string>
-    <string name="kmh">km/h</string>
     <string name="headset_on">Cardo</string>
     <string name="headset_off">No headset</string>
     <string name="where_to">Where to?</string>
@@ -30,15 +24,14 @@
     <string name="pause">Pause</string>
     <string name="next_track">Next track</string>
     <string name="previous_track">Previous track</string>
-    <string name="call_a_favourite">Call a favourite</string>
-    <string name="hold_to_call">Hold to call %1$s</string>
+    <string name="call_a_favourite">CREW · HOLD TO CALL</string>
+    <string name="hold_to_call">HOLD TO CALL %1$s</string>
     <string name="open_music">Open music</string>
     <string name="open_panel">Open ride panel</string>
     <string name="music_source">Music source</string>
 
     <string name="close">Close</string>
     <string name="back">Back</string>
-    <string name="saved_and_recent">Saved and recent</string>
     <string name="no_places">Add Home and Office in setup, or search above.</string>
     <string name="saved_place">Saved place</string>
     <string name="recent_place">Recent</string>
@@ -47,16 +40,93 @@
     <string name="search_confirm">Moving. Continue? Tap again</string>
     <string name="search_blocked">Stop to type, or use the mic</string>
     <string name="search_in_maps">Search in Google Maps</string>
-    <string name="ready_to_ride">Ready to ride</string>
     <string name="two_wheeler_route">Two-wheeler route in Google Maps</string>
-    <string name="avoid_tolls">Avoid tolls</string>
-    <string name="avoid_highways">Avoid highways</string>
-    <string name="start_in_maps">Start in Google Maps</string>
 
-    <string name="incoming_call">Incoming call</string>
     <string name="on_call">On call</string>
-    <string name="answer">Answer</string>
-    <string name="decline">Decline</string>
-    <string name="end_call">End call</string>
     <string name="call_failed">Call failed</string>
+
+    <!-- Home (design A, Ignition). Voice: one rider to another. -->
+    <string name="brand_wordmark">RIDE COMPANION</string>
+    <string name="garage">Garage</string>
+    <string name="kit_up">Kit up.</string>
+    <string name="on_the_road">On the road.</string>
+    <string name="all_green">All green. Let\'s ride.</string>
+    <string name="finish_garage">A few permissions left: tap the gear.</string>
+    <string name="helmet_quiet">Helmet\'s not talking yet.</string>
+    <string name="gps_off">GPS is off. Maps needs it.</string>
+    <string name="battery_low">Phone is low: plug it into the bike.</string>
+    <string name="in_the_saddle">%1$s in the saddle</string>
+    <string name="just_started">Just set off</string>
+    <string name="label_helmet">HELMET</string>
+    <string name="label_gps">GPS</string>
+    <string name="label_phone">PHONE</string>
+    <string name="label_music">MUSIC</string>
+    <string name="label_next">NEXT</string>
+    <string name="label_left">LEFT</string>
+    <string name="not_connected">Not connected</string>
+    <string name="gps_on">On</string>
+    <string name="gps_off_short">Off</string>
+    <string name="any_player">Any player</string>
+    <string name="charging_suffix">%1$s · charging</string>
+    <string name="free_ride">Free ride, no route</string>
+    <string name="no_destination">No destination set</string>
+    <string name="ride">RIDE</string>
+    <string name="tap_to_start">tap to start</string>
+    <string name="map">MAP</string>
+    <string name="back_to_the_map">back to the map</string>
+    <string name="ride_straight_to">OR RIDE STRAIGHT TO</string>
+    <string name="change_route">CHANGE ROUTE</string>
+    <string name="board_home">HOME</string>
+    <string name="board_office">OFFICE</string>
+    <string name="last_ride">Last ride</string>
+    <string name="board_search">SEARCH</string>
+    <string name="end_ride_caps">END RIDE</string>
+    <string name="open_garage">Open the Garage</string>
+    <string name="start_ride_desc">Start riding</string>
+    <string name="back_to_map_desc">Back to the map</string>
+
+    <!-- Panel (brand) -->
+    <string name="kmh_caps">KM/H</string>
+    <string name="playing_from">PLAYING FROM</string>
+    <string name="in_the_helmet">IN THE HELMET</string>
+    <string name="where_to_caps">WHERE TO?</string>
+    <string name="ready_to_ride_caps">READY TO RIDE</string>
+    <string name="incoming_call_caps">INCOMING CALL</string>
+    <string name="on_call_caps">ON CALL</string>
+    <string name="ride_there">RIDE THERE</string>
+    <string name="answer_caps">ANSWER</string>
+    <string name="decline_caps">DECLINE</string>
+    <string name="end_call_caps">END CALL</string>
+    <string name="now_in_helmet">NOW IN THE HELMET</string>
+    <string name="ringing_in_helmet">Ringing in the helmet</string>
+    <string name="on_call_in_helmet">On call · in the helmet</string>
+    <string name="ringing_on_phone">Ringing on the phone</string>
+
+    <!-- Garage -->
+    <string name="tab_places">PLACES</string>
+    <string name="tab_crew">CREW</string>
+    <string name="tab_safety">SAFETY</string>
+    <string name="tab_access">ACCESS</string>
+    <string name="tab_places_title">Places</string>
+    <string name="tab_crew_title">Crew</string>
+    <string name="tab_safety_title">Safety lock</string>
+    <string name="tab_access_title">Access</string>
+    <string name="places_sub">One tap from the home screen rides you straight there.</string>
+    <string name="crew_sub">Hold one on the panel to call. Up to three, picked from your contacts.</string>
+    <string name="safety_sub">What happens when you type while the bike is moving.</string>
+    <string name="access_sub">What Ride Companion needs from the phone. Tap one to allow it.</string>
+    <string name="place_home_caps">HOME</string>
+    <string name="place_office_caps">OFFICE</string>
+    <string name="add_home_address">Add your home address</string>
+    <string name="add_office_address">Add your office address</string>
+    <string name="recents_on_their_own">Recent rides show up on their own.</string>
+    <string name="safety_off_desc">Nothing is ever held back.</string>
+    <string name="safety_gentle_desc">Never blocks. Asks once before typing at speed.</string>
+    <string name="safety_strict_desc">No typing while moving. Voice still works.</string>
+    <string name="access_overlay">Panel over Maps</string>
+    <string name="access_music">Music and navigation</string>
+    <string name="access_phone">Calls, contacts, location</string>
+    <string name="access_on">ON</string>
+    <string name="access_allow">ALLOW</string>
+    <string name="add_to_crew">Add a rider</string>
 </resources>

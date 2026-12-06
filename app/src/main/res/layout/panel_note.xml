@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Track-change note: grows out of the handle for a moment, then shrinks back. Tap it for the Music screen. -->
+<!-- Track change: grows out of the handle for a moment. Tap it for the Music panel. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="wrap_content"
     android:layout_height="72dp"
@@ -8,17 +8,17 @@
     android:focusable="true"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingStart="12dp"
-    android:paddingEnd="20dp">
+    android:paddingStart="14dp"
+    android:paddingEnd="22dp">
 
     <ImageView
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:background="@drawable/bg_art"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="@drawable/bg_signal_circle"
         android:importantForAccessibility="no"
         android:padding="11dp"
         android:src="@drawable/ic_music_note"
-        android:tint="@color/on_primary_container" />
+        android:tint="@color/on_signal" />
 
     <LinearLayout
         android:layout_width="wrap_content"
@@ -27,25 +27,33 @@
         android:orientation="vertical">
 
         <TextView
+            style="@style/Ride.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/now_in_helmet"
+            android:textColor="@color/signal"
+            android:textSize="12sp" />
+
+        <TextView
             android:id="@+id/noteTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:ellipsize="end"
+            android:fontFamily="@font/barlow_bold"
             android:maxWidth="260dp"
             android:maxLines="1"
-            android:textColor="@color/on_surface"
-            android:textSize="17sp"
-            android:textStyle="bold" />
+            android:textColor="@color/ink"
+            android:textSize="17sp" />
 
         <TextView
             android:id="@+id/noteSubtitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:ellipsize="end"
-            android:fontFamily="sans-serif-medium"
+            android:fontFamily="@font/barlow_medium"
             android:maxWidth="260dp"
             android:maxLines="1"
-            android:textColor="@color/on_surface_variant"
+            android:textColor="@color/ink_muted"
             android:textSize="13sp" />
     </LinearLayout>
 </LinearLayout>

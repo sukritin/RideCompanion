@@ -1,104 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ready to ride (design M-Route): confirm the place, pick options, hand off to Google Maps. -->
+<!-- Ready to ride (take A): the destination card, then RIDE THERE. Route options come from Google Maps. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface"
+    android:background="@color/asphalt"
     android:orientation="vertical"
-    android:paddingStart="12dp"
+    android:paddingStart="16dp"
     android:paddingTop="10dp"
-    android:paddingEnd="6dp"
-    android:paddingBottom="10dp">
+    android:paddingEnd="16dp"
+    android:paddingBottom="14dp">
+
+    <include
+        android:id="@+id/header"
+        layout="@layout/module_header" />
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="@dimen/target_min"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-
-        <ImageButton
-            android:id="@+id/backButton"
-            android:layout_width="@dimen/target_min"
-            android:layout_height="match_parent"
-            android:background="@drawable/bg_circle_ripple"
-            android:contentDescription="@string/back"
-            android:src="@drawable/ic_back"
-            android:tint="@color/on_surface" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:text="@string/ready_to_ride"
-            android:textColor="@color/on_surface"
-            android:textSize="24sp"
-            android:textStyle="bold" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="88dp"
-        android:layout_marginTop="@dimen/gap"
-        android:background="@drawable/bg_card"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_tank_card"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="20dp"
-        android:paddingEnd="20dp">
+        android:padding="16dp">
 
         <ImageView
-            android:layout_width="52dp"
-            android:layout_height="52dp"
-            android:background="@drawable/bg_icon_primary"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_sign_icon"
             android:importantForAccessibility="no"
-            android:padding="12dp"
-            android:src="@drawable/ic_place"
-            android:tint="@color/on_primary_container" />
+            android:padding="11dp"
+            android:src="@drawable/ic_arrow_up"
+            android:tint="@android:color/white" />
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
+            android:layout_marginStart="14dp"
             android:layout_weight="1"
             android:orientation="vertical">
 
             <TextView
                 android:id="@+id/destinationName"
+                style="@style/Ride.Glance"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
-                android:maxLines="1"
-                android:textColor="@color/on_surface"
-                android:textSize="28sp"
-                android:textStyle="bold" />
+                android:maxLines="2"
+                android:textSize="34sp" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:fontFamily="sans-serif-medium"
-                android:maxLines="1"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/barlow_medium"
                 android:text="@string/two_wheeler_route"
-                android:textColor="@color/on_surface_variant"
-                android:textSize="14sp" />
+                android:textColor="@color/ink_muted"
+                android:textSize="13sp" />
         </LinearLayout>
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/target_min"
-        android:layout_marginTop="@dimen/gap"
-        android:orientation="horizontal">
-
-        <TextView
-            android:id="@+id/avoidTolls"
-            style="@style/Ride.Toggle"
-            android:text="@string/avoid_tolls" />
-
-        <TextView
-            android:id="@+id/avoidHighways"
-            style="@style/Ride.Toggle"
-            android:layout_marginStart="@dimen/gap"
-            android:text="@string/avoid_highways" />
     </LinearLayout>
 
     <Space
@@ -109,28 +67,28 @@
     <LinearLayout
         android:id="@+id/startButton"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/target_big"
-        android:layout_marginTop="@dimen/gap"
-        android:background="@drawable/bg_primary"
+        android:layout_height="74dp"
+        android:background="@drawable/bg_signal_pill"
         android:clickable="true"
         android:focusable="true"
         android:gravity="center"
         android:orientation="horizontal">
 
         <ImageView
-            android:layout_width="32dp"
-            android:layout_height="32dp"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
             android:importantForAccessibility="no"
             android:src="@drawable/ic_navigation"
-            android:tint="@color/on_primary" />
+            android:tint="@color/on_signal" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="14dp"
-            android:text="@string/start_in_maps"
-            android:textColor="@color/on_primary"
-            android:textSize="24sp"
-            android:textStyle="bold" />
+            android:layout_marginStart="12dp"
+            android:fontFamily="@font/barlow_condensed_extrabold"
+            android:letterSpacing="0.06"
+            android:text="@string/ride_there"
+            android:textColor="@color/on_signal"
+            android:textSize="30sp" />
     </LinearLayout>
 </LinearLayout>

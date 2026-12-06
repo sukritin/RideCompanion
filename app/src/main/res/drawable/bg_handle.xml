@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Edge tab: flush with the left edge, rounded on the map side, green outline so it reads on light and dark maps. -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="@color/surface" />
-    <corners android:topRightRadius="16dp" android:bottomRightRadius="16dp" />
-    <stroke android:width="2dp" android:color="@color/primary" />
-</shape>
+<!-- Edge tab: asphalt with a signal-green edge on the map side only (the left edge is the screen edge). -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:left="-3dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/asphalt" />
+            <stroke android:width="2dp" android:color="@color/signal" />
+            <corners android:topRightRadius="16dp" android:bottomRightRadius="16dp" />
+        </shape>
+    </item>
+</layer-list>

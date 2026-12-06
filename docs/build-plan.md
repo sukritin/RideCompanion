@@ -25,7 +25,7 @@ A phone on the handlebar is a bad dashboard: vibration, heat, rain, small target
 flowchart TD
     IN["Inputs: touch, swipes, long press, voice"] --> UI
     subgraph APP["app/"]
-        UI["LauncherActivity · RideService · OverlayPanel"]
+        UI["MainActivity · RideService · OverlayPanel"]
     end
     UI -- RideAction --> CORE
     subgraph CORE_M["core/  (plain Kotlin, device-independent)"]
@@ -48,7 +48,7 @@ A dedicated device later gets its own adapters module; `core` stays unchanged.
 
 ```mermaid
 flowchart TD
-    P1["Phase 1 · Maps, music, calls<br/>debloat, launcher, overlay panel, Google Maps intent,<br/>media control, call screen, Where to"] --> G1{{"30-min ride, no lag,<br/>phone < 45 °C"}}
+    P1["Phase 1 · Maps, music, calls<br/>debloat, ride app, overlay panel, Google Maps intent,<br/>media control, call screen, Where to"] --> G1{{"30-min ride, no lag,<br/>phone < 45 °C"}}
     G1 --> P2["Phase 2 · Ride controls<br/>device-owner kiosk, Cardo status, safety levels,<br/>auto start on bike power"] --> G2{{"Glove + noon<br/>sunlight tests pass"}}
     G2 --> P3["Phase 3 · Voice and alerts<br/>own voice commands, spoken alerts via Cardo,<br/>glove-touch tuning"] --> G3{{"Full ride with no<br/>missed glove taps"}}
     G3 --> P4["Phase 4 · Group riding<br/>rider locations, Riders card, regroup map,<br/>stop and fall-behind alerts"] --> G4{{"2 riders 5 km apart,<br/>alerts arrive"}}

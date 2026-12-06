@@ -1,0 +1,650 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Garage (design "Settings"): a rail of sections on the left, the chosen one in a card on the right. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/asphalt"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:paddingStart="24dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="16dp">
+
+        <LinearLayout
+            android:layout_width="220dp"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginStart="-10dp"
+                android:layout_marginBottom="6dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageButton
+                    android:id="@+id/back"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_oval_ripple"
+                    android:contentDescription="@string/back"
+                    android:src="@drawable/ic_arrow_back"
+                    android:tint="@color/ink" />
+
+                <TextView
+                    style="@style/Ride.Glance"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:text="@string/garage"
+                    android:textSize="34sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tabPlaces"
+                style="@style/Ride.GarageTab"
+                android:drawableStart="@drawable/ic_place"
+                android:text="@string/tab_places" />
+
+            <TextView
+                android:id="@+id/tabCrew"
+                style="@style/Ride.GarageTab"
+                android:drawableStart="@drawable/ic_people"
+                android:text="@string/tab_crew" />
+
+            <TextView
+                android:id="@+id/tabSafety"
+                style="@style/Ride.GarageTab"
+                android:drawableStart="@drawable/ic_shield"
+                android:text="@string/tab_safety" />
+
+            <TextView
+                android:id="@+id/tabAccess"
+                style="@style/Ride.GarageTab"
+                android:drawableStart="@drawable/ic_key"
+                android:text="@string/tab_access" />
+
+        </LinearLayout>
+
+        <ScrollView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="24dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_garage_card"
+            android:fillViewport="true"
+            android:paddingStart="22dp"
+            android:paddingTop="20dp"
+            android:paddingEnd="22dp"
+            android:paddingBottom="20dp"
+            android:scrollbars="none">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:id="@+id/placesSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="visible">
+
+                <TextView
+                    style="@style/Ride.Glance"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tab_places_title"
+                    android:textSize="28sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="14dp"
+                    android:fontFamily="@font/barlow_medium"
+                    android:text="@string/places_sub"
+                    android:textColor="@color/ink_muted"
+                    android:textSize="14sp" />
+
+                <LinearLayout
+                    android:id="@+id/homeBoard"
+                    android:layout_width="match_parent"
+                    android:layout_height="76dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_sign_board"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="18dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/barlow_condensed_bold"
+                            android:includeFontPadding="false"
+                            android:letterSpacing="0.04"
+                            android:text="@string/place_home_caps"
+                            android:textColor="@android:color/white"
+                            android:textSize="28sp" />
+
+                        <EditText
+                            android:id="@+id/homeInput"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@null"
+                            android:fontFamily="@font/barlow_medium"
+                            android:hint="@string/add_home_address"
+                            android:imeOptions="actionDone|flagNoExtractUi"
+                            android:importantForAutofill="no"
+                            android:inputType="textPostalAddress"
+                            android:maxLines="1"
+                            android:padding="0dp"
+                            android:textColor="@android:color/white"
+                            android:textColorHint="#B3FFFFFF"
+                            android:textSize="15sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginStart="12dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_edit"
+                        android:tint="@android:color/white" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/officeBoard"
+                    android:layout_width="match_parent"
+                    android:layout_height="76dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_sign_board"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="18dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/barlow_condensed_bold"
+                            android:includeFontPadding="false"
+                            android:letterSpacing="0.04"
+                            android:text="@string/place_office_caps"
+                            android:textColor="@android:color/white"
+                            android:textSize="28sp" />
+
+                        <EditText
+                            android:id="@+id/officeInput"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@null"
+                            android:fontFamily="@font/barlow_medium"
+                            android:hint="@string/add_office_address"
+                            android:imeOptions="actionDone|flagNoExtractUi"
+                            android:importantForAutofill="no"
+                            android:inputType="textPostalAddress"
+                            android:maxLines="1"
+                            android:padding="0dp"
+                            android:textColor="@android:color/white"
+                            android:textColorHint="#B3FFFFFF"
+                            android:textSize="15sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginStart="12dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_edit"
+                        android:tint="@android:color/white" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/barlow_medium"
+                    android:text="@string/recents_on_their_own"
+                    android:textColor="@color/ink_muted"
+                    android:textSize="13sp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/crewSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/Ride.Glance"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tab_crew_title"
+                    android:textSize="28sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="14dp"
+                    android:fontFamily="@font/barlow_medium"
+                    android:text="@string/crew_sub"
+                    android:textColor="@color/ink_muted"
+                    android:textSize="14sp" />
+
+                <include android:id="@+id/favSlot1" layout="@layout/item_favourite_slot" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:background="@drawable/lane_dash" />
+
+                <include android:id="@+id/favSlot2" layout="@layout/item_favourite_slot" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:background="@drawable/lane_dash" />
+
+                <include android:id="@+id/favSlot3" layout="@layout/item_favourite_slot" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/safetySection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/Ride.Glance"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tab_safety_title"
+                    android:textSize="28sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="14dp"
+                    android:fontFamily="@font/barlow_medium"
+                    android:text="@string/safety_sub"
+                    android:textColor="@color/ink_muted"
+                    android:textSize="14sp" />
+
+                <LinearLayout
+                    android:id="@+id/safetyOff"
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/bg_source_chip"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:duplicateParentState="true"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:duplicateParentState="true"
+                            android:fontFamily="@font/barlow_condensed_bold"
+                            android:letterSpacing="0.04"
+                            android:text="@string/safety_off"
+                            android:textAllCaps="true"
+                            android:textColor="@color/source_text"
+                            android:textSize="20sp" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/barlow_medium"
+                            android:text="@string/safety_off_desc"
+                            android:textColor="@color/ink_muted"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:id="@+id/safetyOffTick"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_check"
+                        android:tint="@color/signal"
+                        android:visibility="invisible" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/safetyGentle"
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/bg_source_chip"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:duplicateParentState="true"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:duplicateParentState="true"
+                            android:fontFamily="@font/barlow_condensed_bold"
+                            android:letterSpacing="0.04"
+                            android:text="@string/safety_gentle"
+                            android:textAllCaps="true"
+                            android:textColor="@color/source_text"
+                            android:textSize="20sp" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/barlow_medium"
+                            android:text="@string/safety_gentle_desc"
+                            android:textColor="@color/ink_muted"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:id="@+id/safetyGentleTick"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_check"
+                        android:tint="@color/signal"
+                        android:visibility="invisible" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/safetyStrict"
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/bg_source_chip"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:duplicateParentState="true"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:duplicateParentState="true"
+                            android:fontFamily="@font/barlow_condensed_bold"
+                            android:letterSpacing="0.04"
+                            android:text="@string/safety_strict"
+                            android:textAllCaps="true"
+                            android:textColor="@color/source_text"
+                            android:textSize="20sp" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/barlow_medium"
+                            android:text="@string/safety_strict_desc"
+                            android:textColor="@color/ink_muted"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:id="@+id/safetyStrictTick"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_check"
+                        android:tint="@color/signal"
+                        android:visibility="invisible" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/accessSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/Ride.Glance"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tab_access_title"
+                    android:textSize="28sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="14dp"
+                    android:fontFamily="@font/barlow_medium"
+                    android:text="@string/access_sub"
+                    android:textColor="@color/ink_muted"
+                    android:textSize="14sp" />
+
+                <LinearLayout
+                    android:id="@+id/grantOverlay"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_row"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:minHeight="64dp"
+                    android:orientation="horizontal"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/barlow_condensed_bold"
+                            android:letterSpacing="0.04"
+                            android:text="@string/access_overlay"
+                            android:textAllCaps="true"
+                            android:textColor="@color/ink"
+                            android:textSize="20sp" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/barlow_medium"
+                            android:text="@string/setup_grant_overlay"
+                            android:textColor="@color/ink_muted"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/grantOverlayState"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="12dp"
+                        android:drawablePadding="6dp"
+                        android:fontFamily="@font/barlow_condensed_bold"
+                        android:gravity="center"
+                        android:letterSpacing="0.06"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp"
+                        android:textSize="17sp" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:background="@drawable/lane_dash" />
+
+                <LinearLayout
+                    android:id="@+id/grantNotifications"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_row"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:minHeight="64dp"
+                    android:orientation="horizontal"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/barlow_condensed_bold"
+                            android:letterSpacing="0.04"
+                            android:text="@string/access_music"
+                            android:textAllCaps="true"
+                            android:textColor="@color/ink"
+                            android:textSize="20sp" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/barlow_medium"
+                            android:text="@string/setup_grant_notifications"
+                            android:textColor="@color/ink_muted"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/grantNotificationsState"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="12dp"
+                        android:drawablePadding="6dp"
+                        android:fontFamily="@font/barlow_condensed_bold"
+                        android:gravity="center"
+                        android:letterSpacing="0.06"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp"
+                        android:textSize="17sp" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:background="@drawable/lane_dash" />
+
+                <LinearLayout
+                    android:id="@+id/grantPhone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_row"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:minHeight="64dp"
+                    android:orientation="horizontal"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/barlow_condensed_bold"
+                            android:letterSpacing="0.04"
+                            android:text="@string/access_phone"
+                            android:textAllCaps="true"
+                            android:textColor="@color/ink"
+                            android:textSize="20sp" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/barlow_medium"
+                            android:text="@string/setup_grant_phone"
+                            android:textColor="@color/ink_muted"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/grantPhoneState"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="12dp"
+                        android:drawablePadding="6dp"
+                        android:fontFamily="@font/barlow_condensed_bold"
+                        android:gravity="center"
+                        android:letterSpacing="0.06"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp"
+                        android:textSize="17sp" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+            </FrameLayout>
+        </ScrollView>
+    </LinearLayout>
+</FrameLayout>

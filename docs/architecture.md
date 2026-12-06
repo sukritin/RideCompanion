@@ -4,7 +4,7 @@
 Inputs (touch, gestures, voice)
         │
         ▼
-app/                 LauncherActivity · RideService · OverlayPanel (UI)
+app/                 MainActivity · RideService · OverlayPanel (UI)
         │  RideAction
         ▼
 core/                RideController · GestureMap · SafetyPolicy      ← plain Kotlin, device-independent

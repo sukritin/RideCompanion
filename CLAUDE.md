@@ -2,16 +2,18 @@
 
 **Start here:** `docs/build-plan.md` (problem, decisions, architecture, roadmap, gestures, later phases) and `docs/design/` (screen images + HTML specs). `docs/phase-1.md` is the current scope.
 
-Android launcher that turns a spare phone into a motorcycle dashboard. Owner rides in India with a Cardo intercom.
+Android app that turns a spare phone into a motorcycle dashboard. Owner rides in India with a Cardo intercom.
 
 ## Product decisions (already settled)
 
 - **Google Maps only, strictly.** Never draw our own map or route. Start navigation with the `google.navigation:` intent, `mode=l` (two-wheeler). Route, ETA and traffic come from Google Maps itself.
 - **Touch-first, built for gloves.** No physical handlebar buttons are planned. Targets ≥ 56 dp, main actions 72–96 dp, actions fire on release.
 - **Controls on the LEFT.** The right hand is on the throttle; the left hand is free. Design "C1" screens, now **map first**: Google Maps fills the screen, Ride Companion waits as a slim handle on the left edge and its panel slides out over the map only when used (auto-hides; calls open it by themselves). Decided 6 Dec 2026 after the first phone run: a docked panel left the map too small. Split-screen was tested and works, but only at 50/50 on this phone.
-- **Material 3 look**, dark tonal theme from one green seed (`#8DD88C` primary). Modular cards: Status, Where to, Media, Favourites.
+- **Brand: "instrument cluster meets the open road"** (`docs/design/brand.md`): Barlow / Barlow Condensed, round ignition button, highway-sign boards, lane dashes, rider-to-rider voice. Built on Material 3 structure with the green seed (`#8DD88C`). The panel over Maps uses the brand too (decided 6 Dec 2026, "panel" page of the design canvas): Where to is a search bar plus one list of places, Ready to ride is just the destination and RIDE THERE (avoid tolls / highways are left to Google Maps' own route options), the call screen puts the caller in a gauge ring with DECLINE kept apart below ANSWER.
 - **Safety lock is lenient.** Levels Off / Gentle (default) / Strict. Gentle never blocks; it asks "Continue?" once when typing at speed.
 - **Lean.** One foreground service, no polling, plain Views for the overlay, minimal libraries; the phone is low-RAM and Google Maps needs the memory.
+
+- **Not the home screen.** Ride Companion is a normal app the rider opens; the phone keeps its own launcher (decided 6 Dec 2026). A ride lasts from Start riding to End ride and survives restarts. A locked-down kiosk stays a Phase 2 option.
 
 ## Phases
 
@@ -25,7 +27,7 @@ Android launcher that turns a spare phone into a motorcycle dashboard. Owner rid
 
 - `core/` plain Kotlin, no Android imports. Actions, `GestureMap`, `SafetyPolicy`, adapter interfaces, `RideController`. Unit tests here.
 - `adapters-android/` implementations: `GoogleMapsNavigation`, `MediaSessionControl` (+ `RideNotificationListener`), `TelecomCallControl`, `TtsSpeaker`.
-- `app/` `LauncherActivity` (home screen + setup), `RideService` (foreground), `OverlayPanel` (left panel screens: riding, music, where to, ready to ride, call), `PanelRoot` (swipes, short-press filter, taps on the map side), `RideStatus`, `RideSettings`.
+- `app/` `MainActivity` (home, design A "Ignition": readiness, RIDE/MAP, sign boards, End ride), `GarageActivity` (rail of Places / Crew / Safety / Access: places as sign boards, favourites from contacts, safety lock, permissions), `RideScreens` (hides the panel while any Ride Companion screen is visible), `Readiness`, `IgnitionButton`, `BootReceiver` (resumes a ride after a restart), `RideService` (foreground), `OverlayPanel` (left panel screens: riding, music, where to, ready to ride, call), `PanelRoot` (swipes, short-press filter, taps on the map side), `RideStatus`, `RideSettings`.
 
 New devices get a new adapters module; keep `core` device-independent.
 

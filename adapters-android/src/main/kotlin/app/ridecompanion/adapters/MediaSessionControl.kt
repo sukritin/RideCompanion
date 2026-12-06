@@ -83,7 +83,9 @@ class MediaSessionControl(
     private fun activeSessions(): List<MediaController> =
         try { sessions.getActiveSessions(listener) } catch (e: SecurityException) { emptyList() }
 
-    private fun pickController(list: List<MediaController>) {
+    private fun pickController(sessions: List<MediaController>) {
+        // The phone's own call service keeps a media session too; it is not a music player.
+        val list = sessions.filter { it.packageName !in NOT_PLAYERS }
         all = list
         val current = list.firstOrNull { it.sessionToken == controller?.sessionToken }
         // Stay with the current player unless it is silent and another one is playing.
@@ -211,6 +213,7 @@ class MediaSessionControl(
 
     private companion object {
         const val MAX_SOURCES = 3
+        val NOT_PLAYERS = setOf("com.android.server.telecom", "android", "com.android.systemui")
         const val LAST_PLAYER = "last_player"
         const val START_TIMEOUT_MS = 2500L
         const val FOLLOW_UP_MS = 1500L

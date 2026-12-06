@@ -6,6 +6,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Speed readout. Android 12+ only shows the location prompt when coarse is requested with fine. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
@@ -17,21 +18,32 @@
         android:supportsRtl="true"
         android:allowBackup="false">
 
-        <!-- The home screen. Landscape only, one instance. -->
+        <!-- Opened from the app icon. The phone keeps its own home screen. Landscape only, one instance. -->
         <activity
-            android:name=".LauncherActivity"
+            android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTask"
-            android:screenOrientation="sensorLandscape"
-            android:stateNotNeeded="true"
-            android:excludeFromRecents="true">
+            android:screenOrientation="sensorLandscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.HOME" />
-                <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Garage: permissions, places, favourites, safety. -->
+        <activity
+            android:name=".GarageActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape" />
+
+        <!-- Resumes a ride after the phone restarts mid-ride. -->
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
 
         <!-- Keeps the left panel alive over Google Maps for the whole ride. -->
         <service

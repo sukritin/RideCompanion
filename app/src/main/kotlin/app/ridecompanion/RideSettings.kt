@@ -19,6 +19,19 @@ class RideSettings(context: Context) {
         get() = prefs.getBoolean("setup_done", false) || home.isNotEmpty() || favourites.isNotEmpty()
         set(value) = prefs.edit().putBoolean("setup_done", value).apply()
 
+    /**
+     * True from "Start riding" until End ride (or holding the speed readout). While true, a phone restart
+     * brings the ride back by itself ([BootReceiver]).
+     */
+    var rideActive: Boolean
+        get() = prefs.getBoolean("ride_active", false)
+        set(value) = prefs.edit().putBoolean("ride_active", value).apply()
+
+    /** When the current ride started (ms since epoch), 0 when no ride. Survives restarts like [rideActive]. */
+    var rideStartedAt: Long
+        get() = prefs.getLong("ride_started_at", 0L)
+        set(value) = prefs.edit().putLong("ride_started_at", value).apply()
+
     var home: String
         get() = prefs.getString("home", "").orEmpty()
         set(value) = prefs.edit().putString("home", value.trim()).apply()
@@ -31,15 +44,6 @@ class RideSettings(context: Context) {
         get() = runCatching { SafetyLevel.valueOf(prefs.getString("safety", null).orEmpty()) }
             .getOrDefault(SafetyLevel.GENTLE)
         set(value) = prefs.edit().putString("safety", value.name).apply()
-
-    /** Route options, remembered from the last ride. */
-    var avoidTolls: Boolean
-        get() = prefs.getBoolean("avoid_tolls", false)
-        set(value) = prefs.edit().putBoolean("avoid_tolls", value).apply()
-
-    var avoidHighways: Boolean
-        get() = prefs.getBoolean("avoid_highways", false)
-        set(value) = prefs.edit().putBoolean("avoid_highways", value).apply()
 
     /** Up to three favourites, stored as "name|number" lines. */
     var favourites: List<Favourite>

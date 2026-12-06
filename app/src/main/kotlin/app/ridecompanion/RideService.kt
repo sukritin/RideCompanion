@@ -73,7 +73,7 @@ class RideService : Service() {
         status = RideStatus(this)
         val controller = RideController(navigation, media, calls, speaker)
 
-        panel = OverlayPanel(this, controller, settings, ::openSetup)
+        panel = OverlayPanel(this, controller, settings, ::endRide)
         showPanelIfLandscape(resources.configuration)
 
         media.nowPlaying.onEach(panel::renderNowPlaying).launchIn(scope)
@@ -89,9 +89,14 @@ class RideService : Service() {
         status.state.onEach(panel::renderStatus).launchIn(scope)
     }
 
-    /** Runs every time the launcher starts the ride, so pick up setup changes and newly granted access. */
+    /** Runs every time the ride is started, so pick up setup changes and newly granted access. */
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (!::panel.isInitialized) return START_NOT_STICKY
+        // Ride Companion's own screen is open: the handle would sit on top of it, so step aside meanwhile.
+        when (intent?.action) {
+            ACTION_HIDE_PANEL -> { panel.hide(); return START_STICKY }
+            ACTION_SHOW_PANEL -> { showPanelIfLandscape(resources.configuration); return START_STICKY }
+        }
         panel.refreshSettings()
         media.start()
         calls.start()
@@ -123,13 +128,10 @@ class RideService : Service() {
         super.onDestroy()
     }
 
-    /** The panel would cover the left of the setup screen, so the ride stops until "Start riding" is pressed again. */
-    private fun openSetup() {
-        startActivity(
-            Intent(this, LauncherActivity::class.java)
-                .putExtra(LauncherActivity.EXTRA_SETUP, true)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-        )
+    /** Hold the speed readout: the ride ends; Ride Companion's screen shows Start riding again. */
+    private fun endRide() {
+        RideSettings(this).apply { rideActive = false; rideStartedAt = 0L }
+        startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         stopSelf()
     }
 
@@ -151,6 +153,9 @@ class RideService : Service() {
     }
 
     companion object {
+        const val ACTION_HIDE_PANEL = "app.ridecompanion.HIDE_PANEL"
+        const val ACTION_SHOW_PANEL = "app.ridecompanion.SHOW_PANEL"
+
         private const val CHANNEL = "ride"
         private const val NOTIFICATION_ID = 1
         private const val CALL_SCREEN_MS = 1200L

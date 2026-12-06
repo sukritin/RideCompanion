@@ -1,37 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Favourite chip (design MContacts): initial in a circle, then the name. Hold to call. -->
+<!-- Crew chip: initial in a signal ring, then the name. Hold to call. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="0dp"
     android:layout_height="match_parent"
     android:layout_weight="1"
-    android:background="@drawable/bg_fav"
+    android:background="@drawable/bg_search_bar"
     android:clickable="true"
     android:focusable="true"
     android:gravity="center_vertical"
     android:minHeight="@dimen/target_min"
     android:orientation="horizontal"
-    android:paddingStart="4dp"
-    android:paddingEnd="6dp">
+    android:paddingStart="6dp"
+    android:paddingEnd="8dp">
 
     <TextView
         android:id="@+id/avatar"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
-        android:background="@drawable/bg_avatar"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:background="@drawable/bg_avatar_ring"
+        android:fontFamily="@font/barlow_condensed_bold"
         android:gravity="center"
-        android:textColor="@color/on_tertiary_container"
-        android:textSize="15sp"
-        android:textStyle="bold" />
+        android:textColor="@color/signal"
+        android:textSize="18sp" />
 
     <TextView
         android:id="@+id/name"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="6dp"
+        android:layout_marginStart="8dp"
         android:layout_weight="1"
         android:ellipsize="end"
+        android:fontFamily="@font/barlow_bold"
         android:maxLines="1"
-        android:textColor="@color/on_surface"
-        android:textSize="14sp"
-        android:textStyle="bold" />
+        android:textColor="@color/ink"
+        android:textSize="15sp" />
 </LinearLayout>

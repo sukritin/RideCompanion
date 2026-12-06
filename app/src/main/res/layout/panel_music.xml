@@ -1,137 +1,158 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Music screen (design M-Music): big now-playing card and the source switch. Tap the map to go back. -->
+<!-- Music panel: big track title, progress on a lane line, big controls, which app is playing. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface"
+    android:background="@color/asphalt"
     android:orientation="vertical"
-    android:paddingStart="12dp"
+    android:paddingStart="16dp"
     android:paddingTop="10dp"
-    android:paddingEnd="6dp"
-    android:paddingBottom="10dp">
+    android:paddingEnd="16dp"
+    android:paddingBottom="14dp">
 
     <include
-        android:id="@+id/status"
-        layout="@layout/module_status" />
+        android:id="@+id/header"
+        layout="@layout/module_header" />
+
+    <LinearLayout
+        android:id="@+id/trackInfo"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_row"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:layout_width="76dp"
+            android:layout_height="76dp"
+            android:background="@drawable/bg_art_signal"
+            android:importantForAccessibility="no"
+            android:padding="19dp"
+            android:src="@drawable/ic_music_note"
+            android:tint="@color/on_signal" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/trackTitle"
+                style="@style/Ride.Glance"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/nothing_playing"
+                android:textSize="32sp" />
+
+            <TextView
+                android:id="@+id/trackArtist"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:fontFamily="@font/barlow_medium"
+                android:maxLines="1"
+                android:textColor="@color/ink_muted"
+                android:textSize="15sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/progress"
+        style="@android:style/Widget.ProgressBar.Horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="12dp"
+        android:layout_marginTop="12dp"
+        android:max="1000"
+        android:progressDrawable="@drawable/progress_lane" />
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginTop="@dimen/gap"
-        android:layout_weight="1"
-        android:background="@drawable/bg_card"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
 
-        <LinearLayout
-            android:id="@+id/trackInfo"
-            android:layout_width="match_parent"
-            android:layout_height="72dp"
-            android:background="@drawable/bg_row"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <ImageView
-                android:layout_width="72dp"
-                android:layout_height="72dp"
-                android:background="@drawable/bg_art_large"
-                android:importantForAccessibility="no"
-                android:padding="18dp"
-                android:src="@drawable/ic_music_note"
-                android:tint="@color/on_primary_container" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/trackTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:ellipsize="end"
-                    android:maxLines="1"
-                    android:text="@string/nothing_playing"
-                    android:textColor="@color/on_surface"
-                    android:textSize="28sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/trackArtist"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:ellipsize="end"
-                    android:fontFamily="sans-serif-medium"
-                    android:maxLines="1"
-                    android:textColor="@color/on_surface_variant"
-                    android:textSize="16sp" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <ProgressBar
-            android:id="@+id/progress"
-            style="@android:style/Widget.ProgressBar.Horizontal"
-            android:layout_width="match_parent"
-            android:layout_height="16dp"
-            android:layout_marginTop="12dp"
-            android:max="1000"
-            android:progressDrawable="@drawable/progress_track" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_marginTop="12dp"
+        <TextView
+            android:id="@+id/progressNow"
+            style="@style/Ride.Label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:gravity="top"
+            android:letterSpacing="0.02" />
+
+        <TextView
+            android:id="@+id/progressTotal"
+            style="@style/Ride.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:letterSpacing="0.02" />
+    </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/target_main"
+            android:layout_marginTop="8dp"
             android:orientation="horizontal">
 
             <ImageButton
                 android:id="@+id/prevButton"
-                android:layout_width="96dp"
-                android:layout_height="@dimen/target_main"
-                android:background="@drawable/bg_tonal"
+                android:layout_width="80dp"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_outline_pill"
                 android:contentDescription="@string/previous_track"
-                android:scaleType="center"
                 android:src="@drawable/ic_prev"
-                android:tint="@color/on_surface" />
+                android:tint="@color/ink" />
 
             <ImageButton
                 android:id="@+id/playButton"
                 android:layout_width="0dp"
-                android:layout_height="@dimen/target_main"
-                android:layout_marginStart="10dp"
-                android:layout_marginEnd="10dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_primary"
+                android:background="@drawable/bg_signal_pill"
                 android:contentDescription="@string/play"
-                android:scaleType="center"
                 android:src="@drawable/ic_play"
-                android:tint="@color/on_primary" />
+                android:tint="@color/on_signal" />
 
             <ImageButton
                 android:id="@+id/nextButton"
-                android:layout_width="96dp"
-                android:layout_height="@dimen/target_main"
-                android:background="@drawable/bg_tonal"
+                android:layout_width="80dp"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_outline_pill"
                 android:contentDescription="@string/next_track"
-                android:scaleType="center"
                 android:src="@drawable/ic_next"
-                android:tint="@color/on_surface" />
+                android:tint="@color/ink" />
         </LinearLayout>
-    </LinearLayout>
 
-    <!-- Source switch: one cell per player with a live session. Filled from code. -->
     <LinearLayout
-        android:id="@+id/sourceSwitch"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/target_min"
-        android:layout_marginTop="@dimen/gap"
-        android:background="@drawable/bg_segments"
-        android:contentDescription="@string/music_source"
-        android:orientation="horizontal"
-        android:padding="1dp" />
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="bottom"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/sourceLabel"
+            style="@style/Ride.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/playing_from"
+            android:textSize="12sp" />
+
+        <!-- One chip per player with a live session. Filled from code. -->
+        <LinearLayout
+            android:id="@+id/sourceSwitch"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="6dp"
+            android:contentDescription="@string/music_source"
+            android:orientation="horizontal" />
+    </LinearLayout>
 </LinearLayout>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A screen's own top padding, kept so the status bar height can be added to it once. -->
+    <item name="base_padding_top" type="id" />
+</resources>

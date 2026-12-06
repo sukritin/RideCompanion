@@ -3,7 +3,7 @@
     android:layout_width="0dp"
     android:layout_height="match_parent"
     android:layout_weight="1"
-    android:background="@drawable/bg_segment"
+    android:background="@drawable/bg_source_chip"
     android:clickable="true"
     android:focusable="true"
     android:gravity="center"
@@ -18,15 +18,17 @@
         android:layout_marginEnd="6dp"
         android:importantForAccessibility="no"
         android:src="@drawable/ic_check"
-        android:tint="@color/on_secondary_container" />
+        android:tint="@color/signal" />
 
     <TextView
         android:id="@+id/name"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:ellipsize="end"
-        android:fontFamily="sans-serif-medium"
+        android:fontFamily="@font/barlow_condensed_bold"
+        android:letterSpacing="0.04"
         android:maxLines="1"
-        android:textColor="@color/toggle_text"
-        android:textSize="15sp" />
+        android:textAllCaps="true"
+        android:textColor="@color/source_text"
+        android:textSize="18sp" />
 </LinearLayout>

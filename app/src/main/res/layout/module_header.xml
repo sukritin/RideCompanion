@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Panel header on Music, Where to, Ready to ride and Call: optional close/back, a green label, the speed. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="44dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <ImageButton
+        android:id="@+id/headerAction"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_marginStart="-10dp"
+        android:background="@drawable/bg_oval_ripple"
+        android:contentDescription="@string/back"
+        android:tint="@color/ink_muted"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/headerLabel"
+        style="@style/Ride.Label"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textColor="@color/signal" />
+
+    <LinearLayout
+        android:id="@+id/speedBox"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/speedText"
+            style="@style/Ride.Glance"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/no_value"
+            android:textSize="26sp" />
+
+        <TextView
+            style="@style/Ride.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:text="@string/kmh_caps"
+            android:textSize="12sp" />
+    </LinearLayout>
+</LinearLayout>

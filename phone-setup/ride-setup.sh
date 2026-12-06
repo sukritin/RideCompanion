@@ -10,7 +10,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$HERE/.." && pwd)"
 LISTS="$HERE/lists"
 PKG="app.ridecompanion"
-ACTIVITY="$PKG/.LauncherActivity"
+ACTIVITY="$PKG/.MainActivity"
 LISTENER="$PKG/app.ridecompanion.adapters.RideNotificationListener"
 APK="$REPO/app/build/outputs/apk/debug/app-debug.apk"
 MAPS_PKG="com.google.android.apps.maps"
@@ -159,7 +159,6 @@ cmd_doctor() {
         ok "Ride Companion installed ($(sh_ dumpsys package "$PKG" | sed -n 's/.*versionName=//p' | head -1))"
         if sh_ appops get "$PKG" SYSTEM_ALERT_WINDOW | grep -q allow; then ok "Draw over Maps: allowed"; else warn "Draw over Maps: not allowed (run: install)"; fi
         if sh_ settings get secure enabled_notification_listeners | grep -q "$PKG"; then ok "Notification access: on"; else warn "Notification access: off (run: install)"; fi
-        if sh_ cmd role get-role-holders android.app.role.HOME 2>/dev/null | grep -q "$PKG"; then ok "Home screen: Ride Companion"; else info "Home screen: not Ride Companion (run: install)"; fi
     else
         info "Ride Companion not installed yet (run: build, then install)"
     fi
@@ -401,9 +400,12 @@ cmd_install() {
     sh_ cmd appops set "$PKG" RUN_ANY_IN_BACKGROUND allow >/dev/null 2>&1 || true
     ok "Excluded from battery optimisation"
 
-    sh_ cmd role add-role-holder android.app.role.HOME "$PKG" >/dev/null 2>&1 || sh_ cmd package set-home-activity "$ACTIVITY" >/dev/null 2>&1 || true
-    if sh_ cmd role get-role-holders android.app.role.HOME 2>/dev/null | grep -q "$PKG"; then ok "Ride Companion is the home screen";
-    else warn "Could not make Ride Companion the home screen: press Home on the phone and pick Ride Companion > Always"; fi
+    # Ride Companion is a normal app (the phone keeps its own home screen). Older versions were the home screen.
+    if sh_ cmd role get-role-holders android.app.role.HOME 2>/dev/null | grep -q "$PKG"; then
+        sh_ cmd role remove-role-holder android.app.role.HOME "$PKG" >/dev/null 2>&1 || true
+        ok "The phone's own home screen is back (an older Ride Companion had replaced it)"
+    fi
+    ok "Open it from its app icon, or run: ./ride-setup.sh start"
     return 0
 }
 
@@ -495,6 +497,12 @@ cmd_tune() {
     put_setting global animator_duration_scale 0.5
     ok "Animations at 0.5x"
 
+    # Google Maps shrinks into a floating window when you switch away mid-navigation, covering Ride Companion's
+    # buttons. Ride Companion's MAP button brings Maps back instead.
+    grep -q '^appop ' "$STATE/settings-backup.txt" 2>/dev/null ||
+        echo "appop $MAPS_PKG PICTURE_IN_PICTURE $(sh_ appops get "$MAPS_PKG" PICTURE_IN_PICTURE | sed -n 's/^PICTURE_IN_PICTURE: \([a-z]*\).*/\1/p')" >>"$STATE/settings-backup.txt"
+    sh_ appops set "$MAPS_PKG" PICTURE_IN_PICTURE ignore >/dev/null 2>&1 && ok "Google Maps' floating mini-map turned off" || true
+
     if [ "$navbar" = 1 ]; then
         local overlays
         overlays="$(sh_ cmd overlay list 2>/dev/null | grep navbar || true)"
@@ -537,7 +545,11 @@ cmd_untune() {
     local file="$STATE/settings-backup.txt" ns key value
     [ -f "$file" ] || { info "No saved settings for this phone; nothing to restore."; return 0; }
     while read -r ns key value; do
-        if [ "$ns" = overlay ]; then
+        if [ "$ns" = appop ]; then
+            local mode="${value#PICTURE_IN_PICTURE}"; mode="${mode# }"
+            sh_ appops set "$key" PICTURE_IN_PICTURE "${mode:-default}" >/dev/null 2>&1 || true
+            ok "Google Maps' floating mini-map restored"
+        elif [ "$ns" = overlay ]; then
             echo " $key $value " | grep -q 'navbar.hidegestural' || sh_ cmd overlay disable com.android.internal.systemui.navbar.hidegestural >/dev/null 2>&1 || true
             local original
             original="$(echo "$key $value" | tr ' ' '\n' | grep 'navbar\.' | grep -v hidegestural | head -1)"
@@ -564,11 +576,8 @@ cmd_start() {
     installed "$PKG" || die "Ride Companion is not installed. Run: install"
     local try
     for try in 1 2; do
-        if sh_ cmd role get-role-holders android.app.role.HOME 2>/dev/null | grep -q "$PKG"; then
-            sh_ input keyevent KEYCODE_HOME
-        else
-            sh_ am start -n "$ACTIVITY" >/dev/null
-        fi
+        # start_ride: open Ride Companion and start a ride straight away.
+        sh_ am start -n "$ACTIVITY" --ez start_ride true >/dev/null
         sleep 4
         # Right after the app was restarted (install, configure) the first launch can stop at the setup screen.
         if focused | grep -q "$MAPS_PKG"; then
@@ -577,7 +586,7 @@ cmd_start() {
         fi
     done
     if focused | grep -q "$PKG"; then
-        warn "Ride Companion is showing its setup screen: something is still missing there (a permission, or Home/favourites). Finish it on the phone and tap Start riding."
+        warn "Ride Companion is open but did not start the ride: something is still missing on its screen (a permission, or setup). Finish it on the phone and tap Start riding."
     else
         warn "Started, but Google Maps is not in front. Press Home on the phone."
     fi
@@ -588,7 +597,7 @@ cmd_uninstall() {
     need_device
     step "Uninstall Ride Companion"
     confirm "  Remove Ride Companion from the phone? (settings changed by 'tune' are restored separately with 'untune')" || return 0
-    adb_ uninstall "$PKG" >/dev/null && ok "Uninstalled; the phone's own home screen is back." || warn "Was not installed."
+    adb_ uninstall "$PKG" >/dev/null && ok "Uninstalled." || warn "Was not installed."
 }
 
 cmd_all() {
@@ -606,7 +615,7 @@ cmd_all() {
     cmd_tune
     cmd_start
     step "Next"
-    info "Set Home, Office and up to 3 favourites on the phone's setup screen (hold the speed readout on the panel),"
+    info "Set Home, Office and up to 3 favourites on Ride Companion's screen (open it from its app icon),"
     info "or from here: ./ride-setup.sh configure --home \"...\" --office \"...\" --favourite \"Name:number\""
     info "After every reboot of the phone, run: ./ride-setup.sh statusbar"
 }
@@ -623,7 +632,7 @@ Usage: ./ride-setup.sh [-s SERIAL] [--yes] <command> [options]
     --suggested            remove every app in the "Suggested" group (asks unless --yes)
   restore-apps [pkg ...]   put back apps removed by debloat (all of them if none named)
   build [--skip-tests]     build the app from this repo (JDK 17 + Android SDK)
-  install                  install the app, grant its permissions, make it the home screen
+  install                  install the app and grant its permissions
   configure ...            set places and favourites: --home TEXT --office TEXT
                            --favourite "Name:number" (up to 3) --safety off|gentle|strict
   tune [--keep-navbar] [--keep-statusbar]

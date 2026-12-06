@@ -28,7 +28,7 @@ Start with the "Recommended" list from Universal Android Debloater (UAD-ng) for 
 
 ## 4. Never remove
 
-Google Play Services and Services Framework, Google Maps, System UI, Settings, Bluetooth, Phone and telephony, Android System WebView, text-to-speech, the keyboard, and the stock launcher until Ride Companion is set as default.
+Google Play Services and Services Framework, Google Maps, System UI, Settings, Bluetooth, Phone and telephony, Android System WebView, text-to-speech, the keyboard, and the stock launcher (Ride Companion is a normal app, not the home screen).
 
 ## 5. Settings
 

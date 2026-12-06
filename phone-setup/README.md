@@ -5,7 +5,7 @@
 1. **Checks** the computer and the phone.
 2. **Removes unneeded apps**, only the ones you pick. This step is optional.
 3. **Builds** Ride Companion from this repo.
-4. **Installs** it, grants its permissions and makes it the home screen.
+4. **Installs** it and grants its permissions. It's a normal app with an icon; the phone keeps its own home screen.
 5. **Tunes** the phone for riding: the screen stays on, the navigation bar and status bar icons are hidden, and animations are shorter.
 6. **Starts** the ride: Google Maps full screen, with the Ride Companion handle on the left edge.
 
@@ -44,14 +44,18 @@ Or step by step:
 ./ride-setup.sh doctor       # check computer and phone
 ./ride-setup.sh debloat      # optional: pick which apps to remove
 ./ride-setup.sh build        # build the app (first time: a few minutes)
-./ride-setup.sh install      # install, grant permissions, make it the home screen
+./ride-setup.sh install      # install and grant permissions
 ./ride-setup.sh configure --home "MG Road, Bengaluru" --office "Whitefield, Bengaluru" \
     --favourite "Mom:+919800000000" --favourite "Rahul:+919800000001" --safety gentle
 ./ride-setup.sh tune         # screen, animations, hide the bars
 ./ride-setup.sh start        # Google Maps + the panel handle
 ```
 
-`configure` is optional. The same places, favourites and safety level can be set on the phone's setup screen, which opens when you hold the speed readout on the panel.
+`configure` is optional. The same places and safety level can be set on Ride Companion's screen on the phone (open it from its app icon), and favourites are picked there straight from the phone's contacts.
+
+**Riding and not riding.** The phone stays a normal phone. Open **Ride Companion** from its app icon and tap **Start riding**: Google Maps opens full screen with the panel handle on the left edge.
+- **Ending a ride:** open Ride Companion again and tap **End ride**, or hold the **speed readout** at the top of the open panel. During a ride the same screen also offers **Back to map**.
+- **Restarts:** if the phone restarts in the middle of a ride (bike switched off and on), the ride comes back by itself.
 
 **After every reboot of the phone**, run `./ride-setup.sh statusbar`. Android forgets the hidden notification icons when it restarts; everything else stays.
 
@@ -69,13 +73,13 @@ With several phones connected, pick one: `./ride-setup.sh -s <serial> <command>`
 | `debloat --suggested` | Removes every app in the Suggested group, after a confirmation |
 | `restore-apps [pkg ...]` | Puts back apps removed with `debloat` (all of them if none are named) |
 | `build [--skip-tests]` | Builds the debug app with Gradle (runs the core unit tests first unless skipped) |
-| `install` | Installs the app and grants everything it needs: phone, contacts and location permissions, drawing over Maps, notification access (music control and Maps' next turn), no battery optimisation, home screen |
+| `install` | Installs the app and grants everything it needs: phone, contacts and location permissions, drawing over Maps, notification access (music control and Maps' next turn), no battery optimisation |
 | `configure ...` | `--home TEXT`, `--office TEXT`, `--favourite "Name:number"` (up to 3), `--safety off\|gentle\|strict` |
 | `tune [--keep-navbar] [--keep-statusbar]` | Applies the riding settings (below) and records the originals first |
 | `statusbar` | Hides notification icons again (needed after each reboot) |
 | `untune` | Restores every setting `tune` changed |
-| `start` | Starts the ride and checks Google Maps came to the front |
-| `uninstall` | Removes Ride Companion; the phone's own home screen comes back |
+| `start` | Starts a ride and checks Google Maps came to the front |
+| `uninstall` | Removes Ride Companion |
 
 Global options: `-s SERIAL` picks the phone; `--yes` skips confirmations.
 
@@ -102,6 +106,7 @@ To add a brand, create `lists/recommended-<manufacturer>.txt`. The manufacturer 
 | Screen timeout | 30 min, and never sleeps while powered (`stay_on_while_plugged_in`) | The dashboard must stay on |
 | Animations | 0.5x | Snappier on low-RAM phones |
 | Navigation bar | Gesture navigation with the hint line hidden: swipe up from the bottom for Home, in from a side for Back | Maps gets the full height |
+| Google Maps picture-in-picture | Off | Maps would float a mini-map over Ride Companion's buttons; the MAP button brings Maps back instead |
 | Status bar | Clock and system icons hidden (`icon_blacklist`). Notification icons hidden until the next reboot | Only a faint strip of the map's own shading remains |
 
 Limits:
@@ -127,7 +132,7 @@ Limits:
 | "connected but not authorised" | Unlock the phone and tap Allow on the USB debugging prompt. If it doesn't appear: Developer options > Revoke USB debugging authorisations, then replug |
 | Gradle download times out | The script already fetches Gradle with `curl` when the wrapper hasn't. Rerun `build` |
 | Install blocked (Play Protect, or Xiaomi "Install via USB") | Accept the prompt on the phone, or turn on Install via USB, then rerun `install` |
-| `start` stops at the setup screen | Something is still missing there (a permission or setup values). Finish it on the phone and tap Start riding |
+| `start` stops at Ride Companion's screen | Something is still missing there (a permission or setup values). Finish it on the phone and tap Start riding |
 | Notification icons back after a reboot | `./ride-setup.sh statusbar` |
 | Navigation bar back after a system update | `./ride-setup.sh tune` |
 
@@ -143,11 +148,12 @@ When the rider asks you to set up their phone for Ride Companion:
    - Then run `./ride-setup.sh debloat --remove <their packages, comma-separated> --yes`, only with the packages they chose.
    - The interactive menu needs a terminal, so use `--list` and `--remove`.
 3. **Run `./ride-setup.sh build`**, then **`install`**. If the phone shows a prompt (Play Protect, Install via USB), tell the rider to accept it, then rerun.
-4. **Ask for their places, favourites and safety level** (or offer to skip; they can set them on the phone), then run `configure`. Treat addresses and phone numbers as private: pass them only to `configure`, don't write them anywhere else. `configure` deletes its temporary copies.
+4. **Ask for their places and safety level** (or offer to skip; they can set them on the phone), then run `configure`. Favourites are easiest on the phone: tap a slot on Ride Companion's screen and pick from contacts. Only pass `--favourite` if the rider gives you names and numbers. Treat addresses and phone numbers as private: pass them only to `configure`, don't write them anywhere else. `configure` deletes its temporary copies.
 5. **Ask before `tune`.** It changes system settings: navigation becomes gesture-based and the status bar icons are hidden. Explain that it can be undone with `untune`, then run it (or `tune --keep-navbar` / `--keep-statusbar` if they want those kept).
 6. **Run `./ride-setup.sh start`** and tell the rider:
    - turn the phone to landscape;
    - the handle is on the left edge;
+   - next time, open Ride Companion from its app icon and tap Start riding; End ride is on the same screen;
    - run `./ride-setup.sh statusbar` after every reboot.
 
 Rules:
