@@ -14,7 +14,7 @@ A phone on the handlebar is a bad dashboard: vibration, heat, rain, small target
 | Navigation | **Google Maps app only.** Start with `google.navigation:q=<dest>&mode=l` (two-wheeler), `avoid=t`/`h`. Never draw our own map or route. The Google Maps app cannot show third-party pins, and does not share route/ETA. |
 | Input | **Touch-first, built for gloves.** No physical buttons planned. Voice (Google Assistant) is the backup. |
 | Layout | **Design C1: controls on the LEFT** (left hand is free, right is on the throttle). Left panel beside the live Google Maps app. |
-| Look | **Material 3**, dark tonal theme from one green seed. Modular cards: Status, Where to, Media, Favourites. See `docs/design/`. |
+| Look | Brand "instrument cluster meets the open road" in three looks: **Daylight** (default by day), **Night cluster** (dark mode) and **Classic**. See `docs/design/`. |
 | Safety lock | Off / **Gentle (default)** / Strict. Gentle never blocks; it enlarges targets and asks "Continue?" once before typing at speed (> 10 km/h). |
 | Footprint | One foreground service, event-driven (no polling), plain Views for the overlay, minimal libraries. The phone is low-RAM; Google Maps needs the memory. |
 | Device | Phase 1 runs on the user's spare Android phone, debloated over ADB (`docs/debloat.md`). Standalone: own SIM or the main phone's hotspot. |
@@ -74,17 +74,20 @@ Ride Companion's gestures work **only on its own left panel**. The map side is t
 
 Reliability with gloves and bumps (starting values, tune in road tests): actions fire on release; ignore touches under ~80 ms (rain, vibration); while moving, ignore single taps within ~10 mm of the screen edge; turn on the phone's glove mode where offered; spoken confirmation through the Cardo ("Paused", "Calling Rahul"); targets 56–96 dp, ≥ 8 dp apart; dark high-contrast theme at max brightness.
 
-## Screens (Phase 1, Material 3 C1)
+## Screens (Phase 1)
+
+The panel slides out over Google Maps from a handle on the left edge (one width, 400 dp) and folds away by itself.
 
 | # | Screen | Panel | Image |
 | --- | --- | --- | --- |
-| 1 | Riding | 336 dp: Status · Where to · Media · Favourites | `design/01-riding-maps.png` |
-| 2 | Music | 460 dp: now playing, big play, progress, source switch; tap map strip to go back | `design/02-music.png` |
-| 3 | Incoming call | 336 dp: caller card, large Answer, Decline below; navigation keeps running | `design/03-incoming-call.png` |
-| 4 | Where to | 460 dp: "Search in Google Maps" bar + mic, saved and recent places | `design/04-where-to.png` |
-| 5 | Ready to ride | 460 dp: destination, Avoid tolls / highways, big "Start in Google Maps" | `design/05-ready-to-ride.png` |
+| 1 | Riding | Speed and status, route sign (or Where to), music, crew | `design/panel/riding.png` |
+| 2 | Music | Big track, progress, controls, which app is playing | `design/panel/music.png` |
+| 3 | Incoming call | Caller in a gauge ring, ANSWER, DECLINE apart below; navigation keeps running | `design/panel/incoming-call.png` |
+| 4 | Where to | "Search in Google Maps" bar + mic, saved and recent places | `design/panel/where-to.png` |
+| 5 | Ready to ride | Destination and RIDE THERE (route options are Google Maps' own) | `design/panel/ready-to-ride.png` |
 
-Exact sizes, colours and spacing are in `design/source/*.dc.html` (HTML mockups; read them as specs). The map in the mockups is a placeholder for the live Google Maps app.
+Exact sizes, colours and spacing are in the `.dc.html` next to each image (HTML mockups; read them as specs). Colours come
+from the look (`design/looks/`). The map in the mockups is a placeholder for the live Google Maps app.
 
 ## Later phases — decisions so far
 

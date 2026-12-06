@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Night cluster riding panel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 844px; height: 390px; position: relative; overflow: hidden; background: #1D2230; font-family: Barlow, system-ui, sans-serif; color: #F3EEE4">
+  <svg width="844" height="390" viewBox="0 0 844 390" aria-hidden="true" style="position: absolute; left: 0; top: 0">
+    <path d="M-10 300 L330 250 L560 290 L854 240" stroke="#2E3547" stroke-width="16" fill="none"/>
+    <path d="M600 -10 L560 290 L580 400" stroke="#2E3547" stroke-width="14" fill="none"/>
+    <path d="M300 140 L600 110 L854 150" stroke="#2E3547" stroke-width="10" fill="none"/>
+    <path d="M580 400 L560 290 L600 110 L640 -10" stroke="#7FB0FF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M562 340 l14 -30 l14 30 l-14 -8 z" fill="#FFFFFF" stroke="#7FB0FF" stroke-width="3"/>
+  </svg>
+  <span style="position: absolute; right: 16px; bottom: 16px; height: 30px; padding: 0 12px; border-radius: 15px; background: rgba(0,0,0,0.6); color: #FFFFFF; font-size: 13px; font-weight: 500; display: flex; align-items: center">Google Maps, night mode</span>
+
+  <div style="position: absolute; left: 0; top: 0; width: 352px; height: 390px; box-sizing: border-box; padding: 10px 14px 14px; background: #0B0B0C; box-shadow: 10px 0 28px rgba(0,0,0,0.5); display: flex; flex-direction: column; gap: 10px">
+    <div style="height: 48px; display: flex; align-items: center; gap: 8px">
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 44px; font-weight: 800; line-height: 1; color: #FFB020; text-shadow: 0 0 14px rgba(255,176,32,0.4)">42</span>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.4px; color: #9C968A; align-self: flex-end; padding-bottom: 8px; flex-grow: 1">KM/H</span>
+      <span style="height: 30px; padding: 0 10px; border-radius: 15px; background: #161513; border: 1px solid #2A2824; display: flex; align-items: center; gap: 6px; font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.8px"><span style="width: 8px; height: 8px; border-radius: 4px; background: #FFB020; box-shadow: 0 0 8px #FFB020"></span>CARDO</span>
+      <span style="height: 30px; padding: 0 10px; border-radius: 15px; background: #161513; border: 1px solid #2A2824; display: flex; align-items: center; font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 700">82%</span>
+    </div>
+
+    <button style="height: 76px; flex-shrink: 0; border: 1.5px solid #FFB020; border-radius: 16px; background: #161513; color: #F3EEE4; padding: 0 6px 0 14px; display: flex; align-items: center; gap: 12px; text-align: left">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFB020" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20v-7a4 4 0 0 1 4-4h7"/><path d="M15 5l4 4-4 4"/></svg>
+      <span style="flex-grow: 1; display: flex; flex-direction: column; min-width: 0"><span style="font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 0.5px; line-height: 1.05; color: #FFB020">200 M · FC ROAD</span><span style="font-size: 13px; font-weight: 500; color: #9C968A">18 min · 6.2 km · 22:02</span></span>
+      <span aria-label="Speak a destination" style="width: 56px; height: 56px; border-radius: 28px; background: #FFB020; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="#1A1206" aria-hidden="true"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg></span>
+    </button>
+
+    <div style="border-radius: 18px; background: #161513; border: 1px solid #2A2824; padding: 12px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <span style="width: 40px; height: 40px; border-radius: 10px; border: 1.5px solid #FFB020; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="#FFB020" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></span>
+        <span style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 16px; font-weight: 700">On the road again</span><span style="font-size: 13px; font-weight: 500; color: #9C968A">YouTube Music</span></span>
+      </div>
+      <div style="height: 56px; display: flex; gap: 8px">
+        <button aria-label="Previous track" style="width: 64px; border: 1px solid #3A372F; border-radius: 28px; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="#F3EEE4" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button>
+        <button aria-label="Pause" style="flex-grow: 1; border: none; border-radius: 28px; background: #FFB020; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 18px rgba(255,176,32,0.3)"><svg width="30" height="30" viewBox="0 0 24 24" fill="#1A1206" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg></button>
+        <button aria-label="Next track" style="width: 64px; border: 1px solid #3A372F; border-radius: 28px; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="#F3EEE4" aria-hidden="true"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+      </div>
+    </div>
+
+    <span style="flex-grow: 1"></span>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1.6px; color: #9C968A">CREW · HOLD TO CALL</span>
+      <div style="height: 56px; display: flex; gap: 8px">
+        <button style="flex: 1 1 0; border: 1px solid #3A372F; border-radius: 28px; background: #161513; color: #F3EEE4; padding: 0 8px 0 6px; display: flex; align-items: center; gap: 8px"><span style="width: 36px; height: 36px; border-radius: 18px; border: 1.5px solid #FFB020; color: #FFB020; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700">R</span><span style="font-size: 15px; font-weight: 700">Rahul</span></button>
+        <button style="flex: 1 1 0; border: 1px solid #3A372F; border-radius: 28px; background: #161513; color: #F3EEE4; padding: 0 8px 0 6px; display: flex; align-items: center; gap: 8px"><span style="width: 36px; height: 36px; border-radius: 18px; border: 1.5px solid #FFB020; color: #FFB020; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700">M</span><span style="font-size: 15px; font-weight: 700">Meera</span></button>
+        <button style="flex: 1 1 0; border: 1px solid #3A372F; border-radius: 28px; background: #161513; color: #F3EEE4; padding: 0 8px 0 6px; display: flex; align-items: center; gap: 8px"><span style="width: 36px; height: 36px; border-radius: 18px; border: 1.5px solid #FFB020; color: #FFB020; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700">A</span><span style="font-size: 15px; font-weight: 700">Arjun</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":844,"height":390}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

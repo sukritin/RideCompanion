@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Panel music</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 844px; height: 390px; position: relative; overflow: hidden; background: #EEECE6; font-family: Barlow, system-ui, sans-serif; color: #F1F4EE">
+  <svg width="844" height="390" viewBox="0 0 844 390" aria-hidden="true" style="position: absolute; left: 0; top: 0">
+    <path d="M-10 300 L330 250 L560 290 L854 240" stroke="#FFFFFF" stroke-width="16" fill="none"/>
+    <path d="M600 -10 L560 290 L580 400" stroke="#FFFFFF" stroke-width="14" fill="none"/>
+    <path d="M300 140 L600 110 L854 150" stroke="#FFFFFF" stroke-width="10" fill="none"/>
+    <path d="M580 400 L560 290 L600 110 L640 -10" stroke="#4C8DF6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M562 340 l14 -30 l14 30 l-14 -8 z" fill="#FFFFFF" stroke="#4C8DF6" stroke-width="3"/>
+  </svg>
+  <span style="position: absolute; right: 16px; bottom: 16px; height: 30px; padding: 0 12px; border-radius: 15px; background: rgba(32,33,36,0.78); color: #FFFFFF; font-size: 13px; font-weight: 500; display: flex; align-items: center">Google Maps (live app)</span>
+
+  <div style="position: absolute; left: 0; top: 0; width: 352px; height: 390px; box-sizing: border-box; padding: 12px 14px 14px; background: #0E100F; box-shadow: 10px 0 28px rgba(0,0,0,0.35); display: flex; flex-direction: column; gap: 12px">
+    <div style="height: 40px; display: flex; align-items: center; gap: 8px">
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 1.6px; color: #8DD88C; flex-grow: 1">IN THE HELMET</span>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 26px; font-weight: 800">42</span><span style="font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 1.2px; color: #A7AFA4">KM/H</span>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 14px">
+      <span style="width: 76px; height: 76px; border-radius: 18px; background: #8DD88C; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="38" height="38" viewBox="0 0 24 24" fill="#0A2A10" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></span>
+      <span style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: 'Barlow Condensed', sans-serif; font-size: 32px; font-weight: 800; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Track title</span><span style="font-size: 15px; font-weight: 500; color: #A7AFA4">Artist · Album</span></span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <div style="height: 10px; position: relative">
+        <div style="position: absolute; left: 0; right: 0; top: 4px; height: 0; border-top: 2px dashed #343B35"></div>
+        <div style="position: absolute; left: 0; width: 44%; top: 2px; height: 6px; border-radius: 3px; background: #8DD88C"></div>
+        <div style="position: absolute; left: calc(44% - 2px); top: -3px; width: 4px; height: 16px; border-radius: 2px; background: #8DD88C"></div>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 600; color: #A7AFA4"><span>1:42</span><span>3:58</span></div>
+    </div>
+
+    <div style="height: 72px; display: flex; gap: 10px">
+      <button aria-label="Previous track" style="width: 80px; border: 1px solid #343B35; border-radius: 36px; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 24 24" fill="#F1F4EE" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button>
+      <button aria-label="Pause" style="flex-grow: 1; border: none; border-radius: 36px; background: #8DD88C; box-shadow: 0 0 0 5px rgba(141,216,140,0.14); display: flex; align-items: center; justify-content: center"><svg width="38" height="38" viewBox="0 0 24 24" fill="#0A2A10" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg></button>
+      <button aria-label="Next track" style="width: 80px; border: 1px solid #343B35; border-radius: 36px; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 24 24" fill="#F1F4EE" aria-hidden="true"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+    </div>
+
+    <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px">
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 1.6px; color: #A7AFA4">PLAYING FROM</span>
+      <div role="group" aria-label="Music source" style="height: 52px; display: flex; gap: 8px">
+        <button aria-pressed="true" style="flex: 1 1 0; border: 2px solid #8DD88C; border-radius: 14px; background: #172017; color: #F1F4EE; display: flex; align-items: center; justify-content: center; gap: 6px; font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 0.6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="#8DD88C" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>YT MUSIC</button>
+        <button aria-pressed="false" style="flex: 1 1 0; border: 1px solid #343B35; border-radius: 14px; background: transparent; color: #A7AFA4; font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 0.6px">SPOTIFY</button>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":844,"height":390}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,35 +1,59 @@
-# Design — Material 3, layout C1 (controls on the left)
+# Design
 
-Final direction chosen from the exploration canvas: https://claude.ai/code/artifact/f518f449-4ed1-41a2-baf6-7e595fbddc37
-(page "Material 3 — C1"; earlier directions A, B, C, C1–C3 are on the "Explorations" page).
+The standard for how Ride Companion looks. Every screen in the app is built from these mockups; when the app and a
+mockup disagree, fix one of them so they match again. Brand rules (colour roles, type, voice) are in [`brand.md`](brand.md).
 
-| Image | Screen |
+Each image sits next to its source: `name.png` is a 2x render of `name.dc.html`, the HTML mockup to read for exact
+sizes, radii, spacing and colours. Frames are 844 × 390 (a landscape phone). The map in panel mockups is a placeholder
+for the live Google Maps app. The sources use a canvas-editor format (`<x-dc>`), so open them as text.
+
+## Looks (colour standard)
+
+Layout is the same in every look; only the colour roles change (`res/values/attrs.xml`, `colors.xml`, `themes.xml`).
+Daylight is the main look; Night cluster is its dark mode; Classic keeps the original green and black (the colours in
+`home/` and `panel/` below).
+
+| Daylight | Night cluster |
 | --- | --- |
-| `01-riding-maps.png` | Riding: Status, Where to, Media, Favourites modules + live Google Maps |
-| `02-music.png` | Music: big now-playing card, source switch, map strip to go back |
-| `03-incoming-call.png` | Incoming call: large Answer, Decline below, navigation keeps running |
-| `04-where-to.png` | Where to: search in Google Maps, saved and recent places |
-| `05-ready-to-ride.png` | Ready to ride: avoid options, Start in Google Maps |
-| `module-*.png` | The four reusable modules on their own |
+| ![Daylight home](looks/daylight-home.png) | ![Night cluster home](looks/night-home.png) |
+| ![Daylight panel](looks/daylight-panel.png) | ![Night cluster panel](looks/night-panel.png) |
 
-**Since 6 Dec 2026 the app is map first:** these screens slide out over a full-screen Google Maps from a handle on the left edge, at one width (400 dp), instead of being docked beside the map. The images still show the docked layout.
+## Home and Garage (layout standard)
 
-Frames are 844 × 390 (landscape phone); images are rendered at 2x. The map is a placeholder for the real Google Maps app.
+| File | Screen |
+| --- | --- |
+| [`home/ignition-ready.png`](home/ignition-ready.png) | Home before a ride, design A "Ignition": readiness, round RIDE button, places as sign boards, search |
+| [`home/ignition-riding.png`](home/ignition-riding.png) | Home during a ride: next turn, time left, MAP button, End ride |
+| [`home/garage.png`](home/garage.png) | Garage: rail of sections, the chosen one in a card (the app adds a Look tab) |
+| [`home/brand.png`](home/brand.png) | Brand sheet: motifs, type, voice (colours here are Classic) |
 
-`source/*.dc.html` are the HTML mockups behind the images — use them as the spec for sizes, radii, spacing and colours.
-They use a canvas-editor template format (`<x-dc>`, `<dc-import>`), so open them as text, not in a browser.
+![Home before a ride](home/ignition-ready.png)
 
-## Tokens
+## The panel over Google Maps (layout standard)
 
-| Token | Value | Use |
-| --- | --- | --- |
-| surface | `#111411` | Background |
-| surface_container | `#1D211C` | Cards |
-| surface_container_high / highest | `#282B26` / `#323630` | Search bar, tonal buttons |
-| primary / on_primary | `#8DD88C` / `#00390E` | Play, Answer, Start |
-| primary_container | `#10521D` | Icon circles |
-| secondary_container | `#3A4B38` | Where to card |
-| tertiary_container | `#1F4D52` | Contact avatars |
-| error_container / on_error_container | `#93000A` / `#FFDAD6` | Decline |
-| Corner radius | 28 dp cards, pill buttons | |
-| Type | Roboto; 34 sp speed, 28 sp names, 17–24 sp labels, ≥ 13 sp captions | |
+| File | Screen |
+| --- | --- |
+| [`panel/folded.png`](panel/folded.png) | Folded: one tab on the left edge; while a song is loaded it grows to show it (chevron opens the panel, song opens Music). Kept clear of Google Maps' trip sheet in the bottom-left |
+| [`panel/riding.png`](panel/riding.png) | Riding: speed and status, route sign (or Where to), music, crew |
+| [`panel/music.png`](panel/music.png) | Music: big track, progress, controls, which app is playing |
+| [`panel/where-to.png`](panel/where-to.png) | Where to: search Google Maps (or speak), then saved and recent places |
+| [`panel/ready-to-ride.png`](panel/ready-to-ride.png) | Ready to ride: the destination and RIDE THERE (route options are Google Maps' own) |
+| [`panel/incoming-call.png`](panel/incoming-call.png) | Incoming call: caller in a gauge ring, ANSWER, DECLINE kept apart below |
+
+| | |
+| --- | --- |
+| ![Riding](panel/riding.png) | ![Music](panel/music.png) |
+| ![Where to](panel/where-to.png) | ![Ready to ride](panel/ready-to-ride.png) |
+| ![Folded](panel/folded.png) | ![Incoming call](panel/incoming-call.png) |
+
+## Archive
+
+[`archive/material3-c1/`](archive/material3-c1/) holds the first Material 3 "C1" screens (a panel docked beside the
+map). They are superseded by everything above and kept only for history.
+
+## Making changes
+
+The live design canvases are on claude.ai (private to the owner): home, Garage and panel at
+https://claude.ai/artifact/M5y3cQ7gmKezVpFXwcSPTR, the looks at https://claude.ai/artifact/9AmCs1xuc7ZZ6K86o39MuH.
+After changing a board there, copy its `.dc.html` here and render the PNG again at 2x (any browser at 844 × 390,
+device pixel ratio 2), so the images never drift from their sources.

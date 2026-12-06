@@ -34,7 +34,6 @@ import app.ridecompanion.databinding.ModuleStatusBinding
 import app.ridecompanion.databinding.PanelCallBinding
 import app.ridecompanion.databinding.PanelConfirmBinding
 import app.ridecompanion.databinding.PanelHandleBinding
-import app.ridecompanion.databinding.PanelNoteBinding
 import app.ridecompanion.databinding.PanelMusicBinding
 import app.ridecompanion.databinding.PanelRidingBinding
 import app.ridecompanion.databinding.PanelWhereToBinding
@@ -42,8 +41,8 @@ import app.ridecompanion.databinding.PanelWhereToBinding
 /**
  * Map first: Google Maps has the whole screen and Ride Companion waits as a slim handle on the left edge.
  * Tap or swipe the handle and the panel (design C1 screens, sized for gloves) slides out over the map; it slides
- * away again after a few idle seconds or a tap on the map. Calls open it by themselves, track changes show a
- * short note out of the handle.
+ * away again after a few idle seconds or a tap on the map. Calls open it by themselves. While folded, the tab also shows
+ * what's playing.
  */
 class OverlayPanel(
     private val context: Context,
@@ -56,8 +55,8 @@ class OverlayPanel(
         RIDING(6_000), MUSIC(6_000), WHERE_TO(15_000), CONFIRM(15_000), CALL(0) // 0: stays while the call lasts
     }
 
-    /** What is on screen: just the handle, the handle grown into a track note, or the full panel. */
-    private enum class Mode { HANDLE, NOTE, PANEL }
+    /** What is on screen: the folded tab (chevron, plus what's playing), or the full panel. */
+    private enum class Mode { HANDLE, PANEL }
 
     private val windowManager = context.getSystemService(WindowManager::class.java)
     // Services have no theme; wrap so layouts get the Ride Companion look.
@@ -74,7 +73,6 @@ class OverlayPanel(
     private val confirm = PanelConfirmBinding.inflate(inflater, root, false)
     private val call = PanelCallBinding.inflate(inflater, root, false)
     private val handle = PanelHandleBinding.inflate(inflater, root, false)
-    private val note = PanelNoteBinding.inflate(inflater, root, false)
 
     private val headers: List<ModuleHeaderBinding> = listOf(music.header, whereTo.header, confirm.header, call.header)
 
@@ -120,7 +118,6 @@ class OverlayPanel(
     private val resetSearchText = Runnable { whereTo.searchText.setText(R.string.search_in_maps) }
     private val resetFavouritesLabel = Runnable { riding.favouritesLabel.setText(R.string.call_a_favourite) }
     private val autoHide = Runnable { collapse() }
-    private val endNote = Runnable { if (mode == Mode.NOTE) setMode(Mode.HANDLE) }
 
     init {
         wireRiding()
@@ -142,10 +139,12 @@ class OverlayPanel(
         // Claim the handle's area so the swipe opens the panel instead (Android allows up to 200 dp per edge).
         if (Build.VERSION.SDK_INT >= 29) { // gesture navigation (and this API) arrived in Android 10
             handle.root.addOnLayoutChangeListener { v, _, _, _, _, _, _, _, _ ->
-                v.systemGestureExclusionRects = listOf(Rect(0, 0, v.width, v.height))
+                val edge = context.resources.getDimensionPixelSize(R.dimen.handle_touch_width)
+                v.systemGestureExclusionRects = listOf(Rect(0, 0, minOf(edge, v.width), v.height))
             }
         }
-        note.root.setOnClickListener { show(Screen.MUSIC) }
+        handle.nowPlaying.setOnClickListener { show(Screen.MUSIC) }
+        renderNote()
         refreshSettings()
         setMode(Mode.HANDLE)
     }
@@ -161,7 +160,6 @@ class OverlayPanel(
     fun hide() {
         root.removeCallbacks(progressTick)
         root.removeCallbacks(autoHide)
-        root.removeCallbacks(endNote)
         if (attached) runCatching { windowManager.removeView(root) }
         attached = false
     }
@@ -190,7 +188,6 @@ class OverlayPanel(
     // ---- Rendering ----
 
     fun renderNowPlaying(now: NowPlaying?) {
-        val previousTitle = this.now?.title
         this.now = now
         val title = now?.title ?: context.getString(R.string.nothing_playing)
         val playing = now?.isPlaying == true
@@ -208,13 +205,17 @@ class OverlayPanel(
         music.playButton.contentDescription = label
         restartProgressTick()
 
-        // New track while the panel is folded away: say so briefly out of the handle.
-        if (mode != Mode.PANEL && now != null && previousTitle != null && now.title != previousTitle) {
-            note.noteTitle.text = now.title
-            note.noteSubtitle.text = joined(now.artist, now.source)
-            setMode(Mode.NOTE)
-            root.postDelayed(endNote, NOTE_MS)
-        }
+        renderNote()
+    }
+
+    /** While a player has a track (playing or paused), the folded tab grows to show it; otherwise it's just the chevron. */
+    private fun renderNote() {
+        val now = now
+        handle.nowPlaying.visibility = if (now == null) View.GONE else View.VISIBLE
+        if (now == null) return
+        handle.nowLabel.setText(if (now.isPlaying) R.string.now_in_helmet else R.string.paused_caps)
+        handle.nowTitle.text = joined(now.title, now.artist)
+        handle.nowPlaying.contentDescription = context.getString(R.string.open_music_now, now.title)
     }
 
     fun renderSources(sources: List<MediaSource>) {
@@ -353,11 +354,9 @@ class OverlayPanel(
     }
 
     private fun setMode(next: Mode) {
-        root.removeCallbacks(endNote)
         mode = next
         val view = when (next) {
             Mode.HANDLE -> handle.root
-            Mode.NOTE -> note.root
             Mode.PANEL -> screenView(screen)
         }
         root.removeAllViews()
@@ -366,7 +365,6 @@ class OverlayPanel(
             when (next) {
                 Mode.PANEL -> { width = panelWidth; height = WindowManager.LayoutParams.MATCH_PARENT; gravity = Gravity.START or Gravity.TOP }
                 Mode.HANDLE -> { width = WindowManager.LayoutParams.WRAP_CONTENT; height = handleHeight; gravity = Gravity.START or Gravity.CENTER_VERTICAL }
-                Mode.NOTE -> { width = WindowManager.LayoutParams.WRAP_CONTENT; height = WindowManager.LayoutParams.WRAP_CONTENT; gravity = Gravity.START or Gravity.CENTER_VERTICAL }
             }
         }
         if (attached) windowManager.updateViewLayout(root, params)
@@ -559,7 +557,7 @@ class OverlayPanel(
 
     companion object {
         private const val CONFIRM_WINDOW_MS = 5000L
-        private const val NOTE_MS = 2500L
+        /** The card tucks in next to the handle's visible tab rather than its wider touch area. */
         private const val SLIDE_MS = 180L
     }
 }

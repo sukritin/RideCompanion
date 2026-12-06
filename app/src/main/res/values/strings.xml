@@ -140,4 +140,6 @@
     <string name="look_night_desc">Black and amber, easy on the eyes.</string>
     <string name="look_classic">CLASSIC</string>
     <string name="look_classic_desc">The original green and black.</string>
+    <string name="paused_caps">PAUSED</string>
+    <string name="open_music_now">%1$s. Open music</string>
 </resources>

@@ -4,7 +4,7 @@ Goal: a ride phone that boots into Ride Companion, shows the live Google Maps ap
 
 ## Screens (design C1, Material 3)
 
-Map first: Google Maps has the whole screen. Ride Companion shows only a slim handle on the left edge (visible tab 24 × 112 dp, touch area 56 × 200 dp). Tapping it, or swiping right from it, slides the panel out over the map at one width for every screen (400 dp). The panel slides away after 6 s without a touch (15 s on Where to and Ready to ride) or on a tap on the map. An incoming call opens the panel by itself and it stays until the call ends. A track change while the panel is folded away grows a short "now playing" note out of the handle for 2.5 s; tap it for the Music screen.
+Map first: Google Maps has the whole screen. Ride Companion shows only a slim handle on the left edge (visible tab 24 × 112 dp, touch area 56 × 200 dp). Tapping it, or swiping right from it, slides the panel out over the map at one width for every screen (400 dp). The panel slides away after 6 s without a touch (15 s on Where to and Ready to ride) or on a tap on the map. An incoming call opens the panel by itself and it stays until the call ends. While a player has a track, the same tab grows to show it (NOW IN THE HELMET, or PAUSED, with title · artist): the chevron still opens the panel, the song opens the Music screen. The tab stays in the band between Maps' turn card and its speed bubble, clear of Maps' trip sheet in the bottom-left corner.
 
 | Screen | Contents |
 | --- | --- |

@@ -1,6 +1,6 @@
 # Ride Companion — notes for Claude Code
 
-**Start here:** `docs/build-plan.md` (problem, decisions, architecture, roadmap, gestures, later phases) and `docs/design/` (screen images + HTML specs). `docs/phase-1.md` is the current scope.
+**Start here:** `docs/build-plan.md` (problem, decisions, architecture, roadmap, gestures, later phases) and `docs/design/` (design standard: mockup images + HTML specs). `docs/phase-1.md` is the current scope.
 
 Android app that turns a spare phone into a motorcycle dashboard. Owner rides in India with a Cardo intercom.
 
@@ -51,6 +51,7 @@ The panel is inflated in `RideService` with the framework inflater, not AppCompa
 
 ## Design references
 
-- In repo: `docs/design/*.png` (final Material 3 C1 screens), `docs/design/source/*.dc.html` (exact specs), tokens in `docs/design/README.md`
-- UI canvas (all directions, Material 3 C1 page): https://claude.ai/code/artifact/f518f449-4ed1-41a2-baf6-7e595fbddc37
+- In repo: `docs/design/` is the standard: `looks/`, `home/`, `panel/`, each `name.png` rendered from its `name.dc.html` spec (index in `docs/design/README.md`; old Material 3 screens in `archive/`). App screenshots for the README: `docs/screenshots/` (map, streets and contacts blurred; the repo is public).
+- Current design canvases: home, Garage and panel https://claude.ai/artifact/M5y3cQ7gmKezVpFXwcSPTR; looks https://claude.ai/artifact/9AmCs1xuc7ZZ6K86o39MuH
+- First UI canvas (all early directions, Material 3 C1 page): https://claude.ai/code/artifact/f518f449-4ed1-41a2-baf6-7e595fbddc37
 - Build plan doc: https://claude.ai/artifact/66Sc3XXxVpnBNihWpMShTq
