@@ -33,7 +33,7 @@
             android:letterSpacing="0.03"
             android:maxLines="1"
             android:textAllCaps="true"
-            android:textColor="@color/ink"
+            android:textColor="?attr/rcText"
             android:textSize="22sp" />
 
         <ImageView
@@ -41,7 +41,7 @@
             android:layout_height="22dp"
             android:importantForAccessibility="no"
             android:src="@drawable/ic_arrow_forward"
-            android:tint="@color/signal" />
+            android:tint="?attr/rcAccent" />
     </LinearLayout>
 
     <View

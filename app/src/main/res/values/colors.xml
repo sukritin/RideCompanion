@@ -1,23 +1,78 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Material 3 dark tonal palette from one green seed (design "Material 3 — C1"). -->
+<!-- The three looks (docs/design/brand.md). Only themes.xml reads these; everything else uses ?attr/rc…. -->
 <resources>
-    <color name="surface">#111411</color>
-    <color name="on_surface">#E1E4DC</color>
-    <color name="on_surface_variant">#C2C8BD</color>
-    <color name="primary">#8DD88C</color>
-    <color name="primary_container">#10521D</color>
-
-    <!-- Brand: instrument cluster meets the open road (docs/design/brand.md). -->
-    <color name="asphalt">#0E100F</color>
-    <color name="tank">#151A16</color>
-    <color name="lane">#343B35</color>
-    <color name="signal">#8DD88C</color>
-    <color name="on_signal">#0A2A10</color>
-    <color name="highway">#0F5B33</color>
-    <color name="sign_border">#DDEBE1</color>
-    <color name="indicator">#F2B33D</color>
-    <color name="brake">#FF8A80</color>
-    <color name="brake_text">#FFB4AB</color>
-    <color name="ink">#F1F4EE</color>
-    <color name="ink_muted">#A7AFA4</color>
+    <!-- Classic -->
+    <color name="classic_bg">#0E100F</color>
+    <color name="classic_surface">#151A16</color>
+    <color name="classic_surfacestroke">#262C27</color>
+    <color name="classic_outline">#343B35</color>
+    <color name="classic_accent">#8DD88C</color>
+    <color name="classic_onaccent">#0A2A10</color>
+    <color name="classic_accentsoft">#172017</color>
+    <color name="classic_text">#F1F4EE</color>
+    <color name="classic_textmuted">#A7AFA4</color>
+    <color name="classic_board">#0F5B33</color>
+    <color name="classic_boardborder">#DDEBE1</color>
+    <color name="classic_onboard">#FFFFFF</color>
+    <color name="classic_onboardmuted">#D9FFFFFF</color>
+    <color name="classic_warn">#F2B33D</color>
+    <color name="classic_danger">#FF8A80</color>
+    <color name="classic_dangertext">#FFB4AB</color>
+    <color name="classic_ripple">#26FFFFFF</color>
+    <color name="classic_ignitiondisc">#151A16</color>
+    <color name="classic_ignitiontrack">#262C27</color>
+    <color name="classic_ignitionring">#8DD88C</color>
+    <color name="classic_ignitionicon">#8DD88C</color>
+    <color name="classic_ignitionsub">#A7AFA4</color>
+    <color name="classic_ignitiontext">#F1F4EE</color>
+    <!-- Daylight -->
+    <color name="daylight_bg">#F4F1EA</color>
+    <color name="daylight_surface">#FFFFFF</color>
+    <color name="daylight_surfacestroke">#D9D3C6</color>
+    <color name="daylight_outline">#BDB5A5</color>
+    <color name="daylight_accent">#F0561A</color>
+    <color name="daylight_onaccent">#FFFFFF</color>
+    <color name="daylight_accentsoft">#FDE7DC</color>
+    <color name="daylight_text">#16181B</color>
+    <color name="daylight_textmuted">#585C63</color>
+    <color name="daylight_board">#FFFFFF</color>
+    <color name="daylight_boardborder">#16181B</color>
+    <color name="daylight_onboard">#16181B</color>
+    <color name="daylight_onboardmuted">#585C63</color>
+    <color name="daylight_warn">#B86E00</color>
+    <color name="daylight_danger">#C8321F</color>
+    <color name="daylight_dangertext">#B42318</color>
+    <color name="daylight_ripple">#1F000000</color>
+    <color name="daylight_ignitiondisc">#F0561A</color>
+    <color name="daylight_ignitiontrack">#D9D3C6</color>
+    <color name="daylight_ignitionring">#16181B</color>
+    <color name="daylight_ignitionicon">#FFFFFF</color>
+    <color name="daylight_ignitionsub">#F2FFFFFF</color>
+    <color name="daylight_ignitiontext">#FFFFFF</color>
+    <!-- Night -->
+    <color name="night_bg">#0B0B0C</color>
+    <color name="night_surface">#161513</color>
+    <color name="night_surfacestroke">#2A2824</color>
+    <color name="night_outline">#3A372F</color>
+    <color name="night_accent">#FFB020</color>
+    <color name="night_onaccent">#1A1206</color>
+    <color name="night_accentsoft">#241C0C</color>
+    <color name="night_text">#F3EEE4</color>
+    <color name="night_textmuted">#9C968A</color>
+    <color name="night_board">#161513</color>
+    <color name="night_boardborder">#FFB020</color>
+    <color name="night_onboard">#FFB020</color>
+    <color name="night_onboardmuted">#9C968A</color>
+    <color name="night_warn">#FF8A3D</color>
+    <color name="night_danger">#FF5A4E</color>
+    <color name="night_dangertext">#FF8A80</color>
+    <color name="night_ripple">#26FFFFFF</color>
+    <color name="night_ignitiondisc">#161513</color>
+    <color name="night_ignitiontrack">#2A2824</color>
+    <color name="night_ignitionring">#FFB020</color>
+    <color name="night_ignitionicon">#FFB020</color>
+    <color name="night_ignitionsub">#9C968A</color>
+    <color name="night_ignitiontext">#FFB020</color>
+    <!-- App icon background (unchanged by the look) -->
+    <color name="launcher_background">#10521D</color>
 </resources>

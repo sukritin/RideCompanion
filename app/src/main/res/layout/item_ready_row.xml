@@ -17,7 +17,7 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/barlow_condensed_semibold"
             android:letterSpacing="0.12"
-            android:textColor="@color/ink_muted"
+            android:textColor="?attr/rcTextMuted"
             android:textSize="14sp" />
 
         <TextView
@@ -28,7 +28,7 @@
             android:ellipsize="end"
             android:fontFamily="@font/barlow_semibold"
             android:maxLines="1"
-            android:textColor="@color/ink"
+            android:textColor="?attr/rcText"
             android:textSize="17sp" />
 
         <ImageView

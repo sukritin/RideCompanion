@@ -3,7 +3,7 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:left="-4dp" android:right="-4dp" android:top="-4dp">
         <shape android:shape="rectangle">
-            <stroke android:width="2dp" android:color="@color/lane" android:dashWidth="8dp" android:dashGap="6dp" />
+            <stroke android:width="2dp" android:color="?attr/rcOutline" android:dashWidth="8dp" android:dashGap="6dp" />
         </shape>
     </item>
 </layer-list>

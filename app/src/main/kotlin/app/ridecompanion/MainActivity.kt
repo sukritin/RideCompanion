@@ -33,6 +33,9 @@ import kotlinx.coroutines.flow.onEach
  */
 class MainActivity : AppCompatActivity() {
 
+    /** The look this screen was drawn in. */
+    private var appliedTheme = 0
+
     private lateinit var binding: ActivityMainBinding
     private lateinit var settings: RideSettings
     private val navigation by lazy { GoogleMapsNavigation(this) }
@@ -50,6 +53,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        appliedTheme = Looks.theme(this)
+        setTheme(appliedTheme)
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         settings = RideSettings(this)
@@ -80,6 +85,8 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
+        // The look was changed in the Garage: redraw in it.
+        if (Looks.theme(this) != appliedTheme) recreate()
         registerReceiver(batteryReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
         getSystemService(AudioManager::class.java).registerAudioDeviceCallback(audioCallback, null)
         RideScreens.started(this)
@@ -164,7 +171,7 @@ class MainActivity : AppCompatActivity() {
             else -> null
         }
         binding.subtitle.setText(warning ?: R.string.all_green)
-        binding.subtitle.setTextColor(getColor(if (warning == null) R.color.signal else R.color.indicator))
+        binding.subtitle.setTextColor(themeColor(if (warning == null) R.attr.rcAccent else R.attr.rcWarn))
 
         row(0, R.string.label_helmet, helmet ?: getString(R.string.not_connected), ok = helmet != null)
         row(1, R.string.label_gps, getString(if (gps) R.string.gps_on else R.string.gps_off_short), ok = gps)
@@ -173,7 +180,7 @@ class MainActivity : AppCompatActivity() {
 
         val ready = listOf(access, helmet != null, gps, !batteryLow).count { it }
         binding.ignition.progress = ready / 4f
-        binding.ignition.ringColor = getColor(if (warning == null) R.color.signal else R.color.indicator)
+        binding.ignition.ringColor = themeColor(if (warning == null) R.attr.rcIgnitionRing else R.attr.rcWarn)
         binding.ignition.contentDescription = getString(R.string.start_ride_desc)
         binding.ignitionIcon.setImageResource(R.drawable.ic_power)
         binding.ignitionLabel.setText(R.string.ride)
@@ -195,7 +202,7 @@ class MainActivity : AppCompatActivity() {
 
         binding.title.setText(R.string.on_the_road)
         binding.subtitle.text = rideDuration()
-        binding.subtitle.setTextColor(getColor(R.color.signal))
+        binding.subtitle.setTextColor(themeColor(R.attr.rcAccent))
 
         row(0, R.string.label_next, nav?.let { listOf(it.nextStep, it.road).filter(String::isNotBlank).joinToString(" · ") }
             ?: getString(R.string.free_ride), ok = true)
@@ -204,7 +211,7 @@ class MainActivity : AppCompatActivity() {
         row(3, R.string.label_helmet, helmet ?: getString(R.string.not_connected), ok = helmet != null)
 
         binding.ignition.progress = 1f
-        binding.ignition.ringColor = getColor(R.color.signal)
+        binding.ignition.ringColor = themeColor(R.attr.rcIgnitionRing)
         binding.ignition.contentDescription = getString(R.string.back_to_map_desc)
         binding.ignitionIcon.setImageResource(R.drawable.ic_map)
         binding.ignitionLabel.setText(R.string.map)

@@ -30,12 +30,13 @@ class GarageActivity : AppCompatActivity() {
     private var safety = SafetyLevel.GENTLE
     private var tab = 0
 
-    private val tabs by lazy { listOf(binding.tabPlaces, binding.tabCrew, binding.tabSafety, binding.tabAccess) }
+    private val tabs by lazy { listOf(binding.tabPlaces, binding.tabCrew, binding.tabSafety, binding.tabLook, binding.tabAccess) }
     private val sections by lazy {
-        listOf(binding.placesSection, binding.crewSection, binding.safetySection, binding.accessSection)
+        listOf(binding.placesSection, binding.crewSection, binding.safetySection, binding.lookSection, binding.accessSection)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(Looks.theme(this))
         super.onCreate(savedInstanceState)
         binding = ActivityGarageBinding.inflate(layoutInflater)
         settings = RideSettings(this)
@@ -51,7 +52,7 @@ class GarageActivity : AppCompatActivity() {
         binding.back.setOnClickListener { finish() }
 
         // Opens on Access while something is still missing, otherwise on Places.
-        tab = savedInstanceState?.getInt(STATE_TAB) ?: if (Readiness.accessComplete(this)) 0 else 3
+        tab = savedInstanceState?.getInt(STATE_TAB) ?: if (Readiness.accessComplete(this)) 0 else 4
         tabs.forEachIndexed { i, t -> t.setOnClickListener { showTab(i) } }
         showTab(tab)
 
@@ -74,6 +75,8 @@ class GarageActivity : AppCompatActivity() {
             chip.setOnClickListener { safety = level; settings.safetyLevel = level; showSafety() }
         }
         showSafety()
+
+        wireLooks()
 
         binding.homeInput.setText(settings.home)
         binding.officeInput.setText(settings.office)
@@ -130,8 +133,31 @@ class GarageActivity : AppCompatActivity() {
     private fun renderAccessState(state: TextView, granted: Boolean) {
         state.setText(if (granted) R.string.access_on else R.string.access_allow)
         state.setBackgroundResource(if (granted) R.drawable.bg_chip_outline else R.drawable.bg_signal_pill)
-        state.setTextColor(getColor(if (granted) R.color.ink else R.color.on_signal))
+        state.setTextColor(themeColor(if (granted) R.attr.rcText else R.attr.rcOnAccent))
         state.setCompoundDrawablesRelativeWithIntrinsicBounds(if (granted) R.drawable.dot_signal else 0, 0, 0, 0)
+    }
+
+    // ---- Look: picking one redraws the Garage in it straight away ----
+
+    private fun wireLooks() {
+        val tiles = mapOf(
+            Look.AUTO to (binding.lookAuto to binding.lookAutoTick),
+            Look.DAYLIGHT to (binding.lookDaylight to binding.lookDaylightTick),
+            Look.NIGHT to (binding.lookNight to binding.lookNightTick),
+            Look.CLASSIC to (binding.lookClassic to binding.lookClassicTick),
+        )
+        val current = settings.look
+        tiles.forEach { (look, views) ->
+            val (tile, tick) = views
+            tile.isSelected = look == current
+            tick.visibility = if (look == current) View.VISIBLE else View.INVISIBLE
+            tile.setOnClickListener {
+                if (look == settings.look) return@setOnClickListener
+                val before = Looks.theme(this)
+                settings.look = look
+                if (Looks.theme(this) != before) recreate() else wireLooks()
+            }
+        }
     }
 
     // ---- Places: the sign board is the text field ----

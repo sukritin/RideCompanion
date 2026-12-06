@@ -18,7 +18,7 @@
         android:importantForAccessibility="no"
         android:padding="11dp"
         android:src="@drawable/ic_music_note"
-        android:tint="@color/on_signal" />
+        android:tint="?attr/rcOnAccent" />
 
     <LinearLayout
         android:layout_width="wrap_content"
@@ -31,7 +31,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/now_in_helmet"
-            android:textColor="@color/signal"
+            android:textColor="?attr/rcAccent"
             android:textSize="12sp" />
 
         <TextView
@@ -42,7 +42,7 @@
             android:fontFamily="@font/barlow_bold"
             android:maxWidth="260dp"
             android:maxLines="1"
-            android:textColor="@color/ink"
+            android:textColor="?attr/rcText"
             android:textSize="17sp" />
 
         <TextView
@@ -53,7 +53,7 @@
             android:fontFamily="@font/barlow_medium"
             android:maxWidth="260dp"
             android:maxLines="1"
-            android:textColor="@color/ink_muted"
+            android:textColor="?attr/rcTextMuted"
             android:textSize="13sp" />
     </LinearLayout>
 </LinearLayout>

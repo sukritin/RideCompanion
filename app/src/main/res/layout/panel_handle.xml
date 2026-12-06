@@ -21,6 +21,6 @@
             android:layout_gravity="center"
             android:importantForAccessibility="no"
             android:src="@drawable/ic_chevron_right"
-            android:tint="@color/signal" />
+            android:tint="?attr/rcAccent" />
     </FrameLayout>
 </FrameLayout>

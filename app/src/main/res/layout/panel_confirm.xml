@@ -3,7 +3,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/asphalt"
+    android:background="?attr/rcBg"
     android:orientation="vertical"
     android:paddingStart="16dp"
     android:paddingTop="10dp"
@@ -30,7 +30,7 @@
             android:importantForAccessibility="no"
             android:padding="11dp"
             android:src="@drawable/ic_arrow_up"
-            android:tint="@android:color/white" />
+            android:tint="?attr/rcOnBoard" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -54,7 +54,7 @@
                 android:layout_marginTop="4dp"
                 android:fontFamily="@font/barlow_medium"
                 android:text="@string/two_wheeler_route"
-                android:textColor="@color/ink_muted"
+                android:textColor="?attr/rcTextMuted"
                 android:textSize="13sp" />
         </LinearLayout>
     </LinearLayout>
@@ -79,7 +79,7 @@
             android:layout_height="28dp"
             android:importantForAccessibility="no"
             android:src="@drawable/ic_navigation"
-            android:tint="@color/on_signal" />
+            android:tint="?attr/rcOnAccent" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -88,7 +88,7 @@
             android:fontFamily="@font/barlow_condensed_extrabold"
             android:letterSpacing="0.06"
             android:text="@string/ride_there"
-            android:textColor="@color/on_signal"
+            android:textColor="?attr/rcOnAccent"
             android:textSize="30sp" />
     </LinearLayout>
 </LinearLayout>

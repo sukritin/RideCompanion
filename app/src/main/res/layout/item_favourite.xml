@@ -20,7 +20,7 @@
         android:background="@drawable/bg_avatar_ring"
         android:fontFamily="@font/barlow_condensed_bold"
         android:gravity="center"
-        android:textColor="@color/signal"
+        android:textColor="?attr/rcAccent"
         android:textSize="18sp" />
 
     <TextView
@@ -32,6 +32,6 @@
         android:ellipsize="end"
         android:fontFamily="@font/barlow_bold"
         android:maxLines="1"
-        android:textColor="@color/ink"
+        android:textColor="?attr/rcText"
         android:textSize="15sp" />
 </LinearLayout>

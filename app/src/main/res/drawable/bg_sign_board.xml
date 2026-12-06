@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Highway sign: green board, white border inset from the edge. Places to ride to. -->
-<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#33FFFFFF">
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="?attr/rcRipple">
     <item>
         <layer-list>
             <item>
                 <shape android:shape="rectangle">
-                    <solid android:color="@color/highway" />
+                    <solid android:color="?attr/rcBoard" />
                     <corners android:radius="14dp" />
                 </shape>
             </item>
             <item android:bottom="3dp" android:left="3dp" android:right="3dp" android:top="3dp">
                 <shape android:shape="rectangle">
-                    <stroke android:width="2dp" android:color="@color/sign_border" />
+                    <stroke android:width="2dp" android:color="?attr/rcBoardBorder" />
                     <corners android:radius="11dp" />
                 </shape>
             </item>

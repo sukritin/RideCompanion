@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- End ride: brake-light outline. -->
-<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#33FF8A80">
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="?attr/rcRipple">
     <item>
         <shape android:shape="rectangle">
             <solid android:color="@android:color/transparent" />
-            <stroke android:width="2dp" android:color="@color/brake" />
+            <stroke android:width="2dp" android:color="?attr/rcDanger" />
             <corners android:radius="100dp" />
         </shape>
     </item>

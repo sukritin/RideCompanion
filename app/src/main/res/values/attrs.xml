@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colour roles every look fills in (Looks.kt picks the look). Layouts use ?attr/…, never a colour directly. -->
+<resources>
+    <!-- Screen and panel background -->
+    <attr name="rcBg" format="color" />
+    <!-- Cards -->
+    <attr name="rcSurface" format="color" />
+    <!-- Card edge -->
+    <attr name="rcSurfaceStroke" format="color" />
+    <!-- Outlines, lane dashes -->
+    <attr name="rcOutline" format="color" />
+    <!-- The one accent: main actions, lit lamps -->
+    <attr name="rcAccent" format="color" />
+    <!-- Text and icons on the accent -->
+    <attr name="rcOnAccent" format="color" />
+    <!-- Fill behind a selected item -->
+    <attr name="rcAccentSoft" format="color" />
+    <!-- Main text -->
+    <attr name="rcText" format="color" />
+    <!-- Labels and secondary text -->
+    <attr name="rcTextMuted" format="color" />
+    <!-- Place boards and the route sign -->
+    <attr name="rcBoard" format="color" />
+    <!-- Board edge -->
+    <attr name="rcBoardBorder" format="color" />
+    <!-- Text on a board -->
+    <attr name="rcOnBoard" format="color" />
+    <!-- Secondary text on a board -->
+    <attr name="rcOnBoardMuted" format="color" />
+    <!-- Needs attention (missing helmet, low battery) -->
+    <attr name="rcWarn" format="color" />
+    <!-- End ride, decline -->
+    <attr name="rcDanger" format="color" />
+    <!-- Text in danger buttons -->
+    <attr name="rcDangerText" format="color" />
+    <!-- Press ripple -->
+    <attr name="rcRipple" format="color" />
+    <!-- RIDE button centre -->
+    <attr name="rcIgnitionDisc" format="color" />
+    <!-- Unlit ticks around it -->
+    <attr name="rcIgnitionTrack" format="color" />
+    <!-- Lit ticks and rim -->
+    <attr name="rcIgnitionRing" format="color" />
+    <!-- RIDE label -->
+    <attr name="rcIgnitionText" format="color" />
+    <!-- Icon (and call initial) on the RIDE disc -->
+    <attr name="rcIgnitionIcon" format="color" />
+    <!-- Small line under RIDE -->
+    <attr name="rcIgnitionSub" format="color" />
+</resources>

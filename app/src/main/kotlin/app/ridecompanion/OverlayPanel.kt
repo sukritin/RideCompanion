@@ -61,7 +61,10 @@ class OverlayPanel(
 
     private val windowManager = context.getSystemService(WindowManager::class.java)
     // Services have no theme; wrap so layouts get the Ride Companion look.
-    private val themed = ContextThemeWrapper(context, R.style.Theme_RideCompanion)
+    private val themed = ContextThemeWrapper(context, Looks.theme(context))
+
+    /** The look this panel was built in; the service rebuilds the panel when the rider's look changes. */
+    val theme = Looks.theme(context)
     private val inflater = LayoutInflater.from(themed)
     private val root = PanelRoot(themed, ::onGesture, ::onOutsideTap, ::onAnyTouch)
 
@@ -238,11 +241,11 @@ class OverlayPanel(
         s.speedText.text = speed
         s.audioChip.setText(if (status.headsetConnected) R.string.headset_on else R.string.headset_off)
         s.audioChip.compoundDrawableTintList = ColorStateList.valueOf(
-            context.getColor(if (status.headsetConnected) R.color.signal else R.color.indicator),
+            themed.themeColor(if (status.headsetConnected) R.attr.rcAccent else R.attr.rcWarn),
         )
         s.batteryChip.text = status.batteryPercent?.let { "$it%" } ?: context.getString(R.string.no_value)
         s.batteryChip.compoundDrawableTintList = ColorStateList.valueOf(
-            context.getColor(if ((status.batteryPercent ?: 100) <= 20) R.color.indicator else R.color.signal),
+            themed.themeColor(if ((status.batteryPercent ?: 100) <= 20) R.attr.rcWarn else R.attr.rcAccent),
         )
         headers.forEach { it.speedText.text = speed }
         renderCallSubtitle()
@@ -502,7 +505,7 @@ class OverlayPanel(
             )
             row.icon.setBackgroundResource(if (saved) R.drawable.bg_sign_icon else R.drawable.bg_box_outline)
             row.icon.imageTintList = ColorStateList.valueOf(
-                context.getColor(if (saved) android.R.color.white else R.color.ink_muted),
+                themed.themeColor(if (saved) R.attr.rcOnBoard else R.attr.rcTextMuted),
             )
             row.row.setOnClickListener { openConfirm(place.destination) }
             whereTo.placesList.addView(row.root)

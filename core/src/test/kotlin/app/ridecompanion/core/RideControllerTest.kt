@@ -84,7 +84,11 @@ class RideControllerTest {
         val ringing = CallState.Ringing(Caller("Rahul", null))
         assertEquals(RideAction.DeclineCall, GestureMap.actionFor(PanelGesture.SWIPE_DOWN, ringing))
         assertEquals(null, GestureMap.actionFor(PanelGesture.SWIPE_DOWN, CallState.Idle))
-        assertEquals(RideAction.NextTrack, GestureMap.actionFor(PanelGesture.SWIPE_LEFT, CallState.Idle))
+    }
+
+    @Test fun `swipe right is next track, swipe left is previous`() {
+        assertEquals(RideAction.NextTrack, GestureMap.actionFor(PanelGesture.SWIPE_RIGHT, CallState.Idle))
+        assertEquals(RideAction.PreviousTrack, GestureMap.actionFor(PanelGesture.SWIPE_LEFT, CallState.Idle))
     }
 
     @Test fun `swipes do not change track during a call`() {

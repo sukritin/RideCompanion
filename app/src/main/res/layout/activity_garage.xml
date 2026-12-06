@@ -3,7 +3,7 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/asphalt"
+    android:background="?attr/rcBg"
     android:fitsSystemWindows="true">
 
     <LinearLayout
@@ -36,7 +36,7 @@
                     android:background="@drawable/bg_oval_ripple"
                     android:contentDescription="@string/back"
                     android:src="@drawable/ic_arrow_back"
-                    android:tint="@color/ink" />
+                    android:tint="?attr/rcText" />
 
                 <TextView
                     style="@style/Ride.Glance"
@@ -64,6 +64,12 @@
                 style="@style/Ride.GarageTab"
                 android:drawableStart="@drawable/ic_shield"
                 android:text="@string/tab_safety" />
+
+            <TextView
+                android:id="@+id/tabLook"
+                style="@style/Ride.GarageTab"
+                android:drawableStart="@drawable/ic_palette"
+                android:text="@string/tab_look" />
 
             <TextView
                 android:id="@+id/tabAccess"
@@ -111,7 +117,7 @@
                     android:layout_marginBottom="14dp"
                     android:fontFamily="@font/barlow_medium"
                     android:text="@string/places_sub"
-                    android:textColor="@color/ink_muted"
+                    android:textColor="?attr/rcTextMuted"
                     android:textSize="14sp" />
 
                 <LinearLayout
@@ -140,7 +146,7 @@
                             android:includeFontPadding="false"
                             android:letterSpacing="0.04"
                             android:text="@string/place_home_caps"
-                            android:textColor="@android:color/white"
+                            android:textColor="?attr/rcOnBoard"
                             android:textSize="28sp" />
 
                         <EditText
@@ -155,8 +161,8 @@
                             android:inputType="textPostalAddress"
                             android:maxLines="1"
                             android:padding="0dp"
-                            android:textColor="@android:color/white"
-                            android:textColorHint="#B3FFFFFF"
+                            android:textColor="?attr/rcOnBoard"
+                            android:textColorHint="?attr/rcOnBoardMuted"
                             android:textSize="15sp" />
                     </LinearLayout>
 
@@ -166,7 +172,7 @@
                         android:layout_marginStart="12dp"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_edit"
-                        android:tint="@android:color/white" />
+                        android:tint="?attr/rcOnBoard" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -195,7 +201,7 @@
                             android:includeFontPadding="false"
                             android:letterSpacing="0.04"
                             android:text="@string/place_office_caps"
-                            android:textColor="@android:color/white"
+                            android:textColor="?attr/rcOnBoard"
                             android:textSize="28sp" />
 
                         <EditText
@@ -210,8 +216,8 @@
                             android:inputType="textPostalAddress"
                             android:maxLines="1"
                             android:padding="0dp"
-                            android:textColor="@android:color/white"
-                            android:textColorHint="#B3FFFFFF"
+                            android:textColor="?attr/rcOnBoard"
+                            android:textColorHint="?attr/rcOnBoardMuted"
                             android:textSize="15sp" />
                     </LinearLayout>
 
@@ -221,7 +227,7 @@
                         android:layout_marginStart="12dp"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_edit"
-                        android:tint="@android:color/white" />
+                        android:tint="?attr/rcOnBoard" />
                 </LinearLayout>
 
                 <TextView
@@ -229,7 +235,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/barlow_medium"
                     android:text="@string/recents_on_their_own"
-                    android:textColor="@color/ink_muted"
+                    android:textColor="?attr/rcTextMuted"
                     android:textSize="13sp" />
 
             </LinearLayout>
@@ -255,7 +261,7 @@
                     android:layout_marginBottom="14dp"
                     android:fontFamily="@font/barlow_medium"
                     android:text="@string/crew_sub"
-                    android:textColor="@color/ink_muted"
+                    android:textColor="?attr/rcTextMuted"
                     android:textSize="14sp" />
 
                 <include android:id="@+id/favSlot1" layout="@layout/item_favourite_slot" />
@@ -297,7 +303,7 @@
                     android:layout_marginBottom="14dp"
                     android:fontFamily="@font/barlow_medium"
                     android:text="@string/safety_sub"
-                    android:textColor="@color/ink_muted"
+                    android:textColor="?attr/rcTextMuted"
                     android:textSize="14sp" />
 
                 <LinearLayout
@@ -336,7 +342,7 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/barlow_medium"
                             android:text="@string/safety_off_desc"
-                            android:textColor="@color/ink_muted"
+                            android:textColor="?attr/rcTextMuted"
                             android:textSize="13sp" />
                     </LinearLayout>
 
@@ -346,7 +352,7 @@
                         android:layout_height="24dp"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_check"
-                        android:tint="@color/signal"
+                        android:tint="?attr/rcAccent"
                         android:visibility="invisible" />
                 </LinearLayout>
 
@@ -386,7 +392,7 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/barlow_medium"
                             android:text="@string/safety_gentle_desc"
-                            android:textColor="@color/ink_muted"
+                            android:textColor="?attr/rcTextMuted"
                             android:textSize="13sp" />
                     </LinearLayout>
 
@@ -396,7 +402,7 @@
                         android:layout_height="24dp"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_check"
-                        android:tint="@color/signal"
+                        android:tint="?attr/rcAccent"
                         android:visibility="invisible" />
                 </LinearLayout>
 
@@ -436,7 +442,7 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/barlow_medium"
                             android:text="@string/safety_strict_desc"
-                            android:textColor="@color/ink_muted"
+                            android:textColor="?attr/rcTextMuted"
                             android:textSize="13sp" />
                     </LinearLayout>
 
@@ -446,9 +452,346 @@
                         android:layout_height="24dp"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_check"
-                        android:tint="@color/signal"
+                        android:tint="?attr/rcAccent"
                         android:visibility="invisible" />
                 </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/lookSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/Ride.Glance"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tab_look_title"
+                    android:textSize="28sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="10dp"
+                    android:fontFamily="@font/barlow_medium"
+                    android:text="@string/look_sub"
+                    android:textColor="?attr/rcTextMuted"
+                    android:textSize="14sp" />
+
+                <GridLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="-4dp"
+                    android:layout_marginEnd="-4dp"
+                    android:columnCount="2">
+
+                    <LinearLayout
+                        android:id="@+id/lookAuto"
+                        android:layout_width="0dp"
+                        android:layout_height="104dp"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="4dp"
+                        android:background="@drawable/bg_source_chip"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <View
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_marginEnd="4dp"
+                                android:background="@drawable/swatch"
+                                android:backgroundTint="@color/daylight_bg" />
+                            <View
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_marginEnd="4dp"
+                                android:background="@drawable/swatch"
+                                android:backgroundTint="@color/night_bg" />
+                            <View
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_marginEnd="4dp"
+                                android:background="@drawable/swatch"
+                                android:backgroundTint="@color/daylight_accent" />
+                            <View
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_marginEnd="4dp"
+                                android:background="@drawable/swatch"
+                                android:backgroundTint="@color/night_accent" />
+
+                            <Space
+                                android:layout_width="0dp"
+                                android:layout_height="1dp"
+                                android:layout_weight="1" />
+
+                            <ImageView
+                                android:id="@+id/lookAutoTick"
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_check"
+                                android:tint="?attr/rcAccent"
+                                android:visibility="invisible" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:duplicateParentState="true"
+                            android:fontFamily="@font/barlow_condensed_bold"
+                            android:letterSpacing="0.04"
+                            android:text="@string/look_auto"
+                            android:textColor="@color/source_text"
+                            android:textSize="20sp" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/barlow_medium"
+                            android:maxLines="1"
+                            android:text="@string/look_auto_desc"
+                            android:textColor="?attr/rcTextMuted"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/lookDaylight"
+                        android:layout_width="0dp"
+                        android:layout_height="104dp"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="4dp"
+                        android:background="@drawable/bg_source_chip"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <View
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_marginEnd="4dp"
+                                android:background="@drawable/swatch"
+                                android:backgroundTint="@color/daylight_bg" />
+                            <View
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_marginEnd="4dp"
+                                android:background="@drawable/swatch"
+                                android:backgroundTint="@color/daylight_text" />
+                            <View
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_marginEnd="4dp"
+                                android:background="@drawable/swatch"
+                                android:backgroundTint="@color/daylight_accent" />
+
+                            <Space
+                                android:layout_width="0dp"
+                                android:layout_height="1dp"
+                                android:layout_weight="1" />
+
+                            <ImageView
+                                android:id="@+id/lookDaylightTick"
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_check"
+                                android:tint="?attr/rcAccent"
+                                android:visibility="invisible" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:duplicateParentState="true"
+                            android:fontFamily="@font/barlow_condensed_bold"
+                            android:letterSpacing="0.04"
+                            android:text="@string/look_daylight"
+                            android:textColor="@color/source_text"
+                            android:textSize="20sp" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/barlow_medium"
+                            android:maxLines="1"
+                            android:text="@string/look_daylight_desc"
+                            android:textColor="?attr/rcTextMuted"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/lookNight"
+                        android:layout_width="0dp"
+                        android:layout_height="104dp"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="4dp"
+                        android:background="@drawable/bg_source_chip"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <View
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_marginEnd="4dp"
+                                android:background="@drawable/swatch"
+                                android:backgroundTint="@color/night_bg" />
+                            <View
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_marginEnd="4dp"
+                                android:background="@drawable/swatch"
+                                android:backgroundTint="@color/night_surface" />
+                            <View
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_marginEnd="4dp"
+                                android:background="@drawable/swatch"
+                                android:backgroundTint="@color/night_accent" />
+
+                            <Space
+                                android:layout_width="0dp"
+                                android:layout_height="1dp"
+                                android:layout_weight="1" />
+
+                            <ImageView
+                                android:id="@+id/lookNightTick"
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_check"
+                                android:tint="?attr/rcAccent"
+                                android:visibility="invisible" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:duplicateParentState="true"
+                            android:fontFamily="@font/barlow_condensed_bold"
+                            android:letterSpacing="0.04"
+                            android:text="@string/look_night"
+                            android:textColor="@color/source_text"
+                            android:textSize="20sp" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/barlow_medium"
+                            android:maxLines="1"
+                            android:text="@string/look_night_desc"
+                            android:textColor="?attr/rcTextMuted"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/lookClassic"
+                        android:layout_width="0dp"
+                        android:layout_height="104dp"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="4dp"
+                        android:background="@drawable/bg_source_chip"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <View
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_marginEnd="4dp"
+                                android:background="@drawable/swatch"
+                                android:backgroundTint="@color/classic_bg" />
+                            <View
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_marginEnd="4dp"
+                                android:background="@drawable/swatch"
+                                android:backgroundTint="@color/classic_board" />
+                            <View
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_marginEnd="4dp"
+                                android:background="@drawable/swatch"
+                                android:backgroundTint="@color/classic_accent" />
+
+                            <Space
+                                android:layout_width="0dp"
+                                android:layout_height="1dp"
+                                android:layout_weight="1" />
+
+                            <ImageView
+                                android:id="@+id/lookClassicTick"
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_check"
+                                android:tint="?attr/rcAccent"
+                                android:visibility="invisible" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:duplicateParentState="true"
+                            android:fontFamily="@font/barlow_condensed_bold"
+                            android:letterSpacing="0.04"
+                            android:text="@string/look_classic"
+                            android:textColor="@color/source_text"
+                            android:textSize="20sp" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/barlow_medium"
+                            android:maxLines="1"
+                            android:text="@string/look_classic_desc"
+                            android:textColor="?attr/rcTextMuted"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                </GridLayout>
 
             </LinearLayout>
 
@@ -473,7 +816,7 @@
                     android:layout_marginBottom="14dp"
                     android:fontFamily="@font/barlow_medium"
                     android:text="@string/access_sub"
-                    android:textColor="@color/ink_muted"
+                    android:textColor="?attr/rcTextMuted"
                     android:textSize="14sp" />
 
                 <LinearLayout
@@ -502,7 +845,7 @@
                             android:letterSpacing="0.04"
                             android:text="@string/access_overlay"
                             android:textAllCaps="true"
-                            android:textColor="@color/ink"
+                            android:textColor="?attr/rcText"
                             android:textSize="20sp" />
 
                         <TextView
@@ -510,7 +853,7 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/barlow_medium"
                             android:text="@string/setup_grant_overlay"
-                            android:textColor="@color/ink_muted"
+                            android:textColor="?attr/rcTextMuted"
                             android:textSize="13sp" />
                     </LinearLayout>
 
@@ -559,7 +902,7 @@
                             android:letterSpacing="0.04"
                             android:text="@string/access_music"
                             android:textAllCaps="true"
-                            android:textColor="@color/ink"
+                            android:textColor="?attr/rcText"
                             android:textSize="20sp" />
 
                         <TextView
@@ -567,7 +910,7 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/barlow_medium"
                             android:text="@string/setup_grant_notifications"
-                            android:textColor="@color/ink_muted"
+                            android:textColor="?attr/rcTextMuted"
                             android:textSize="13sp" />
                     </LinearLayout>
 
@@ -616,7 +959,7 @@
                             android:letterSpacing="0.04"
                             android:text="@string/access_phone"
                             android:textAllCaps="true"
-                            android:textColor="@color/ink"
+                            android:textColor="?attr/rcText"
                             android:textSize="20sp" />
 
                         <TextView
@@ -624,7 +967,7 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/barlow_medium"
                             android:text="@string/setup_grant_phone"
-                            android:textColor="@color/ink_muted"
+                            android:textColor="?attr/rcTextMuted"
                             android:textSize="13sp" />
                     </LinearLayout>
 

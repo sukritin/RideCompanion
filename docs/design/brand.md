@@ -10,18 +10,27 @@ Decided 6 Dec 2026. Canvas with all options and the brand sheet: https://claude.
 - **Lane dashes:** dashed lane markings divide lists (`lane_dash`).
 - **Logo mark:** the navigation arrow with a dashed lane line through it (`ic_logo_mark`). Wordmark: RIDE COMPANION in Barlow Condensed Bold, wide letter spacing.
 
-## Colour (`res/values/colors.xml`)
+## Colour: three looks (`res/values/colors.xml`, `attrs.xml`, `themes.xml`)
 
-| Name | Hex | Use |
-| --- | --- | --- |
-| asphalt | `#0E100F` | Background |
-| tank | `#151A16` | Surfaces, the ignition disc |
-| lane | `#343B35` | Dividers, gauge track |
-| signal | `#8DD88C` | Go: RIDE ring, all-green status |
-| highway | `#0F5B33` | Sign boards (with `sign_border` `#DDEBE1`) |
-| indicator | `#F2B33D` | Heads-up: something to fix before the ride |
-| brake / brake_text | `#FF8A80` / `#FFB4AB` | End ride |
-| ink / ink_muted | `#F1F4EE` / `#A7AFA4` | Text |
+Layouts never name a colour; they use roles (`?attr/rc…`) and each look fills them in. The rider picks the look in
+Garage > Look; **Auto** (default) follows the phone's light / dark mode: Daylight in light mode, Night cluster in dark
+mode. Mockups: https://claude.ai/artifact/9AmCs1xuc7ZZ6K86o39MuH (decided 6 Dec 2026: Daylight, with Night cluster for
+dark mode and Classic kept).
+
+| Role | Daylight | Night cluster | Classic | Use |
+| --- | --- | --- | --- | --- |
+| rcBg | `#F4F1EA` | `#0B0B0C` | `#0E100F` | Background |
+| rcSurface | `#FFFFFF` | `#161513` | `#151A16` | Cards |
+| rcOutline | `#BDB5A5` | `#3A372F` | `#343B35` | Outlines, lane dashes |
+| rcAccent / rcOnAccent | `#F0561A` / white | `#FFB020` / `#1A1206` | `#8DD88C` / `#0A2A10` | Main actions, lit lamps |
+| rcBoard / rcBoardBorder / rcOnBoard | white / ink / ink | `#161513` / amber / amber | `#0F5B33` / `#DDEBE1` / white | Place boards, route sign |
+| rcWarn | `#B86E00` | `#FF8A3D` | `#F2B33D` | Something to fix before the ride |
+| rcDanger | `#C8321F` | `#FF5A4E` | `#FF8A80` | End ride, decline |
+| rcText / rcTextMuted | `#16181B` / `#585C63` | `#F3EEE4` / `#9C968A` | `#F1F4EE` / `#A7AFA4` | Text |
+| rcIgnition… | orange disc, ink ticks, white RIDE | dark disc, amber ticks and RIDE | dark disc, green ring | RIDE button |
+
+Why Daylight by day: dark screens wash out in Indian midday sun, and Google Maps is light by day, so a light panel sits
+with the map instead of cutting a black slab into it. Night cluster pairs with Maps' night mode and is easy on the eyes.
 
 ## Type
 

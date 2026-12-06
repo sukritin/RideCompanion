@@ -3,7 +3,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/asphalt"
+    android:background="?attr/rcBg"
     android:orientation="vertical"
     android:paddingStart="16dp"
     android:paddingTop="10dp"
@@ -32,7 +32,7 @@
             android:importantForAccessibility="no"
             android:padding="19dp"
             android:src="@drawable/ic_music_note"
-            android:tint="@color/on_signal" />
+            android:tint="?attr/rcOnAccent" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -59,7 +59,7 @@
                 android:ellipsize="end"
                 android:fontFamily="@font/barlow_medium"
                 android:maxLines="1"
-                android:textColor="@color/ink_muted"
+                android:textColor="?attr/rcTextMuted"
                 android:textSize="15sp" />
         </LinearLayout>
     </LinearLayout>
@@ -107,7 +107,7 @@
                 android:background="@drawable/bg_outline_pill"
                 android:contentDescription="@string/previous_track"
                 android:src="@drawable/ic_prev"
-                android:tint="@color/ink" />
+                android:tint="?attr/rcText" />
 
             <ImageButton
                 android:id="@+id/playButton"
@@ -119,7 +119,7 @@
                 android:background="@drawable/bg_signal_pill"
                 android:contentDescription="@string/play"
                 android:src="@drawable/ic_play"
-                android:tint="@color/on_signal" />
+                android:tint="?attr/rcOnAccent" />
 
             <ImageButton
                 android:id="@+id/nextButton"
@@ -128,7 +128,7 @@
                 android:background="@drawable/bg_outline_pill"
                 android:contentDescription="@string/next_track"
                 android:src="@drawable/ic_next"
-                android:tint="@color/ink" />
+                android:tint="?attr/rcText" />
         </LinearLayout>
 
     <LinearLayout

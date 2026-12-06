@@ -129,4 +129,15 @@
     <string name="access_on">ON</string>
     <string name="access_allow">ALLOW</string>
     <string name="add_to_crew">Add a rider</string>
+    <string name="tab_look">LOOK</string>
+    <string name="tab_look_title">Look</string>
+    <string name="look_sub">Auto follows the phone\'s own light and dark mode.</string>
+    <string name="look_auto">AUTO</string>
+    <string name="look_auto_desc">Daylight by day, Night cluster in dark mode</string>
+    <string name="look_daylight">DAYLIGHT</string>
+    <string name="look_daylight_desc">Warm white and orange. Best in full sun.</string>
+    <string name="look_night">NIGHT CLUSTER</string>
+    <string name="look_night_desc">Black and amber, easy on the eyes.</string>
+    <string name="look_classic">CLASSIC</string>
+    <string name="look_classic_desc">The original green and black.</string>
 </resources>

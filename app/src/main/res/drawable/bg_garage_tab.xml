@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Garage rail tab: selected gets the signal border on a dark green fill. -->
-<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#26FFFFFF">
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="?attr/rcRipple">
     <item>
         <selector>
             <item android:state_selected="true">
                 <shape android:shape="rectangle">
-                    <solid android:color="#172017" />
-                    <stroke android:width="2dp" android:color="@color/signal" />
+                    <solid android:color="?attr/rcAccentSoft" />
+                    <stroke android:width="2dp" android:color="?attr/rcAccent" />
                     <corners android:radius="16dp" />
                 </shape>
             </item>

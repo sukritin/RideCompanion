@@ -40,6 +40,10 @@ class RideSettings(context: Context) {
         get() = prefs.getString("office", "").orEmpty()
         set(value) = prefs.edit().putString("office", value.trim()).apply()
 
+    var look: Look
+        get() = runCatching { Look.valueOf(prefs.getString("look", null).orEmpty()) }.getOrDefault(Look.AUTO)
+        set(value) = prefs.edit().putString("look", value.name).apply()
+
     var safetyLevel: SafetyLevel
         get() = runCatching { SafetyLevel.valueOf(prefs.getString("safety", null).orEmpty()) }
             .getOrDefault(SafetyLevel.GENTLE)

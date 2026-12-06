@@ -21,8 +21,10 @@ import app.ridecompanion.core.CallState
 import app.ridecompanion.core.RideController
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 
@@ -39,6 +41,11 @@ class RideService : Service() {
     private lateinit var speaker: TtsSpeaker
     private lateinit var status: RideStatus
     private lateinit var panel: OverlayPanel
+    private lateinit var controller: RideController
+    private lateinit var settings: RideSettings
+    private var panelFeed: Job? = null
+    /** One of Ride Companion's own screens is open: keep the panel off it. */
+    private var stepAside = false
     private lateinit var navigation: GoogleMapsNavigation
     private var lastCallState: CallState = CallState.Idle
     private val handler = Handler(Looper.getMainLooper())
@@ -59,7 +66,7 @@ class RideService : Service() {
         // Restarted by the system after the overlay permission was taken away: nothing to show, so stop.
         if (!Settings.canDrawOverlays(this)) { stopSelf(); return }
 
-        val settings = RideSettings(this)
+        settings = RideSettings(this)
         navigation = GoogleMapsNavigation(this)
         media = MediaSessionControl(this, onPlayerOpened = { bringMapsBack(PLAYER_OPEN_MS) })
         calls = TelecomCallControl(this, onDialling = {
@@ -71,22 +78,39 @@ class RideService : Service() {
         })
         speaker = TtsSpeaker(this)
         status = RideStatus(this)
-        val controller = RideController(navigation, media, calls, speaker)
+        controller = RideController(navigation, media, calls, speaker)
 
-        panel = OverlayPanel(this, controller, settings, ::endRide)
-        showPanelIfLandscape(resources.configuration)
-
-        media.nowPlaying.onEach(panel::renderNowPlaying).launchIn(scope)
-        media.sources.onEach(panel::renderSources).launchIn(scope)
         calls.callState.onEach { state ->
-            panel.renderCall(state)
             // The phone's own call screen takes over when a call connects; the ride keeps Maps in front and
             // handles the call from the panel's call card.
             if (state is CallState.Active && lastCallState !is CallState.Active) bringMapsBack(CALL_SCREEN_MS)
             lastCallState = state
         }.launchIn(scope)
-        navigation.status.onEach(panel::renderNavigation).launchIn(scope)
-        status.state.onEach(panel::renderStatus).launchIn(scope)
+        buildPanel()
+    }
+
+    /**
+     * Builds the panel in the rider's current look and feeds it. Every input is a StateFlow, so a rebuilt panel
+     * starts from the latest track, call, route and status.
+     */
+    private fun buildPanel() {
+        panelFeed?.cancel()
+        if (::panel.isInitialized) panel.hide()
+        val p = OverlayPanel(this, controller, settings, ::endRide)
+        panel = p
+        panelFeed = scope.launch {
+            media.nowPlaying.onEach(p::renderNowPlaying).launchIn(this)
+            media.sources.onEach(p::renderSources).launchIn(this)
+            calls.callState.onEach(p::renderCall).launchIn(this)
+            navigation.status.onEach(p::renderNavigation).launchIn(this)
+            status.state.onEach(p::renderStatus).launchIn(this)
+        }
+        showPanelIfLandscape(resources.configuration)
+    }
+
+    /** The look changed (Garage, or the phone went light / dark with Auto): rebuild the panel in it. */
+    private fun rebuildIfLookChanged() {
+        if (::panel.isInitialized && panel.theme != Looks.theme(this)) buildPanel()
     }
 
     /** Runs every time the ride is started, so pick up setup changes and newly granted access. */
@@ -94,8 +118,13 @@ class RideService : Service() {
         if (!::panel.isInitialized) return START_NOT_STICKY
         // Ride Companion's own screen is open: the handle would sit on top of it, so step aside meanwhile.
         when (intent?.action) {
-            ACTION_HIDE_PANEL -> { panel.hide(); return START_STICKY }
-            ACTION_SHOW_PANEL -> { showPanelIfLandscape(resources.configuration); return START_STICKY }
+            ACTION_HIDE_PANEL -> { stepAside = true; panel.hide(); return START_STICKY }
+            ACTION_SHOW_PANEL -> {
+                stepAside = false
+                rebuildIfLookChanged()
+                showPanelIfLandscape(resources.configuration)
+                return START_STICKY
+            }
         }
         panel.refreshSettings()
         media.start()
@@ -106,12 +135,14 @@ class RideService : Service() {
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        if (::panel.isInitialized) showPanelIfLandscape(newConfig)
+        if (!::panel.isInitialized) return
+        rebuildIfLookChanged()
+        showPanelIfLandscape(newConfig)
     }
 
     /** The panel is designed for a landscape mount; upright it would cover most of the screen, so it steps aside. */
     private fun showPanelIfLandscape(config: Configuration) {
-        if (config.orientation == Configuration.ORIENTATION_LANDSCAPE) panel.show() else panel.hide()
+        if (!stepAside && config.orientation == Configuration.ORIENTATION_LANDSCAPE) panel.show() else panel.hide()
     }
 
     override fun onDestroy() {

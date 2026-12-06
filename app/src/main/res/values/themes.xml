@@ -1,42 +1,138 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Classic: the original green and black. Also the manifest default; Looks.kt swaps in the others. -->
     <style name="Theme.RideCompanion" parent="Theme.AppCompat.NoActionBar">
-        <item name="android:windowBackground">@color/surface</item>
-        <item name="android:statusBarColor">@color/surface</item>
-        <item name="android:navigationBarColor">@color/surface</item>
-        <item name="android:textColorPrimary">@color/on_surface</item>
-        <item name="android:textColorSecondary">@color/on_surface_variant</item>
-        <item name="colorAccent">@color/primary</item>
+        <item name="android:windowBackground">@color/classic_bg</item>
+        <item name="android:statusBarColor">@color/classic_bg</item>
+        <item name="android:navigationBarColor">@color/classic_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:textColorPrimary">@color/classic_text</item>
+        <item name="android:textColorSecondary">@color/classic_textmuted</item>
+        <item name="android:textColorHint">@color/classic_textmuted</item>
+        <item name="colorAccent">@color/classic_accent</item>
+        <item name="colorControlActivated">@color/classic_accent</item>
+        <item name="rcBg">@color/classic_bg</item>
+        <item name="rcSurface">@color/classic_surface</item>
+        <item name="rcSurfaceStroke">@color/classic_surfacestroke</item>
+        <item name="rcOutline">@color/classic_outline</item>
+        <item name="rcAccent">@color/classic_accent</item>
+        <item name="rcOnAccent">@color/classic_onaccent</item>
+        <item name="rcAccentSoft">@color/classic_accentsoft</item>
+        <item name="rcText">@color/classic_text</item>
+        <item name="rcTextMuted">@color/classic_textmuted</item>
+        <item name="rcBoard">@color/classic_board</item>
+        <item name="rcBoardBorder">@color/classic_boardborder</item>
+        <item name="rcOnBoard">@color/classic_onboard</item>
+        <item name="rcOnBoardMuted">@color/classic_onboardmuted</item>
+        <item name="rcWarn">@color/classic_warn</item>
+        <item name="rcDanger">@color/classic_danger</item>
+        <item name="rcDangerText">@color/classic_dangertext</item>
+        <item name="rcRipple">@color/classic_ripple</item>
+        <item name="rcIgnitionDisc">@color/classic_ignitiondisc</item>
+        <item name="rcIgnitionTrack">@color/classic_ignitiontrack</item>
+        <item name="rcIgnitionRing">@color/classic_ignitionring</item>
+        <item name="rcIgnitionText">@color/classic_ignitiontext</item>
+        <item name="rcIgnitionIcon">@color/classic_ignitionicon</item>
+        <item name="rcIgnitionSub">@color/classic_ignitionsub</item>
     </style>
 
-    <!-- Empty root so the dotted names below (Ride.Button, Ride.Chip) have a parent to resolve. -->
+    <!-- Daylight: warm white, ink and safety orange; readable in full sun. -->
+    <style name="Theme.RideCompanion.Daylight" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">@color/daylight_bg</item>
+        <item name="android:statusBarColor">@color/daylight_bg</item>
+        <item name="android:navigationBarColor">@color/daylight_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:textColorPrimary">@color/daylight_text</item>
+        <item name="android:textColorSecondary">@color/daylight_textmuted</item>
+        <item name="android:textColorHint">@color/daylight_textmuted</item>
+        <item name="colorAccent">@color/daylight_accent</item>
+        <item name="colorControlActivated">@color/daylight_accent</item>
+        <item name="rcBg">@color/daylight_bg</item>
+        <item name="rcSurface">@color/daylight_surface</item>
+        <item name="rcSurfaceStroke">@color/daylight_surfacestroke</item>
+        <item name="rcOutline">@color/daylight_outline</item>
+        <item name="rcAccent">@color/daylight_accent</item>
+        <item name="rcOnAccent">@color/daylight_onaccent</item>
+        <item name="rcAccentSoft">@color/daylight_accentsoft</item>
+        <item name="rcText">@color/daylight_text</item>
+        <item name="rcTextMuted">@color/daylight_textmuted</item>
+        <item name="rcBoard">@color/daylight_board</item>
+        <item name="rcBoardBorder">@color/daylight_boardborder</item>
+        <item name="rcOnBoard">@color/daylight_onboard</item>
+        <item name="rcOnBoardMuted">@color/daylight_onboardmuted</item>
+        <item name="rcWarn">@color/daylight_warn</item>
+        <item name="rcDanger">@color/daylight_danger</item>
+        <item name="rcDangerText">@color/daylight_dangertext</item>
+        <item name="rcRipple">@color/daylight_ripple</item>
+        <item name="rcIgnitionDisc">@color/daylight_ignitiondisc</item>
+        <item name="rcIgnitionTrack">@color/daylight_ignitiontrack</item>
+        <item name="rcIgnitionRing">@color/daylight_ignitionring</item>
+        <item name="rcIgnitionText">@color/daylight_ignitiontext</item>
+        <item name="rcIgnitionIcon">@color/daylight_ignitionicon</item>
+        <item name="rcIgnitionSub">@color/daylight_ignitionsub</item>
+    </style>
+
+    <!-- Night cluster: black and amber, like a bike cluster after dark. -->
+    <style name="Theme.RideCompanion.Night" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/night_bg</item>
+        <item name="android:statusBarColor">@color/night_bg</item>
+        <item name="android:navigationBarColor">@color/night_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:textColorPrimary">@color/night_text</item>
+        <item name="android:textColorSecondary">@color/night_textmuted</item>
+        <item name="android:textColorHint">@color/night_textmuted</item>
+        <item name="colorAccent">@color/night_accent</item>
+        <item name="colorControlActivated">@color/night_accent</item>
+        <item name="rcBg">@color/night_bg</item>
+        <item name="rcSurface">@color/night_surface</item>
+        <item name="rcSurfaceStroke">@color/night_surfacestroke</item>
+        <item name="rcOutline">@color/night_outline</item>
+        <item name="rcAccent">@color/night_accent</item>
+        <item name="rcOnAccent">@color/night_onaccent</item>
+        <item name="rcAccentSoft">@color/night_accentsoft</item>
+        <item name="rcText">@color/night_text</item>
+        <item name="rcTextMuted">@color/night_textmuted</item>
+        <item name="rcBoard">@color/night_board</item>
+        <item name="rcBoardBorder">@color/night_boardborder</item>
+        <item name="rcOnBoard">@color/night_onboard</item>
+        <item name="rcOnBoardMuted">@color/night_onboardmuted</item>
+        <item name="rcWarn">@color/night_warn</item>
+        <item name="rcDanger">@color/night_danger</item>
+        <item name="rcDangerText">@color/night_dangertext</item>
+        <item name="rcRipple">@color/night_ripple</item>
+        <item name="rcIgnitionDisc">@color/night_ignitiondisc</item>
+        <item name="rcIgnitionTrack">@color/night_ignitiontrack</item>
+        <item name="rcIgnitionRing">@color/night_ignitionring</item>
+        <item name="rcIgnitionText">@color/night_ignitiontext</item>
+        <item name="rcIgnitionIcon">@color/night_ignitionicon</item>
+        <item name="rcIgnitionSub">@color/night_ignitionsub</item>
+    </style>
+
+    <!-- Empty root so the dotted names below (Ride.Label, Ride.Glance…) have a parent to resolve. -->
     <style name="Ride" />
-
-    <!-- Shared button looks. Text sizes stay large for glances in sunlight. -->
-
-
-
-    <!-- Filter chip: set isSelected from code; a tick is added while selected. -->
 
     <!-- Brand text: small caps label, condensed glance title. -->
     <style name="Ride.Label">
         <item name="android:fontFamily">@font/barlow_condensed_semibold</item>
         <item name="android:letterSpacing">0.12</item>
-        <item name="android:textColor">@color/ink_muted</item>
+        <item name="android:textColor">?attr/rcTextMuted</item>
         <item name="android:textSize">13sp</item>
     </style>
 
     <style name="Ride.Glance">
         <item name="android:fontFamily">@font/barlow_condensed_extrabold</item>
         <item name="android:includeFontPadding">false</item>
-        <item name="android:textColor">@color/ink</item>
+        <item name="android:textColor">?attr/rcText</item>
     </style>
 
     <!-- Garage rail tab: icon + condensed caps label; selected state from code. -->
     <style name="Ride.GarageTab">
         <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">56dp</item>
-        <item name="android:layout_marginBottom">6dp</item>
+        <item name="android:layout_height">52dp</item>
+        <item name="android:layout_marginBottom">4dp</item>
         <item name="android:background">@drawable/bg_garage_tab</item>
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>

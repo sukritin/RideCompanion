@@ -23,8 +23,9 @@ object GestureMap {
     fun actionFor(gesture: PanelGesture, callState: CallState): RideAction? = when {
         callState is CallState.Ringing && gesture == PanelGesture.SWIPE_DOWN -> RideAction.DeclineCall
         callState !is CallState.Idle -> null // no track changes by accident during a call
-        gesture == PanelGesture.SWIPE_LEFT -> RideAction.NextTrack
-        gesture == PanelGesture.SWIPE_RIGHT -> RideAction.PreviousTrack
+        // Left to right moves forward, like turning a page or a music player's next arrow.
+        gesture == PanelGesture.SWIPE_RIGHT -> RideAction.NextTrack
+        gesture == PanelGesture.SWIPE_LEFT -> RideAction.PreviousTrack
         else -> null // SWIPE_UP / SWIPE_DOWN change screens and LONG_PRESS opens voice; handled by the UI layer
     }
 }

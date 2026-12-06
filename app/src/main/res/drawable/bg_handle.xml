@@ -3,8 +3,8 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:left="-3dp">
         <shape android:shape="rectangle">
-            <solid android:color="@color/asphalt" />
-            <stroke android:width="2dp" android:color="@color/signal" />
+            <solid android:color="?attr/rcBg" />
+            <stroke android:width="2dp" android:color="?attr/rcAccent" />
             <corners android:topRightRadius="16dp" android:bottomRightRadius="16dp" />
         </shape>
     </item>

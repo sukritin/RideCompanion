@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Search: same size as a sign board, but an open dashed outline: "somewhere not on the signs". -->
-<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#33FFFFFF">
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="?attr/rcRipple">
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="@color/tank" />
-            <stroke android:width="2dp" android:color="@color/sign_border" android:dashWidth="7dp" android:dashGap="5dp" />
+            <solid android:color="?attr/rcSurface" />
+            <stroke android:width="2dp" android:color="?attr/rcBoardBorder" android:dashWidth="7dp" android:dashGap="5dp" />
             <corners android:radius="14dp" />
         </shape>
     </item>

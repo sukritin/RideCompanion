@@ -35,7 +35,7 @@ During a ride the panel handle stays on the left edge over any app except Ride C
 | Tap play | Media card, Music screen | Play / pause |
 | Tap, or swipe right from | Handle on the left edge | Open the panel |
 | Tap the map | Panel open | Fold the panel away |
-| Swipe left / right | Anywhere on the Riding or Music screen | Next / previous track (off during a call) |
+| Swipe right / left | Anywhere on the Riding or Music screen | Next / previous track (off during a call) |
 | Swipe up / tap the track title | Riding screen | Music screen |
 | Swipe down / tap the track title | Music screen | Back to the Riding screen |
 | Long press | Track title | Google Assistant |

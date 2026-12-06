@@ -16,7 +16,7 @@
         android:background="@drawable/bg_avatar_ring"
         android:fontFamily="@font/barlow_condensed_bold"
         android:gravity="center"
-        android:textColor="@color/signal"
+        android:textColor="?attr/rcAccent"
         android:textSize="20sp" />
 
     <LinearLayout
@@ -34,7 +34,7 @@
             android:fontFamily="@font/barlow_condensed_bold"
             android:letterSpacing="0.03"
             android:maxLines="1"
-            android:textColor="@color/ink"
+            android:textColor="?attr/rcText"
             android:textSize="22sp" />
 
         <TextView
@@ -44,7 +44,7 @@
             android:ellipsize="end"
             android:fontFamily="@font/barlow_medium"
             android:maxLines="1"
-            android:textColor="@color/ink_muted"
+            android:textColor="?attr/rcTextMuted"
             android:textSize="13sp" />
     </LinearLayout>
 
@@ -55,5 +55,5 @@
         android:background="@drawable/bg_oval_ripple"
         android:contentDescription="@string/remove_favourite"
         android:src="@drawable/ic_close"
-        android:tint="@color/ink_muted" />
+        android:tint="?attr/rcTextMuted" />
 </LinearLayout>

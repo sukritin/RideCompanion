@@ -45,7 +45,7 @@
         android:background="@drawable/bg_chip_outline"
         android:drawableStart="@drawable/dot_small"
         android:drawablePadding="6dp"
-        android:drawableTint="@color/signal"
+        android:drawableTint="?attr/rcAccent"
         android:fontFamily="@font/barlow_condensed_semibold"
         android:gravity="center_vertical"
         android:letterSpacing="0.06"
@@ -53,7 +53,7 @@
         android:paddingEnd="10dp"
         android:text="@string/headset_off"
         android:textAllCaps="true"
-        android:textColor="@color/ink"
+        android:textColor="?attr/rcText"
         android:textSize="14sp" />
 
     <TextView
@@ -64,13 +64,13 @@
         android:background="@drawable/bg_chip_outline"
         android:drawableStart="@drawable/dot_small"
         android:drawablePadding="6dp"
-        android:drawableTint="@color/signal"
+        android:drawableTint="?attr/rcAccent"
         android:fontFamily="@font/barlow_condensed_semibold"
         android:gravity="center_vertical"
         android:letterSpacing="0.06"
         android:paddingStart="10dp"
         android:paddingEnd="10dp"
         android:text="@string/no_value"
-        android:textColor="@color/ink"
+        android:textColor="?attr/rcText"
         android:textSize="14sp" />
 </LinearLayout>

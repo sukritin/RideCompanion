@@ -2,7 +2,6 @@ package app.ridecompanion
 
 import android.content.Context
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.DashPathEffect
 import android.graphics.Paint
 import android.graphics.RectF
@@ -23,16 +22,16 @@ class IgnitionButton @JvmOverloads constructor(context: Context, attrs: Attribut
     private val ticks = DashPathEffect(floatArrayOf(2.5f * density, 6f * density), 0f)
 
     private val track = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE; strokeWidth = tickWidth; pathEffect = ticks; color = Color.parseColor("#262C27")
+        style = Paint.Style.STROKE; strokeWidth = tickWidth; pathEffect = ticks; color = context.themeColor(R.attr.rcIgnitionTrack)
     }
     private val lit = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE; strokeWidth = tickWidth; pathEffect = ticks
     }
-    private val disc = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#151A16") }
+    private val disc = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = context.themeColor(R.attr.rcIgnitionDisc) }
     private val rim = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 3 * density }
     private val arc = RectF()
 
-    var ringColor: Int = Color.parseColor("#8DD88C")
+    var ringColor: Int = context.themeColor(R.attr.rcIgnitionRing)
         set(value) { field = value; invalidate() }
 
     /** 0..1: share of the ring that is lit, starting at the top. */

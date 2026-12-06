@@ -64,7 +64,7 @@ Ride Companion's gestures work **only on its own left panel**. The map side is t
 | Gesture | Where | Action |
 | --- | --- | --- |
 | Tap big play button | Media card | Play / pause |
-| Swipe left / right | Anywhere on the panel (Media card in Phase 1 code) | Next / previous track |
+| Swipe right / left | Anywhere on the panel (Media card in Phase 1 code) | Next / previous track |
 | Swipe up / down | Panel | Music screen / back to riding screen |
 | Long press (~1 s) | Panel | Voice assistant |
 | Tap Where to? / its mic | Where to card | Destination screen / speak a destination |
